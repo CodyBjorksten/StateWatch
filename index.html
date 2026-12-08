@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="StateWatch Victoria: independent coverage of fire danger, Victoria emergencies and cyber attacks. Coming soon.">
+<title>StateWatch Victoria</title>
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap">
+<style>
+/* Layout: full-bleed bushfire photo hero (logo, coming-soon pill, headline, two buttons), three focus cards, emergency strip, contact cards (Founder red, Media blue, Support navy) with hours note, footer. */
+:root {
+  --bg:#ffffff; --band:#f4f6fa; --surface:#ffffff; --ink:#0b1626; --body:#2a374d; --muted:#586680; --line:#e0e5ee;
+  --navy:#0b1626; --ember:#ff6a1f; --ember-text:#b23c06; --on-ember:#14100a;
+  --red:#c8202c; --blue:#1f5fd6; --link:#0b4f9e; --link-hover:#083a75;
+  --shadow:0 1px 2px rgba(11,22,38,.06),0 10px 30px rgba(11,22,38,.08);
+  --alert-bg:#fdecec; --alert-line:#b91c1c; --alert-ink:#5f1212;
+  --font-display:"Poppins","Helvetica Neue",Arial,sans-serif;
+  --font-body:"Inter",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg:#0a1424; --band:#0e1b2f; --surface:#122238; --ink:#f1f4fa; --body:#d1d9e8; --muted:#a8b4ca; --line:#243850; --ember-text:#ff9a5c; --red:#ff6b73; --blue:#7fb2ff; --link:#8fc0ff; --link-hover:#c2dcff; --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35); --alert-bg:#3a1212; --alert-line:#f87171; --alert-ink:#ffdada; color-scheme:dark; }
+}
+:root[data-theme="dark"] { --bg:#0a1424; --band:#0e1b2f; --surface:#122238; --ink:#f1f4fa; --body:#d1d9e8; --muted:#a8b4ca; --line:#243850; --ember-text:#ff9a5c; --red:#ff6b73; --blue:#7fb2ff; --link:#8fc0ff; --link-hover:#c2dcff; --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35); --alert-bg:#3a1212; --alert-line:#f87171; --alert-ink:#ffdada; color-scheme:dark; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:var(--bg); color:var(--body); font:400 1.0625rem/1.65 var(--font-body); }
+a { color:var(--link); text-underline-offset:4px; }
+a:hover { color:var(--link-hover); }
+a:focus-visible, .btn:focus-visible { outline:3px solid var(--ember); outline-offset:3px; }
+.inner { max-width:1120px; margin-inline:auto; padding-left:max(20px,env(safe-area-inset-left,0px)); padding-right:max(20px,env(safe-area-inset-right,0px)); }
+
+/* Hero (photo-backed: no safe-area pull-up) */
+.hero { position:relative; color:#fff; background:
+  linear-gradient(90deg,rgba(6,12,22,.94) 0%,rgba(6,12,22,.80) 38%,rgba(6,12,22,.35) 72%,rgba(6,12,22,.20) 100%),
+  linear-gradient(0deg,rgba(6,12,22,.85) 0%,rgba(6,12,22,0) 38%),
+  url("assets/hero.jpg") center 62%/cover no-repeat #0b1626;
+  min-height:min(86vh,720px); display:flex; }
+.hero .inner { display:flex; flex-direction:column; width:100%; padding-block:28px 56px; }
+.hero img.logo { align-self:flex-start; display:block; height:54px; width:auto; max-width:100%; }
+.hero .copy { margin-top:auto; padding-top:72px; }
+.pill { display:inline-flex; align-items:center; gap:10px; font:600 .8rem/1 var(--font-display); letter-spacing:.14em; text-transform:uppercase; color:#fff; background:rgba(255,106,31,.18); border:1px solid rgba(255,138,76,.6); padding:9px 14px; border-radius:999px; margin-bottom:22px; backdrop-filter:blur(6px); }
+.pill i { width:8px; height:8px; border-radius:50%; background:var(--ember); box-shadow:0 0 0 4px rgba(255,106,31,.25); }
+.hero h1 { font:700 clamp(2.2rem,5.6vw,4rem)/1.06 var(--font-display); letter-spacing:-.015em; margin:0 0 20px; max-width:15em; text-wrap:balance; }
+.hero p { margin:0; max-width:34em; font-size:1.18rem; color:#dbe3f0; }
+.cta { display:flex; flex-wrap:wrap; gap:12px; margin-top:30px; }
+.btn { display:inline-flex; align-items:center; gap:8px; font:600 1rem/1 var(--font-display); text-decoration:none; padding:15px 22px; border-radius:12px; transition:transform .15s, background .15s; }
+.btn:hover { transform:translateY(-1px); }
+.btn.primary { background:var(--ember); color:var(--on-ember); }
+.btn.primary:hover { background:#ff7d3a; color:var(--on-ember); }
+.btn.ghost { color:#fff; border:1px solid rgba(255,255,255,.4); background:rgba(255,255,255,.08); backdrop-filter:blur(6px); }
+.btn.ghost:hover { background:rgba(255,255,255,.16); color:#fff; }
+
+section { padding-block:72px 0; }
+.eyebrow { font:600 .78rem/1 var(--font-display); letter-spacing:.16em; text-transform:uppercase; color:var(--ember-text); margin:0 0 12px; }
+h2 { font:700 clamp(1.7rem,3.4vw,2.3rem)/1.15 var(--font-display); letter-spacing:-.01em; color:var(--ink); margin:0 0 14px; text-wrap:balance; }
+.lede { color:var(--muted); margin:0 0 32px; max-width:40em; }
+
+.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px; }
+.card { background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:28px; box-shadow:var(--shadow); }
+.ico { width:48px; height:48px; border-radius:14px; display:grid; place-items:center; background:rgba(255,106,31,.12); color:var(--ember-text); margin-bottom:18px; }
+.ico svg { width:26px; height:26px; display:block; }
+.card h3 { margin:0 0 8px; font:600 1.2rem/1.3 var(--font-display); color:var(--ink); }
+.card p { margin:0; font-size:1rem; color:var(--muted); }
+.chip { display:inline-block; margin-bottom:14px; font:600 .7rem/1 var(--font-display); letter-spacing:.12em; text-transform:uppercase; color:var(--ember-text); background:rgba(255,106,31,.12); padding:6px 10px; border-radius:999px; }
+
+.alert { margin-top:72px; display:flex; gap:18px; align-items:flex-start; background:var(--alert-bg); border:1px solid var(--alert-line); border-radius:20px; color:var(--alert-ink); padding:26px 28px; }
+.alert svg { width:30px; height:30px; flex:none; margin-top:2px; }
+.alert h2 { font:700 1.25rem/1.3 var(--font-display); color:inherit; margin:0 0 6px; }
+.alert p { margin:0 0 6px; font-size:1rem; } .alert p:last-child { margin:0; }
+.alert a { color:inherit; font-weight:600; }
+
+.contact { background:var(--band); margin-top:72px; padding-block:72px 76px; }
+.contact section { padding:0; }
+.people { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px; }
+.person { position:relative; background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:26px 22px 26px 26px; box-shadow:var(--shadow); overflow:hidden; display:flex; flex-direction:column; }
+.person::before { content:""; position:absolute; inset:0 0 auto 0; height:6px; background:var(--c); }
+.person .top { display:flex; align-items:center; gap:14px; margin-bottom:16px; }
+.person img { width:52px; height:52px; border-radius:14px; display:block; }
+.person h3 { margin:0; font:600 1.15rem/1.25 var(--font-display); color:var(--ink); }
+.person .role { margin:2px 0 0; font-size:.88rem; color:var(--muted); }
+.person p.what { margin:0 0 20px; font-size:1rem; color:var(--muted); flex:1; }
+.mail { display:inline-flex; align-items:center; gap:10px; font:600 .9rem/1.2 var(--font-body); color:var(--ink); text-decoration:none; background:var(--band); border:1px solid var(--line); border-radius:12px; padding:13px 12px; gap:8px; white-space:nowrap; }
+.mail svg { width:20px; height:20px; flex:none; color:var(--c); }
+.mail:hover { border-color:var(--c); color:var(--ink); }
+.person.founder { --c:var(--red); }
+.person.media { --c:var(--blue); }
+.person.support { --c:#ffffff; background:#0b1626; border-color:#0b1626; }
+.person.support img { box-shadow:0 0 0 1px rgba(255,255,255,.28); }
+.person.support h3 { color:#fff; } .person.support .role, .person.support p.what { color:#b8c4da; }
+.person.support .mail { background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.22); color:#fff; }
+.person.support .mail svg { color:#fff; }
+:root[data-theme="dark"] .person.support, @media (prefers-color-scheme: dark) { }
+.hours { display:flex; gap:14px; align-items:flex-start; margin-top:28px; padding:20px 24px; background:var(--surface); border:1px solid var(--line); border-radius:16px; font-size:1rem; color:var(--body); }
+.hours svg { width:24px; height:24px; flex:none; color:var(--ember-text); margin-top:2px; }
+.hours strong { color:var(--ink); }
+
+footer { background:#060d18; color:#b8c4da; font-size:.95rem; }
+footer .inner { padding-block:30px calc(34px + env(safe-area-inset-bottom,0px)); display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px 32px; align-items:center; }
+footer strong { color:#fff; font-family:var(--font-display); }
+footer p { margin:0; }
+@media (max-width:640px) {
+  .hero { min-height:640px; background-position:62% 62%; }
+  .hero { background-image:linear-gradient(180deg,rgba(6,12,22,.78) 0%,rgba(6,12,22,.55) 40%,rgba(6,12,22,.92) 100%),url("assets/hero.jpg"); background-size:cover; background-position:68% 60%; }
+  .hero img.logo { height:44px; } section { padding-block:56px 0; } .alert { margin-top:56px; flex-direction:column; gap:10px; } .contact { margin-top:56px; padding-block:56px; }
+}
+</style>
+</head>
+<body>
+
+
+<header class="hero">
+  <div class="inner">
+    <img class="logo" src="assets/logo.png" alt="StateWatch Victoria" width="295" height="60">
+    <div class="copy">
+      <span class="pill"><i></i>Coming soon</span>
+      <h1>Fire danger, emergencies and cyber attacks, in plain view</h1>
+      <p>StateWatch Victoria is moving from politics to the state issues that affect Victorians directly, with summer fire danger first. This site is being rebuilt.</p>
+      <div class="cta">
+        <a class="btn primary" href="#contact">Contact us</a>
+        <a class="btn ghost" href="#emergency">Emergency information</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="inner">
+    <section aria-labelledby="focus-h">
+      <p class="eyebrow">What's coming</p>
+      <h2 id="focus-h">Three issues, one independent source</h2>
+      <p class="lede">Clear summaries, always linked to the official source.</p>
+      <div class="cards">
+        <article class="card">
+          <span class="chip">Summer priority</span>
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3.2 4.5 5.2 4.5 9.2A4.5 4.5 0 0 1 12 17a4.5 4.5 0 0 1-4.5-4.8c0-1.8.8-3 2-4.2.2 1.4.9 2.2 1.7 2.6C11 7.8 11.3 5.2 12 3z"/><path d="M12 21a6 6 0 0 0 6-6M12 21a6 6 0 0 1-6-6"/></svg></div>
+          <h3>Fire danger</h3>
+          <p>Fire danger ratings, total fire bans and warnings, explained simply and linked to the official source for your area.</p>
+        </article>
+        <article class="card">
+          <div class="ico" style="margin-top:28px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4.5M12 17.4v.1"/></svg></div>
+          <h3>Victoria emergencies</h3>
+          <p>Summaries of incidents and warnings from VicEmergency, including bushfires, floods and storms, with a link to the official warning.</p>
+        </article>
+        <article class="card">
+          <div class="ico" style="margin-top:28px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 2.9 8.2 7 10 4.1-1.8 7-5.5 7-10V6z"/><path d="M12 9v4M12 16.2v.1"/></svg></div>
+          <h3>Cyber attacks</h3>
+          <p>Cyber attacks and data breaches across Victoria and Australia: what happened, who is affected and what the official advice says.</p>
+        </article>
+      </div>
+    </section>
+
+    <div class="alert" id="emergency" role="note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4.5M12 17.4v.1"/></svg>
+      <div>
+        <h2>In an emergency</h2>
+        <p>Call <strong>000</strong>. For current warnings, use the VicEmergency app or visit <a href="https://www.emergency.vic.gov.au/" target="_blank" rel="noopener">emergency.vic.gov.au</a>. VicEmergency Hotline: <strong>1800 226 226</strong>.</p>
+        <p>StateWatch is not an emergency service and does not replace official warnings.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact" id="contact">
+    <div class="inner">
+      <section aria-labelledby="contact-h">
+        <p class="eyebrow">Contact</p>
+        <h2 id="contact-h">Get in touch with the right team</h2>
+        <p class="lede">Choose the address that fits your message and we'll get it to the right person.</p>
+        <div class="people">
+          <article class="person founder">
+            <div class="top"><img src="assets/avatar-founder.png" alt="" width="52" height="52"><div><h3>Founder and Editor</h3><p class="role">Cody Bjorksten</p></div></div>
+            <p class="what">For serious editorial, legal and business matters. Please direct story tips and corrections to the Media Team.</p>
+            <a class="mail" href="mailto:cb@statewatchvictoria.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></svg>cb@statewatchvictoria.com</a>
+          </article>
+          <article class="person media">
+            <div class="top"><img src="assets/avatar-media.png" alt="" width="52" height="52"><div><h3>Media Team</h3><p class="role">Tips, corrections, media</p></div></div>
+            <p class="what">For news tips, story submissions, corrections and media enquiries. Supporting documents, photos and links are welcome.</p>
+            <a class="mail" href="mailto:media@statewatchvictoria.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></svg>media@statewatchvictoria.com</a>
+          </article>
+          <article class="person support">
+            <div class="top"><img src="assets/avatar-support.png" alt="" width="52" height="52"><div><h3>General Support</h3><p class="role">Website and general questions</p></div></div>
+            <p class="what">For website issues, access problems and general questions about StateWatch Victoria.</p>
+            <a class="mail" href="mailto:support@statewatchvictoria.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></svg>support@statewatchvictoria.com</a>
+          </article>
+        </div>
+        <div class="hours">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+          <p style="margin:0"><strong>Email hours: 9:30am to 8:00pm.</strong> Our team operates on this schedule when it comes to emails. If you've contacted us outside these hours, please be patient, as emails can stack up and delays will sometimes occur.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="inner">
+    <p><strong>StateWatch Victoria</strong> &nbsp;Independent. Informed. Accountable.</p>
+    <p>Melbourne, Victoria</p>
+  </div>
+</footer>
+
+</body>
+</html>
