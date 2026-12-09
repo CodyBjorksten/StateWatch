@@ -1,4 +1,21 @@
 {
- "updated": null,
- "stories": []
+ "updated": "2026-12-09T22:07:43.944Z",
+ "stories": [
+  {
+   "id": "customer-data-exposed-as-4wd-supacentre-pulls-we-cgs7",
+   "author": "Cody Bjorksten",
+   "role": "Live News Specialist",
+   "published": "2026-12-09T22:07:43.944Z",
+   "updated": "2026-12-09T22:07:43.944Z",
+   "corrections": [],
+   "title": "Customer Data Exposed as 4WD Supacentre Pulls Website Offline Following Cyber Attack",
+   "standfirst": "4WD Supacentre has pulled its online store offline after confirming a major cybersecurity breach that exposed customer payment card details and personal records. Shoppers who made purchases between November 30 and December 9 are being directly notified as federal cyber authorities investigate the in",
+   "section": "Cyber Security",
+   "tags": [],
+   "body": "Outdoor and camping retailer 4WD Supacentre has taken its online store offline as a precautionary measure after confirming a significant cybersecurity breach affecting recent customers.\n\nAccording to an official notice published on the company’s homepage, unauthorised third parties may have accessed sensitive customer records between November 30 and December 9. The compromised data includes shoppers' full names, phone numbers, email and postal addresses, and payment card details.\n\nThe company best known as the parent brand behind Adventure Kings confirmed it is directly notifying affected shoppers via email and SMS so they can take steps to protect their financial accounts. While the exact number of impacted customers has not been disclosed, the retailer stated it has engaged external cybersecurity specialists to investigate the incident and secure its IT infrastructure.\n\n4WD Supacentre has also formally notified federal authorities, including the Australian Cyber Security Centre (ACSC) and the Office of the Australian Information Commissioner (OAIC). Shoppers who made transactions on the platform during the 10-day window are advised to closely monitor their bank statements for unusual activity and remain vigilant against potential phishing messages impersonating the brand.",
+   "featured": false,
+   "credit": "WhichCar | https://whichcar.com.au/",
+   "image": "https://raw.githubusercontent.com/CodyBjorksten/StateWatch/newsroom/media/mxgoij3h360.jpg"
+  }
+ ]
 }
