@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="The StateWatch Victoria Newsroom: live coverage and reports on fire, emergencies, cyber attacks and the issues that matter across Victoria and Australia.">
+<title>Newsroom | StateWatch Victoria</title>
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0b1626">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/newsroom.css">
+</head>
+<body>
+<div id="nr-bar" hidden></div>
+<header class="nr-top">
+  <div class="inner">
+    <a href="index.html" aria-label="StateWatch Victoria home"><img src="assets/logo.png" alt="StateWatch Victoria" width="200" height="42"></a>
+    <nav aria-label="Main"><a href="index.html" class="keep">Home</a><a href="newsroom.html" aria-current="page" class="keep">Newsroom</a><a href="index.html#live">Fire Watch</a><a href="index.html#contact">Contact</a></nav>
+  </div>
+</header>
+
+<section class="nr-head">
+  <div class="inner">
+    <p class="eyebrow">StateWatch Newsroom</p>
+    <h1>Live coverage and reports from the Media Team</h1>
+    <p>Reporting on ongoing issues across Melbourne, Victoria and Australia: fire and emergencies, cyber attacks, roads and the decisions that affect you.</p>
+    <nav class="jump" aria-label="Newsroom sections"><a href="#live">Live coverage</a><a href="#top">Top stories</a><a href="#latest">Latest reports</a><a href="#corrections">Corrections</a><a href="#tips">Send a tip</a></nav>
+  </div>
+</section>
+
+<main class="inner">
+  <section class="nr-sec" id="live" aria-labelledby="live-h">
+    <h2 id="live-h">Live coverage</h2>
+    <p class="sec-sub">Our Live News team reports developing stories as they happen. This page updates by itself, no refresh needed.</p>
+    <div id="live-root"><div class="empty">Loading live coverage…</div></div>
+  </section>
+
+  <section class="nr-sec" id="top" aria-labelledby="top-h" hidden>
+    <h2 id="top-h">Top stories</h2>
+    <div class="lead-grid" id="top-root"></div>
+  </section>
+
+  <section class="nr-sec" id="latest" aria-labelledby="latest-h">
+    <h2 id="latest-h">Latest reports</h2>
+    <div class="filters" id="filters" role="group" aria-label="Filter by section"></div>
+    <div id="latest-root"><div class="empty">Loading stories…</div></div>
+  </section>
+
+  <section class="nr-sec" id="corrections" aria-labelledby="corr-h">
+    <h2 id="corr-h">Corrections and clarifications</h2>
+    <p class="sec-sub" id="corr-sub">When we change something that was published, we say so here and on the story.</p>
+    <div class="corr" id="corr-root"></div>
+  </section>
+
+  <section class="nr-sec" id="tips" style="padding-bottom:64px">
+    <div class="tipbox">
+      <div><h2>Got a tip or a correction?</h2><p>For news tips, story submissions, corrections and media enquiries. Supporting documents, photos and links are welcome.</p></div>
+      <a class="btn primary" href="mailto:media@statewatchvictoria.com?subject=News%20tip">Email the Media Team</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="inner">
+    <div class="row2"><p><strong>StateWatch Victoria</strong> &nbsp;Independent. Informed. Accountable.</p><p><a href="index.html">Home</a> &nbsp;·&nbsp; <a href="newsroom.html">Newsroom</a></p></div>
+    <p class="fine">Live coverage and reports are published by the StateWatch Victoria Media Team. In an emergency call 000 and use the VicEmergency app for official warnings. StateWatch is not an emergency service.</p>
+  </div>
+</footer>
+
+<script src="assets/config.js"></script>
+<script src="assets/nr.js"></script>
+<script src="assets/newsroom.js"></script>
+</body>
+</html>

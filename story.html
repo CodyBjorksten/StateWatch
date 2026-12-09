@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Story | StateWatch Victoria</title>
+<meta name="description" content="A report from the StateWatch Victoria Media Team.">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0b1626">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/newsroom.css">
+</head>
+<body>
+<div id="nr-bar" hidden></div>
+<header class="nr-top">
+  <div class="inner">
+    <a href="index.html" aria-label="StateWatch Victoria home"><img src="assets/logo.png" alt="StateWatch Victoria" width="200" height="42"></a>
+    <nav aria-label="Main"><a href="index.html" class="keep">Home</a><a href="newsroom.html" class="keep">Newsroom</a><a href="index.html#live">Fire Watch</a><a href="index.html#contact">Contact</a></nav>
+  </div>
+</header>
+
+<main class="inner">
+  <article class="art" id="art"><div class="empty">Loading story…</div></article>
+  <section class="nr-sec" id="related-sec" hidden style="padding-bottom:64px">
+    <h2 style="font-size:1.4rem">More from the Newsroom</h2>
+    <div class="grid3" id="related" style="margin-top:16px"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="inner">
+    <div class="row2"><p><strong>StateWatch Victoria</strong> &nbsp;Independent. Informed. Accountable.</p><p><a href="index.html">Home</a> &nbsp;·&nbsp; <a href="newsroom.html">Newsroom</a></p></div>
+    <p class="fine">Reports are published by the StateWatch Victoria Media Team. In an emergency call 000 and use the VicEmergency app for official warnings.</p>
+  </div>
+</footer>
+
+<script src="assets/config.js"></script>
+<script src="assets/nr.js"></script>
+<script>
+(function () {
+  var NR = window.NR, SW = window.SW, esc = NR.esc, id = new URLSearchParams(location.search).get('id');
+  NR.mountBar(document.getElementById('nr-bar'));
+  function card(s) {
+    var img = NR.safeUrl(s.image) ? '<img src="' + esc(s.image) + '" alt="" loading="lazy">' : '';
+    return '<a class="scard" href="story.html?id=' + encodeURIComponent(s.id) + '">' + img + '<div class="t"><span class="kick">' + esc(s.section || 'News') + '</span><b>' + esc(s.title) + '</b><small>' + esc(NR.ago(s.published)) + '</small></div></a>';
+  }
+  NR.stories().then(function (list) {
+    var s = list.filter(function (x) { return x.id === id; })[0], art = document.getElementById('art');
+    if (!s) { art.innerHTML = '<a class="crumb" href="newsroom.html">← Newsroom</a><div class="empty"><b>Story not found</b>It may have been removed or the link is incorrect. <a href="newsroom.html">Go to the Newsroom</a>.</div>'; return; }
+    document.title = s.title + ' | StateWatch Victoria';
+    var md = document.querySelector('meta[name=description]'); if (md) md.content = NR.plain(s.standfirst || s.body, 160);
+    var img = NR.safeUrl(s.image) ? '<figure><img src="' + esc(s.image) + '" alt="' + esc(s.title) + '">' + (s.credit ? '<figcaption>' + esc(s.credit) + '</figcaption>' : '') + '</figure>' : '';
+    var by = [s.author ? '<strong>' + esc(s.author) + '</strong>' : '', s.role ? esc(s.role) : ''].filter(Boolean).join(', ');
+    var upd = s.updated && s.updated !== s.published ? '<span>Updated ' + esc(NR.stamp(s.updated)) + '</span>' : '';
+    var corr = (s.corrections && s.corrections.length) ? '<div class="corrbox"><h3 style="font:700 1.05rem var(--font-display);margin:0 0 10px;color:var(--ink)">Corrections and updates</h3><div class="corr">' + s.corrections.map(function (c) { return '<div><small>' + esc(NR.date(c.time)) + ', ' + esc(NR.time(c.time)) + '</small>' + esc(c.text) + '</div>'; }).join('') + '</div></div>' : '';
+    var fire = s.section === 'Fire & Emergencies' ? '<p><a href="index.html#live">Check live Fire Watch data →</a></p>' : '';
+    art.innerHTML = '<a class="crumb" href="newsroom.html">← Newsroom</a><span class="kick">' + esc(s.section || 'News') + '</span><h1>' + esc(s.title) + '</h1>' +
+      (s.standfirst ? '<p class="stand">' + esc(s.standfirst) + '</p>' : '') +
+      '<div class="byline">' + (by ? '<span>By ' + by + '</span>' : '') + '<span>Published ' + esc(NR.stamp(s.published)) + '</span>' + upd + '<button class="btn ghost sm" id="cp" type="button" style="color:var(--ink);border-color:var(--line);background:transparent">Copy link</button></div>' +
+      img + '<div class="text">' + NR.md(s.body) + '</div>' + fire +
+      ((s.tags && s.tags.length) ? '<div class="tags">' + s.tags.map(function (t) { return '<span class="chip plain">' + esc(t) + '</span>'; }).join('') + '</div>' : '') + corr +
+      '<div class="errbox">Spotted an error or have more information? Email the Media Team at <a href="mailto:' + esc(SW.mediaEmail) + '?subject=' + encodeURIComponent('Re: ' + s.title) + '">' + esc(SW.mediaEmail) + '</a>.</div>';
+    document.getElementById('cp').onclick = function () { NR.copy(location.href, this); };
+    var rel = list.filter(function (x) { return x.id !== s.id && x.section === s.section; }).concat(list.filter(function (x) { return x.id !== s.id && x.section !== s.section; })).slice(0, 3);
+    if (rel.length) { document.getElementById('related').innerHTML = rel.map(card).join(''); document.getElementById('related-sec').hidden = false; }
+  });
+})();
+</script>
+</body>
+</html>

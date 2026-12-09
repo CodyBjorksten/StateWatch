@@ -2,7 +2,7 @@
   'use strict';
   var LAUNCH = window.SW_LAUNCH, root = document.documentElement;
   var DATA_BASE = 'https://raw.githubusercontent.com/CodyBjorksten/StateWatch/data/';
-  var TZ = 'Australia/Melbourne', PAGE = 30, STALE_MIN = 90;
+  var TZ = 'Australia/Melbourne', PAGE = 30, STALE_MIN = 30;
   var DISTRICTS = ['Mallee', 'Wimmera', 'South West', 'Northern Country', 'North Central', 'Central', 'North East', 'East Gippsland', 'West and South Gippsland'];
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -40,9 +40,8 @@
   var S = { fire: null, roads: null, top: 'fire', fv: 'bans', day: 0, dist: 'all', fq: '', rv: 'unplanned', rq: '', lim: {} };
 
   function loadJSON(name) {
-    var bust = '?t=' + Math.floor(Date.now() / 300000);
-    function get(u) { return fetch(u, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
-    return get(DATA_BASE + name + bust).catch(function () { return get('data/' + name); }).catch(function () { return null; });
+    var local = function () { return fetch('data/' + name, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); };
+    return window.SW.getJSON(window.SW.dataBranch, name).catch(local).catch(function () { return null; });
   }
   function loadAll() {
     return Promise.all([loadJSON('fire.json'), loadJSON('roads.json')]).then(function (r) {
@@ -264,7 +263,7 @@
   function boot() {
     if (booted) return; booted = true;
     bind(); loadAll();
-    setInterval(loadAll, 5 * 60 * 1000);
+    setInterval(loadAll, 2 * 60 * 1000);
     document.addEventListener('visibilitychange', function () { if (!document.hidden) loadAll(); });
   }
 

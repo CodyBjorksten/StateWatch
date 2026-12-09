@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Newsroom Desk | StateWatch Victoria</title>
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<meta name="theme-color" content="#0b1626">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/newsroom.css">
+<style>
+body { background:var(--band); }
+.desk { max-width:980px; margin-inline:auto; padding:24px max(20px,env(safe-area-inset-left,0px)) 80px; }
+.desk h1 { font:700 1.7rem/1.2 var(--font-display); color:var(--ink); margin:0 0 4px; }
+.dcard { background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:22px; box-shadow:var(--shadow); margin-top:18px; }
+.dcard h2 { font:700 1.2rem/1.3 var(--font-display); margin:0 0 12px; color:var(--ink); }
+.dcard h3 { font:600 1rem/1.3 var(--font-display); margin:18px 0 8px; color:var(--ink); }
+label.f { display:grid; gap:6px; font:600 .86rem/1.2 var(--font-display); color:var(--ink); margin-bottom:14px; }
+label.f small { font:400 .82rem/1.4 var(--font-body); color:var(--muted); }
+.in, textarea.in, select.in { font:400 1rem/1.4 var(--font-body); color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:11px 12px; width:100%; }
+textarea.in { min-height:130px; resize:vertical; }
+.two { display:grid; grid-template-columns:1fr 1fr; gap:14px; } .three { display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; }
+.row-btn { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:6px; }
+.btn.dark { background:var(--navy); color:#fff; } .btn.danger { background:#b3121f; color:#fff; }
+.btn.line { background:transparent; border:1px solid var(--line); color:var(--ink); }
+.btn[disabled] { opacity:.5; cursor:wait; }
+.status { margin-top:12px; font-size:.95rem; min-height:1.4em; } .status.err { color:#b3121f; } .status.ok { color:#0f6b38; }
+.dtabs { display:flex; gap:8px; flex-wrap:wrap; margin-top:18px; }
+.dpost { display:grid; grid-template-columns:1fr auto; gap:6px 14px; padding:12px 0; border-bottom:1px solid var(--line); align-items:start; }
+.dpost:last-child { border-bottom:0; } .dpost b { color:var(--ink); } .dpost small { color:var(--muted); display:block; }
+.mini { display:flex; gap:8px; } .mini button { font:600 .82rem var(--font-body); padding:7px 11px; border-radius:8px; border:1px solid var(--line); background:var(--surface); color:var(--ink); cursor:pointer; }
+.preview { border:1px dashed var(--line); border-radius:12px; padding:14px 16px; margin-top:12px; background:var(--bg); }
+.hint { font-size:.88rem; color:var(--muted); }
+.pill-ok { display:inline-block; font:700 .72rem var(--font-display); letter-spacing:.1em; text-transform:uppercase; padding:5px 9px; border-radius:999px; background:rgba(31,157,85,.14); color:#0f6b38; }
+.imgrow { display:flex; gap:10px; align-items:center; flex-wrap:wrap; } .imgrow img { height:60px; border-radius:8px; }
+@media (max-width:700px) { .two, .three { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header class="nr-top"><div class="inner">
+  <a href="index.html"><img src="assets/logo.png" alt="StateWatch Victoria" width="200" height="42"></a>
+  <nav><a href="newsroom.html" class="keep">View Newsroom</a></nav>
+</div></header>
+
+<main class="desk">
+  <h1>Newsroom Desk</h1>
+  <p class="hint">Staff only. Publish live coverage, stories and the breaking banner. Changes appear on the public Newsroom within about a minute.</p>
+
+  <!-- connect -->
+  <section class="dcard" id="connect">
+    <h2>1. Connect</h2>
+    <div class="two">
+      <label class="f">Your name<input class="in" id="who" autocomplete="name" placeholder="e.g. Alex Smith"></label>
+      <label class="f">Your role<input class="in" id="role" placeholder="e.g. Live News Specialist"></label>
+    </div>
+    <label class="f">GitHub access token<small>A fine-grained token with Contents: read and write on this repository. It stays in this browser tab only and is never saved to the site.</small>
+      <input class="in" id="token" type="password" autocomplete="off" placeholder="github_pat_…"></label>
+    <div class="row-btn"><button class="btn dark" id="connect-btn" type="button">Connect</button><span class="status" id="connect-status"></span></div>
+  </section>
+
+  <div id="app" hidden>
+    <div class="dtabs" role="tablist">
+      <button class="pillbtn" data-t="live" aria-pressed="true">Live coverage</button>
+      <button class="pillbtn" data-t="stories" aria-pressed="false">Stories</button>
+      <button class="pillbtn" data-t="breaking" aria-pressed="false">Breaking banner</button>
+    </div>
+
+    <!-- LIVE -->
+    <div id="t-live">
+      <section class="dcard" id="live-state"></section>
+      <section class="dcard" id="composer" hidden>
+        <h2 id="comp-title">Post an update</h2>
+        <div class="two">
+          <label class="f">Type<select class="in" id="p-kind"><option value="update">Update</option><option value="key">Key event</option><option value="breaking">Breaking</option></select></label>
+          <label class="f">Headline <small>Optional for short updates</small><input class="in" id="p-head" maxlength="140"></label>
+        </div>
+        <label class="f">Update<small>Plain text. Blank line = new paragraph. **bold**, *italic*, [link text](https://…), "- " for bullet points.</small><textarea class="in" id="p-body"></textarea></label>
+        <div class="two">
+          <label class="f">Photo (optional)<input class="in" id="p-file" type="file" accept="image/*"></label>
+          <label class="f">Photo credit and source<small>Required when a photo is added. Only post photos we have the right to publish.</small><input class="in" id="p-credit" placeholder="e.g. Photo: Jane Citizen"></label>
+        </div>
+        <div class="imgrow" id="p-imgprev"></div>
+        <div class="row-btn"><button class="btn primary" id="p-send" type="button">Post update</button><button class="btn line" id="p-cancel" type="button" hidden>Cancel edit</button><span class="status" id="p-status"></span></div>
+      </section>
+      <section class="dcard" id="posts-card" hidden><h2>Posted updates</h2><div id="posts-list"></div></section>
+    </div>
+
+    <!-- STORIES -->
+    <div id="t-stories" hidden>
+      <section class="dcard">
+        <h2 id="s-title">New story</h2>
+        <label class="f">Headline<input class="in" id="s-head" maxlength="160"></label>
+        <label class="f">Standfirst <small>One or two sentences under the headline</small><textarea class="in" id="s-stand" style="min-height:70px" maxlength="300"></textarea></label>
+        <div class="three">
+          <label class="f">Section<select class="in" id="s-sec"></select></label>
+          <label class="f">Tags <small>Comma separated</small><input class="in" id="s-tags" placeholder="Bushfire, CFA"></label>
+          <label class="f">Featured<select class="in" id="s-feat"><option value="0">No</option><option value="1">Yes, show in Top stories</option></select></label>
+        </div>
+        <label class="f">Story<small>Blank line = new paragraph. ## Subheading. **bold**, *italic*, [link text](https://…), "- " bullets.</small><textarea class="in" id="s-body" style="min-height:260px"></textarea></label>
+        <div class="two">
+          <label class="f">Main photo (optional)<input class="in" id="s-file" type="file" accept="image/*"></label>
+          <label class="f">Photo credit and source<input class="in" id="s-credit"></label>
+        </div>
+        <div class="imgrow" id="s-imgprev"></div>
+        <div class="row-btn"><button class="btn line" id="s-prev" type="button">Preview</button><button class="btn primary" id="s-pub" type="button">Publish story</button><button class="btn line" id="s-new" type="button" hidden>Start a new story</button><span class="status" id="s-status"></span></div>
+        <div class="preview" id="s-preview" hidden></div>
+        <div id="s-corr" hidden>
+          <h3>Add a correction or update note</h3>
+          <label class="f"><textarea class="in" id="s-corrtext" style="min-height:70px" placeholder="What was changed and why. This is shown publicly on the story and in Corrections."></textarea></label>
+          <div class="row-btn"><button class="btn dark" id="s-addcorr" type="button">Publish correction note</button><button class="btn danger" id="s-del" type="button">Remove story</button></div>
+        </div>
+      </section>
+      <section class="dcard"><h2>Published stories</h2><div id="s-list"></div></section>
+    </div>
+
+    <!-- BREAKING -->
+    <div id="t-breaking" hidden>
+      <section class="dcard">
+        <h2>Breaking banner</h2>
+        <p class="hint">Shows a red banner across the top of every page, including the homepage. Use for urgent, confirmed information only.</p>
+        <label class="f">Banner text<input class="in" id="b-text" maxlength="180"></label>
+        <label class="f">Link (optional)<small>A story link such as story.html?id=… or any https:// address</small><input class="in" id="b-link"></label>
+        <div class="row-btn"><button class="btn primary" id="b-on" type="button">Publish banner</button><button class="btn line" id="b-off" type="button">Clear banner</button><span class="status" id="b-status"></span></div>
+      </section>
+    </div>
+  </div>
+
+  <section class="dcard">
+    <h2>Setup notes</h2>
+    <p class="hint">Create the token at GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens. Choose only the StateWatch repository, set an expiry, and give Contents: Read and write. Staff should use their own tokens so changes can be traced. Posts are saved in the <code>newsroom</code> branch of the repository.</p>
+  </section>
+</main>
+
+<script src="assets/config.js"></script>
+<script src="assets/nr.js"></script>
+<script src="assets/desk.js"></script>
+</body>
+</html>

@@ -12,6 +12,7 @@
 <meta name="theme-color" content="#0b1626">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap">
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/newsroom.css">
 <script>
 /* Public opening: Wednesday 9 December 2026, 1:25PM Melbourne time (AEDT, UTC+11).
    Until then visitors see the countdown. Add ?preview to the address to view the full site early. */
@@ -46,11 +47,12 @@ window.SW_LAUNCH = Date.parse('2026-12-09T13:25:00+11:00');
 
 <!-- ===================== Public site ===================== -->
 <div id="site">
+<div id="nr-bar" hidden></div>
 <header class="hero">
   <div class="inner">
     <div class="topbar">
       <img class="logo" src="assets/logo.png" alt="StateWatch Victoria" width="240" height="55">
-      <nav aria-label="Main"><a href="#live">Live feeds</a><a href="#coverage">Coverage</a><a href="#contact">Contact</a></nav>
+      <nav aria-label="Main"><a href="newsroom.html">Newsroom</a><a href="#live">Live feeds</a><a href="#coverage">Coverage</a><a href="#contact">Contact</a></nav>
     </div>
     <div class="copy">
       <span class="pill live"><i></i>Fire Watch is live</span>
@@ -119,12 +121,20 @@ window.SW_LAUNCH = Date.parse('2026-12-09T13:25:00+11:00');
       </div>
     </div>
 
+    <section id="newsroom-teaser" aria-labelledby="nr-h" hidden>
+      <p class="eyebrow">Newsroom</p>
+      <h2 id="nr-h">Latest from the Newsroom</h2>
+      <p class="lede">Live coverage and reports from the StateWatch Media Team. <a href="newsroom.html">Visit the Newsroom</a></p>
+      <div class="teaser-grid" data-teaser></div>
+    </section>
+
     <section id="coverage" aria-labelledby="cov-h">
       <p class="eyebrow">Coverage</p>
       <h2 id="cov-h">Three issues, one independent source</h2>
       <div class="cards">
         <article class="card"><span class="tag live">Live</span><h3>Fire danger</h3><p>Total Fire Bans, Fire Danger Ratings and planned burns, explained simply and linked to the official source.</p></article>
         <article class="card"><span class="tag live">Live</span><h3>Victoria emergencies</h3><p>Incidents from VicEmergency, plus road closures and works from the Department of Transport and Planning.</p></article>
+        <article class="card"><span class="tag live">Live</span><h3>Newsroom</h3><p>Live coverage and reports from the Media Team on Victoria and Australia-wide issues. <a href="newsroom.html">Visit the Newsroom</a>.</p></article>
         <article class="card"><span class="tag soon">Coming soon</span><h3>Cyber attacks</h3><p>Cyber attacks and data breaches across Victoria and Australia: what happened and what the official advice says.</p></article>
       </div>
     </section>
@@ -164,12 +174,15 @@ window.SW_LAUNCH = Date.parse('2026-12-09T13:25:00+11:00');
 
 <footer>
   <div class="inner">
-    <div class="row2"><p><strong>StateWatch Victoria</strong> &nbsp;Independent. Informed. Accountable.</p><p>Melbourne, Victoria</p></div>
+    <div class="row2"><p><strong>StateWatch Victoria</strong> &nbsp;Independent. Informed. Accountable.</p><p><a href="newsroom.html">Newsroom</a> &nbsp;·&nbsp; Melbourne, Victoria</p></div>
     <p class="fine">Fire and emergency data is published by the CFA and Emergency Management Victoria (VicEmergency). Road disruption data is published by the Victorian Department of Transport and Planning. StateWatch republishes it for convenience, can be delayed or incomplete, and is not an official source.</p>
   </div>
 </footer>
 </div>
 
+<script src="assets/config.js"></script>
+<script src="assets/nr.js"></script>
 <script src="assets/app.js"></script>
+<script>NR.mountBar(document.getElementById("nr-bar")); NR.mountTeaser(document.getElementById("newsroom-teaser"));</script>
 </body>
 </html>
