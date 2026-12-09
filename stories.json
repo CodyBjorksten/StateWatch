@@ -1,6 +1,22 @@
 {
- "updated": "2026-12-09T22:52:46.462Z",
+ "updated": "2026-12-09T23:07:29.086Z",
  "stories": [
+  {
+   "id": "nab-services-restored-following-distributed-deni-mjak",
+   "author": "Cody Bjorksten",
+   "role": "Live News Specialist",
+   "published": "2026-12-09T23:07:29.086Z",
+   "updated": "2026-12-09T23:07:29.086Z",
+   "corrections": [],
+   "title": "NAB Services Restored Following Distributed Denial of Service Cyber Attack",
+   "standfirst": "National Australia Bank has restored internet and mobile app banking services after a Distributed Denial of Service (DDoS) attack locked customers out of their accounts on Wednesday afternoon. The bank confirmed the incident was not a data breach and found no evidence that customer accounts or perso",
+   "section": "Cyber Security",
+   "tags": [],
+   "body": "Customers across Australia experienced widespread disruption to National Australia Bank (NAB) internet banking, mobile app, and NAB Connect services starting from approximately 4:45 pm AEDT on Wednesday, December 9.\n\nIn an official service update, NAB confirmed the outage was triggered by a Distributed Denial of Service (DDoS) attack a technique that deliberately floods online servers with massive volumes of automated traffic to prevent legitimate customers from connecting. The bank has since resolved the traffic flood and restored access across its digital platforms.\n\nNAB stressed that the disruption was strictly an access outage rather than a data theft event, noting there is no evidence that customer accounts, balances, or personal details were compromised.\n\nAddressing the broader cyber landscape, the bank stated that DDoS attacks remain an ongoing threat to financial institutions and essential infrastructure globally, reinforcing the need for sustained investment in cyber resilience alongside close cooperation between banks, regulators, and government agencies.\n\n> \"From approximately 4.45pm AEDT on Wednesday December 9, NAB customers experienced disruption to Internet and app banking services. We sincerely apologise for the inconvenience this caused.\"\n> - National Australia Bank Statement\n\nCustomers who attempted to process payments or transfers during the outage are advised to check their transaction history before retrying any payments to avoid duplicates. Anyone experiencing ongoing access issues or concerned about suspicious messages impersonating the bank can contact NAB directly on 13 22 65 or visit the official NAB Service Status page at nab.com.au.",
+   "featured": false,
+   "credit": "⠀",
+   "image": "https://raw.githubusercontent.com/CodyBjorksten/StateWatch/newsroom/media/mxgqncz37a8.jpg"
+  },
   {
    "id": "aged-care-provider-estia-health-confirms-cyber-i-acty",
    "author": "Cody Bjorksten",
