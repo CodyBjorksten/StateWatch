@@ -13,9 +13,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap">
 <link rel="stylesheet" href="assets/site.css">
 <script>
-/* Public opening: Wednesday 9 December 2026, 1:30PM Melbourne time (AEDT, UTC+11).
+/* Public opening: Wednesday 9 December 2026, 1:25PM Melbourne time (AEDT, UTC+11).
    Until then visitors see the countdown. Add ?preview to the address to view the full site early. */
-window.SW_LAUNCH = Date.parse('2026-12-09T13:30:00+11:00');
+window.SW_LAUNCH = Date.parse('2026-12-09T13:25:00+11:00');
 (function () {
   var preview = /[?&]preview(=|&|$)/.test(location.search);
   if (!preview && Date.now() < window.SW_LAUNCH) document.documentElement.classList.add('locked');
@@ -24,21 +24,21 @@ window.SW_LAUNCH = Date.parse('2026-12-09T13:30:00+11:00');
 </head>
 <body>
 
-<!-- ===================== Before 1:30PM ===================== -->
+<!-- ===================== Before 1:25PM ===================== -->
 <div id="prelaunch">
   <header class="hero pre">
     <div class="inner">
       <div class="topbar"><img class="logo" src="assets/logo.png" alt="StateWatch Victoria" width="240" height="55"></div>
       <div class="copy">
         <span class="pill"><i></i>Opening today</span>
-        <h1>StateWatch Victoria opens at 1:30PM</h1>
+        <h1>StateWatch Victoria opens at 1:25PM</h1>
         <p>Fire danger, emergencies and cyber attacks, in plain view. Live Fire Watch and road disruption feeds open to the public today.</p>
         <div class="count" role="timer" aria-live="off" aria-label="Time until opening">
           <div><b id="c-h">00</b><span>Hours</span></div>
           <div><b id="c-m">00</b><span>Minutes</span></div>
           <div><b id="c-s">00</b><span>Seconds</span></div>
         </div>
-        <small>Wednesday 9 December 2026, 1:30PM Melbourne time</small>
+        <small>Wednesday 9 December 2026, 1:25PM Melbourne time</small>
       </div>
     </div>
   </header>
