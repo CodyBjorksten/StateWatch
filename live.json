@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T12:36:03.702Z",
+ "updated": "2026-12-09T12:36:23.917Z",
  "breaking": {
   "active": false,
   "text": "",
@@ -33,10 +33,11 @@
    "author": "Cody Bjorksten",
    "role": "Live News Specialist",
    "kind": "update",
-   "headline": "",
+   "headline": "LIVE COVERAGE TEMPORARILY PAUSED",
    "body": "StateWatch Victoria's live coverage of the ongoing cybersecurity incidents affecting Australian businesses and organisations has been temporarily paused following an extensive day of monitoring, reporting and publishing updates.\n\nOur team has been working throughout the day to follow developments, monitor official announcements and keep readers informed. Following these extended coverage efforts, the team is now taking a well deserved sleep before returning to continue reporting tomorrow morning.\n\n**Live coverage is scheduled to resume at 10:00 AM Melbourne time.**\n\nUpon resumption, StateWatch Victoria will continue monitoring developments, including new incident disclosures, official statements from affected organisations, potential data exposures and updates from relevant Australian authorities.\n\nThank you for following StateWatch Victoria!",
    "image": "https://raw.githubusercontent.com/CodyBjorksten/StateWatch/newsroom/media/mxg43d1xhn4.jpg",
-   "credit": "ㅤ"
+   "credit": "ㅤ",
+   "edited": "2026-12-09T12:36:23.917Z"
   }
  ],
  "archive": []
