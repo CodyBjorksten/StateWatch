@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T12:16:44.366Z",
+ "updated": "2026-12-09T12:17:42.979Z",
  "breaking": {
   "active": false,
   "text": "",
@@ -24,7 +24,8 @@
    "headline": "",
    "body": "StateWatch Victoria is providing live coverage of the ongoing cybersecurity incidents affecting Australian businesses, organisations and essential services.\n\nFollow this live feed for the latest confirmed developments, affected companies, official statements, service disruptions and updates from relevant authorities.\n\nWe will continue monitoring the situation and publishing verified information as it becomes available.",
    "image": "https://raw.githubusercontent.com/CodyBjorksten/StateWatch/newsroom/media/mxg3ei0raev.jpg",
-   "credit": "CyberDaily"
+   "credit": "CyberDaily | https://www.cyberdaily.au/",
+   "edited": "2026-12-09T12:17:42.979Z"
   }
  ],
  "archive": []
