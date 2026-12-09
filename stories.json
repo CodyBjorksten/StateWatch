@@ -1,6 +1,22 @@
 {
- "updated": "2026-12-09T22:07:43.944Z",
+ "updated": "2026-12-09T22:52:46.462Z",
  "stories": [
+  {
+   "id": "aged-care-provider-estia-health-confirms-cyber-i-acty",
+   "author": "Cody Bjorksten",
+   "role": "Live News Specialist",
+   "published": "2026-12-09T22:52:46.462Z",
+   "updated": "2026-12-09T22:52:46.462Z",
+   "corrections": [],
+   "title": "Aged Care Provider Estia Health Confirms Cyber Incident After Online Data Claim",
+   "standfirst": "Estia Health has confirmed a cybersecurity incident after an unauthorised party claimed online to possess company information. Care across its homes continues as normal while specialists investigate and federal authorities are notified",
+   "section": "Cyber Security",
+   "tags": [],
+   "body": "Aged care operator Estia Health has confirmed it recently experienced a cybersecurity incident involving unauthorised external access to its systems, with an outside party claiming online to hold Estia Health information.\n\nIn a media release issued on Tuesday, December 8, the provider stated it acted immediately to contain the incident and is working urgently with independent cybersecurity specialists to determine the nature and extent of any information claimed. Estia Health has notified both the **Australian Cyber Security Centre** and the **Office of the Australian Information Commissioner**, confirming it will continue to meet its legal and regulatory obligations while investigations continue.\n\nEstia Health emphasised that care delivery and operations across its homes have not been affected and continue as normal.\n\nThe company has urged residents, families, and employees to watch out for unexpected phone calls, emails, text messages, or WhatsApp messages claiming to be from Estia Health, noting that it will never ask for passwords, bank details, or payment through those channels\n\nAlongside its operational update, Estia Health addressed the impact on its community by apologising for the breach and pledging ongoing communication as the investigation progresses.\n\n> \"We understand the trust residents, families and employees place in us to protect their personal information, and we sincerely apologise that this has happened. We remain committed to keeping those affected informed as further information becomes available.\"\n> — Julie Connolly, Media Contact\n\nResidents, families, and employees seeking further information or wishing to raise concerns can contact Estia Health directly on 1300 682 833 or via email at info@estiahealth.com.au. Those concerned about potential identity theft or cybercrime can also contact the Australian Cyber Security Centre 24/7 hotline on 1300 292 371 (1300 CYBER1).",
+   "featured": false,
+   "credit": "Estia Health | Media Release",
+   "image": "https://raw.githubusercontent.com/CodyBjorksten/StateWatch/newsroom/media/mxgq4gnibyw.jpg"
+  },
   {
    "id": "customer-data-exposed-as-4wd-supacentre-pulls-we-cgs7",
    "author": "Cody Bjorksten",
