@@ -1,12 +1,19 @@
 {
- "updated": "2026-12-09T00:00:00Z",
+ "updated": "2026-12-09T12:14:23.860Z",
  "breaking": {
   "active": false,
   "text": "",
   "link": "",
   "time": null
  },
- "event": null,
+ "event": {
+  "id": "australia-wide-cybersecurity-incidents-and-devel-4j7d",
+  "title": "Australia-Wide Cybersecurity Incidents and Developments",
+  "summary": "This live coverage tracks the growing number of cyberattacks and data breaches affecting Australian businesses and organisations. StateWatch Victoria is monitoring confirmed incidents, service disruptions, potential data exposures and official statements from affected companies and government agencies.\n\nRecent incidents have involved major retailers, telecommunications and technology providers, healthcare organisations and essential services, raising concerns about the security of Australians' personal information and business operations.",
+  "status": "live",
+  "started": "2026-12-09T12:14:23.860Z",
+  "ended": null
+ },
  "posts": [],
  "archive": []
 }
