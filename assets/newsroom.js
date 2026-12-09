@@ -11,15 +11,16 @@
   /* ---------------- live module ---------------- */
   function liveHtml(d) {
     var ev = d && d.event, archive = (d && d.archive) || [];
-    if (ev && ev.status === 'live') {
+    if (ev && (ev.status === 'live' || ev.status === 'paused')) {
+      var paused = ev.status === 'paused';
       var ps = (d.posts || []).slice().sort(function (a, b) { return new Date(b.time) - new Date(a.time); });
       var pic = ps.filter(function (p) { return NR.safeUrl(p.image); })[0];
       var ups = ps.slice(0, 3).map(function (p) { return '<li><time>' + esc(NR.time(p.time)) + '</time><span>' + esc(p.headline || NR.plain(p.body, 110)) + '</span></li>'; }).join('');
-      return '<div class="lhero"><div class="tx"><span class="lv"><i></i>Live</span><h2><a href="live.html">' + esc(ev.title) + '</a></h2>' +
-        (ev.summary ? '<p class="sum">' + esc(NR.plain(ev.summary, 220)) + '</p>' : '') +
+      return '<div class="lhero"><div class="tx"><span class="lv' + (paused ? ' paused' : '') + '"><i></i>' + (paused ? 'Paused' : 'Live') + '</span><h2><a href="live.html">' + esc(ev.title) + '</a></h2>' +
+        (paused && ev.resume ? '<p class="sum"><b>' + esc(ev.resume) + '</b></p>' : (ev.summary ? '<p class="sum">' + esc(NR.plain(ev.summary, 220)) + '</p>' : '')) +
         (ups ? '<ul class="ups" aria-label="Latest updates">' + ups + '</ul>' : '') +
         '<div class="meta">' + ps.length + ' update' + (ps.length === 1 ? '' : 's') + (ps[0] ? ' · last ' + esc(NR.ago(ps[0].time)) : '') + '</div>' +
-        '<a class="btn primary go" href="live.html">Follow live coverage →</a></div>' +
+        '<a class="btn primary go" href="live.html">' + (paused ? 'Read the coverage so far →' : 'Follow live coverage →') + '</a></div>' +
         '<div class="ph' + (pic ? '' : ' none') + '"' + (pic ? ' style="background-image:url(\'' + esc(pic.image) + '\')" role="img" aria-label="' + esc(pic.headline || 'Latest photo') + '"' : '') + '>' + (pic ? '' : '<img src="assets/logo.png" alt="">') + '</div></div>';
     }
     var past = archive.slice().reverse().slice(0, 4).map(function (a) { return '<a href="live.html?id=' + encodeURIComponent(a.id) + '">' + esc(a.title) + '</a>'; }).join('');
@@ -28,7 +29,7 @@
   }
   function paintLive(d) {
     S.live = d; $('#live-root').innerHTML = liveHtml(d);
-    var on = d && d.event && d.event.status === 'live', a = $('#secnav-in a[href="#live"]');
+    var on = d && d.event && (d.event.status === 'live' || d.event.status === 'paused'), a = $('#secnav-in a[href="#live"]');
     if (a) { a.className = on ? 'livelink' : ''; a.innerHTML = (on ? '<i></i>' : '') + 'Live coverage'; }
   }
   function pollLive() { NR.live().then(function (d) { if (d && JSON.stringify(d) !== JSON.stringify(S.live)) paintLive(d); }); }

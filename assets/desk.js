@@ -112,40 +112,49 @@
       return Promise.all([readFile('live.json'), readFile('stories.json')]);
     }).then(function (r) {
       S.live = liveDefault(r[0].data); S.stories = (r[1].data && r[1].data.stories) || [];
-      $('#app').hidden = false; $('#connect').hidden = true;
+      $('#app').hidden = false; $('#connect').hidden = true; $('#out-btn').hidden = false;
+      $('#me').classList.add('on'); $('#me-name').textContent = who() + (role() ? ' · ' + role() : ''); $('#me-av').textContent = (who().split(/\s+/).map(function (w) { return w[0]; }).join('').slice(0, 2) || '?').toUpperCase();
       renderLive(); renderStories(); fillBreaking();
     }).catch(function (e) { tok = ''; say('#connect-status', e.message === 'Bad credentials' ? 'That token was not accepted.' : e.message, 'err'); });
   }
 
   /* ---------------- live coverage ---------------- */
+  var STS = [
+    ['live', 'Live', 'Readers see updates as they happen.'],
+    ['paused', 'Paused', 'A short break. Readers see a banner saying when you are back.'],
+    ['ended', 'Ended', 'Coverage is finished. The page stays up as a record.']
+  ];
   function renderLive() {
     var d = S.live, ev = d.event, el = $('#live-state');
     if (!ev) {
-      el.innerHTML = '<h2>Start live coverage</h2><p class="hint">Only one live event runs at a time. Readers see it at the top of the Newsroom and in the site banner.</p>' +
+      el.innerHTML = '<h2>Start live coverage</h2><p class="sub">Only one live event runs at a time. Readers see it at the top of the Newsroom and in the site banner.</p>' +
         '<label class="f">Live coverage title<input class="in" id="l-title" maxlength="140" placeholder="e.g. Bushfire near Heathcote: live updates"></label>' +
-        '<label class="f">Summary<small>What readers need to know first. Markdown allowed.</small><textarea class="in" id="l-sum" style="min-height:90px"></textarea></label>' +
-        '<div class="row-btn"><button class="btn primary" id="l-go" type="button">Go live</button><span class="status" id="l-status"></span></div>';
+        '<label class="f">What we know<small>The summary readers see first. Keep it short and factual.</small><textarea class="in" id="l-sum" data-editor style="min-height:110px"></textarea></label>' +
+        '<div class="row-btn"><button class="btn primary" id="l-go" type="button">Go live</button><span class="status" id="l-status" role="status"></span></div>';
+      mountEditors(el);
       $('#composer').hidden = true; $('#posts-card').hidden = d.posts.length === 0; return renderPosts();
     }
-    var live = ev.status === 'live';
-    el.innerHTML = '<h2>' + (live ? '<span class="pill-ok">Live now</span>' : '<span class="pill-ok" style="background:#e3e8f0;color:#334">Ended</span>') + '</h2>' +
+    var st = STS.some(function (x) { return x[0] === ev.status; }) ? ev.status : 'ended';
+    el.innerHTML = '<h2><span class="pill-ok ' + st + '">' + esc(NR.STATUS[st].badge) + '</span>Coverage settings</h2><p class="sub">Choose what readers see. You can change this at any time.</p>' +
+      '<div class="stsel" role="group" aria-label="Coverage status">' + STS.map(function (x) { return '<button type="button" class="s-' + x[0] + '" data-st="' + x[0] + '" aria-pressed="' + (x[0] === st) + '"><span><i></i>' + x[1] + '</span><small>' + x[2] + '</small></button>'; }).join('') + '</div>' +
+      '<label class="f" id="resume-f"' + (st === 'paused' ? '' : ' hidden') + '>Back-at note <small>Shown to readers while paused, e.g. "Back at 10:00 AM Melbourne time".</small><input class="in" id="l-resume" maxlength="140" value="' + esc(ev.resume || '') + '"></label>' +
       '<label class="f">Title<input class="in" id="l-title" maxlength="140" value="' + esc(ev.title) + '"></label>' +
-      '<label class="f">Summary<textarea class="in" id="l-sum" style="min-height:90px">' + esc(ev.summary || '') + '</textarea></label>' +
+      '<label class="f">What we know<small>The summary readers see first.</small><textarea class="in" id="l-sum" data-editor style="min-height:110px">' + esc(ev.summary || '') + '</textarea></label>' +
       '<div class="row-btn"><button class="btn dark" id="l-save" type="button">Save details</button>' +
-      (live ? '<button class="btn line" id="l-end" type="button">End coverage</button>' : '<button class="btn line" id="l-reopen" type="button">Reopen coverage</button>') +
-      '<button class="btn line" id="l-arch" type="button">Archive and start new coverage</button><span class="status" id="l-status"></span></div>';
+      '<button class="btn line" id="l-arch" type="button">Archive and start new coverage</button><span class="status" id="l-status" role="status"></span></div>';
+    mountEditors(el);
     $('#composer').hidden = false; $('#posts-card').hidden = false; renderPosts();
   }
   function renderPosts() {
     var p = S.live.posts.slice().sort(function (a, b) { return new Date(b.time) - new Date(a.time); });
     $('#posts-list').innerHTML = p.length ? p.map(function (x) {
-      return '<div class="dpost"><div><b>' + esc(x.headline || NR.plain(x.body, 90)) + '</b><small>' + esc(NR.stamp(x.time)) + ' · ' + esc(x.kind === 'key' ? 'Key event' : x.kind === 'breaking' ? 'Breaking' : 'Update') + ' · ' + esc(x.author || '') + '</small></div>' +
+      return '<div class="dpost"><div><b>' + (x.kind === 'key' ? '<span class="tagk">Key event</span>' : x.kind === 'breaking' ? '<span class="tagk breaking">Breaking</span>' : '') + esc(x.headline || NR.plain(x.body, 90)) + '</b><small>' + esc(NR.stamp(x.time)) + ' · ' + esc(x.author || '') + (x.edited ? ' · edited' : '') + '</small></div>' +
         '<div class="mini"><button type="button" data-pedit="' + esc(x.id) + '">Edit</button><button type="button" data-pdel="' + esc(x.id) + '">Delete</button></div></div>';
     }).join('') : '<p class="hint">No updates yet.</p>';
   }
   function resetComposer() {
     S.editPost = null; S.pImg = ''; ['#p-head', '#p-body', '#p-credit'].forEach(function (s) { $(s).value = ''; }); $('#p-file').value = ''; $('#p-kind').value = 'update';
-    showImg('#p-imgprev', ''); $('#comp-title').textContent = 'Post an update'; $('#p-send').textContent = 'Post update'; $('#p-cancel').hidden = true; ls('sw_draft_post', '');
+    showImg('#p-imgprev', ''); fire('#p-body'); $('#comp-title').textContent = 'Post an update'; $('#p-send').textContent = 'Post update'; $('#p-cancel').hidden = true; ls('sw_draft_post', '');
   }
   function sendPost() {
     var body = $('#p-body').value.trim(), head = $('#p-head').value.trim(), file = $('#p-file').files[0];
@@ -180,7 +189,7 @@
   }
   function resetStory() {
     S.editStory = null; S.sImg = ''; ['#s-head', '#s-stand', '#s-tags', '#s-body', '#s-credit', '#s-corrtext'].forEach(function (s) { $(s).value = ''; }); $('#s-file').value = ''; $('#s-feat').value = '0';
-    showImg('#s-imgprev', ''); $('#s-title').textContent = 'New story'; $('#s-pub').textContent = 'Publish story'; $('#s-new').hidden = true; $('#s-corr').hidden = true; $('#s-preview').hidden = true; ls('sw_draft_story', '');
+    showImg('#s-imgprev', ''); fire('#s-body'); $('#s-title').textContent = 'New story'; $('#s-pub').textContent = 'Publish story'; $('#s-new').hidden = true; $('#s-corr').hidden = true; $('#s-preview').hidden = true; ls('sw_draft_story', '');
   }
   function publishStory() {
     var f = storyForm(), file = $('#s-file').files[0], editing = S.editStory;
@@ -205,13 +214,113 @@
     var s = S.stories.filter(function (x) { return x.id === id; })[0]; if (!s) return;
     S.editStory = id; S.sImg = s.image || '';
     $('#s-head').value = s.title; $('#s-stand').value = s.standfirst || ''; $('#s-sec').value = s.section || SW.sections[0]; $('#s-tags').value = (s.tags || []).join(', ');
-    $('#s-body').value = s.body || ''; $('#s-credit').value = s.credit || ''; $('#s-feat').value = s.featured ? '1' : '0'; showImg('#s-imgprev', S.sImg);
+    $('#s-body').value = s.body || ''; fire('#s-body'); $('#s-credit').value = s.credit || ''; $('#s-feat').value = s.featured ? '1' : '0'; showImg('#s-imgprev', S.sImg);
     $('#s-title').textContent = 'Edit story'; $('#s-pub').textContent = 'Save changes'; $('#s-new').hidden = false; $('#s-corr').hidden = false;
     $('#s-head').scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
   /* ---------------- breaking ---------------- */
-  function fillBreaking() { var b = S.live.breaking || {}; $('#b-text').value = b.active ? b.text : ''; $('#b-link').value = b.active ? (b.link || '') : ''; }
+  function fillBreaking() { var b = S.live.breaking || {}; $('#b-text').value = b.active ? b.text : ''; $('#b-link').value = b.active ? (b.link || '') : ''; $('#b-prev').innerHTML = b.active && b.text ? '<div class="bar breaking"><b>Breaking</b><span>' + esc(b.text) + '</span></div>' : ''; }
+
+  function setStatus(btn) {
+    var to = btn.dataset.st; if (btn.getAttribute('aria-pressed') === 'true') return;
+    if (to === 'ended' && !confirm('End this coverage? Readers will see it as ended. You can switch back to Live or Paused later.')) return;
+    var rs = ($('#l-resume') || { value: '' }).value.trim();
+    $$('.stsel button').forEach(function (b) { b.disabled = true; }); say('#l-status', 'Working…');
+    mutLive(function (d) {
+      if (!d.event) throw new Error('There is no live coverage running.');
+      d.event.status = to; d.event.ended = to === 'ended' ? now() : null;
+      if (to === 'paused') d.event.resume = rs || d.event.resume || ''; else delete d.event.resume;
+    }, to === 'live' ? 'Coverage live' : to === 'paused' ? 'Pause coverage' : 'End coverage').then(function () { renderLive(); say('#l-status', to === 'live' ? 'You are live.' : to === 'paused' ? 'Coverage paused.' : 'Coverage ended.', 'ok'); }, function (e) { renderLive(); say('#l-status', e.message || String(e), 'err'); });
+  }
+
+  /* ---------------- formatting editor ---------------- */
+  var GUIDE = [
+    ['Text style', [
+      ['**bold**', ''], ['*italic*', ''], ['__underline__', ''], ['~~strikethrough~~', ''], ['==highlight==', 'Marks a key phrase.'], ['`code`', 'For names, codes or file paths.'], ['||spoiler||', 'Hidden until the reader clicks it.']]],
+    ['Quotes', [
+      ['> A single-line quote', 'Start a line with > and a space. Several > lines in a row make one quote.'],
+      ['> The statement was made late on Tuesday.\n> — Spokesperson, Department', 'End with a line starting — to credit the source.'],
+      ['>>> A longer quote\nthat runs over several\n\nparagraphs\n<<<', 'Starts with >>> and stops at a line with <<< (or the end of the post).']]],
+    ['Headings and structure', [
+      ['# Large heading', ''], ['## Heading', ''], ['### Small heading', ''], ['-# Small print under a post', 'Good for sources and notes.'], ['---', 'A divider line on its own.']]],
+    ['Lists', [
+      ['- First point\n- Second point', ''], ['1. Step one\n2. Step two', ''], ['- [ ] Still to confirm\n- [x] Confirmed', 'A checklist.']]],
+    ['Call-out boxes', [
+      ['!info Services are running as normal.', 'Blue box. A call-out runs until the next blank line.'],
+      ['!warning Avoid the area if you can.', 'Amber box.'], ['!alert Leave now if you are in the warning zone.', 'Red box. Use for urgent safety information.'], ['!success Power has been restored.', 'Green box. Use for confirmed good news.']]],
+    ['Links and code blocks', [
+      ['[Read the warning](https://www.emergency.vic.gov.au/)', 'Links must start with https://'], ['https://www.cfa.vic.gov.au/', 'A bare https:// address becomes a link on its own.'],
+      ['```\nline one\nline two\n```', 'Three backticks above and below make a code block.']]]
+  ];
+  function guideHtml() {
+    return '<p class="hint" style="margin:14px 0 0">Type the characters on the left and readers see the result on the right. The toolbar above each editor inserts them for you, and <b>Preview</b> shows exactly what will be published. Nothing here can break existing posts.</p>' +
+      GUIDE.map(function (g) {
+        return '<h3>' + esc(g[0]) + '</h3>' + g[1].map(function (r) { return '<div class="grow"><pre><code>' + esc(r[0]) + '</code></pre><div class="res rt">' + NR.md(r[0]) + '</div>' + (r[1] ? '<div class="gnote">' + esc(r[1]) + '</div>' : '') + '</div>'; }).join('');
+      }).join('') + '<h3>Shortcuts</h3><p class="hint">Ctrl/⌘ + B bold · I italic · U underline · K link</p>';
+  }
+  function openGuide() { var g = $('#guide'); if (!g.dataset.built) { $('#guide-body').innerHTML = guideHtml(); g.dataset.built = '1'; } if (g.showModal) { if (!g.open) g.showModal(); } else g.setAttribute('open', ''); }
+  function wrap(ta, pre, post, ph) {
+    var v = ta.value, a = ta.selectionStart, b = ta.selectionEnd, sel = v.slice(a, b);
+    if (sel && v.slice(a - pre.length, a) === pre && v.slice(b, b + post.length) === post) {   // toggle off
+      ta.value = v.slice(0, a - pre.length) + sel + v.slice(b + post.length); ta.setSelectionRange(a - pre.length, b - pre.length);
+    } else {
+      var t = sel || ph; ta.value = v.slice(0, a) + pre + t + post + v.slice(b); ta.setSelectionRange(a + pre.length, a + pre.length + t.length);
+    }
+  }
+  function prefixLines(ta, fn) {
+    var v = ta.value, a = ta.selectionStart, b = ta.selectionEnd, s0 = v.lastIndexOf('\n', a - 1) + 1, e0 = v.indexOf('\n', b); if (e0 < 0) e0 = v.length;
+    var lines = v.slice(s0, e0).split('\n'), out = fn(lines);
+    ta.value = v.slice(0, s0) + out.join('\n') + v.slice(e0); ta.setSelectionRange(s0, s0 + out.join('\n').length);
+  }
+  function togglePrefix(ta, pre) { prefixLines(ta, function (ls) { var all = ls.every(function (l) { return l.indexOf(pre) === 0; }); return ls.map(function (l) { return all ? l.slice(pre.length) : pre + l; }); }); }
+  function insertBlock(ta, text) {
+    var v = ta.value, a = ta.selectionStart, lead = a > 0 && v[a - 1] !== '\n' ? '\n' : '';
+    ta.value = v.slice(0, a) + lead + text + '\n' + v.slice(ta.selectionEnd); var p = a + lead.length + text.length + 1; ta.setSelectionRange(p, p);
+  }
+  var ACT = {
+    bold: function (t) { wrap(t, '**', '**', 'bold text'); }, italic: function (t) { wrap(t, '*', '*', 'italic text'); }, underline: function (t) { wrap(t, '__', '__', 'underlined'); },
+    strike: function (t) { wrap(t, '~~', '~~', 'struck out'); }, mark: function (t) { wrap(t, '==', '==', 'highlighted'); }, code: function (t) { wrap(t, '`', '`', 'code'); }, spoiler: function (t) { wrap(t, '||', '||', 'spoiler'); },
+    quote: function (t) { togglePrefix(t, '> '); }, bquote: function (t) { var a = t.selectionStart, b = t.selectionEnd, sel = t.value.slice(a, b) || 'Quote text'; t.value = t.value.slice(0, a) + (a && t.value[a - 1] !== '\n' ? '\n' : '') + '>>> ' + sel + '\n<<<\n' + t.value.slice(b); },
+    heading: function (t) { togglePrefix(t, '## '); }, bullets: function (t) { togglePrefix(t, '- '); },
+    numbers: function (t) { prefixLines(t, function (ls) { var all = ls.every(function (l) { return /^\d+\.\s/.test(l); }); return ls.map(function (l, i) { return all ? l.replace(/^\d+\.\s/, '') : (i + 1) + '. ' + l; }); }); },
+    check: function (t) { togglePrefix(t, '- [ ] '); }, rule: function (t) { insertBlock(t, '---'); },
+    link: function (t) {
+      var a = t.selectionStart, b = t.selectionEnd, sel = t.value.slice(a, b), url = window.prompt('Link address (must start with https://)', 'https://');
+      if (!url) return; if (!/^https:\/\//i.test(url)) { alert('Links must start with https://'); return; }
+      var txt = sel || 'link text'; t.value = t.value.slice(0, a) + '[' + txt + '](' + url.trim() + ')' + t.value.slice(b);
+    }
+  };
+  var BAR = [['bold', '<b>B</b>', 'Bold (Ctrl+B)'], ['italic', '<i>I</i>', 'Italic (Ctrl+I)'], ['underline', '<u>U</u>', 'Underline (Ctrl+U)'], ['strike', '<s>S</s>', 'Strikethrough'], ['mark', 'Hl', 'Highlight'], 0,
+    ['quote', '❝', 'Quote: > text'], ['bquote', '❞❞', 'Multi-line quote: >>>'], ['heading', 'H', 'Heading'], ['bullets', '•', 'Bullet list'], ['numbers', '1.', 'Numbered list'], ['check', '☑', 'Checklist'], 0,
+    ['link', 'Link', 'Insert link (Ctrl+K)'], ['code', '&lt;/&gt;', 'Code'], ['spoiler', '▒', 'Spoiler'], ['rule', '—', 'Divider']];
+  function mountEditor(ta) {
+    if (ta.dataset.ed) return; ta.dataset.ed = '1';
+    var box = document.createElement('div'); box.className = 'ed';
+    box.innerHTML = '<div class="edbar" role="toolbar" aria-label="Formatting">' + BAR.map(function (x) { return x ? '<button type="button" data-act="' + x[0] + '" title="' + x[2] + '" aria-label="' + x[2] + '">' + x[1] + '</button>' : '<span class="g"></span>'; }).join('') +
+      '<select data-callout aria-label="Insert call-out box"><option value="">Call-out…</option><option value="info">Info (blue)</option><option value="warning">Warning (amber)</option><option value="alert">Alert (red)</option><option value="success">Confirmed (green)</option></select>' +
+      '<span class="tab"><button type="button" data-view="write" aria-pressed="true">Write</button><button type="button" data-view="preview" aria-pressed="false">Preview</button></span></div>' +
+      '<div class="edprev rt" hidden></div><div class="edfoot"><span class="cnt"></span><button type="button" data-guide>Formatting guide</button></div>';
+    ta.parentNode.insertBefore(box, ta); box.insertBefore(ta, box.querySelector('.edprev'));
+    var prev = box.querySelector('.edprev'), cnt = box.querySelector('.cnt');
+    var count = function () { var n = ta.value.length; cnt.textContent = n ? n + ' characters' : 'Quotes, bold, links and more are in the toolbar'; };
+    var view = function (v) { var pv = v === 'preview'; prev.hidden = !pv; ta.hidden = pv; if (pv) prev.innerHTML = NR.md(ta.value); box.querySelectorAll('[data-view]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.view === v)); }); };
+    box.addEventListener('mousedown', function (e) { if (e.target.closest('[data-act]')) e.preventDefault(); });   // keep the selection
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.act) { ta.focus(); ACT[b.dataset.act](ta); ta.dispatchEvent(new Event('input', { bubbles: true })); ta.focus(); }
+      else if (b.dataset.view) view(b.dataset.view);
+      else if ('guide' in b.dataset) openGuide();
+    });
+    box.querySelector('[data-callout]').addEventListener('change', function (e) { var k = e.target.value; e.target.value = ''; if (!k) return; ta.focus(); insertBlock(ta, '!' + k + ' '); ta.dispatchEvent(new Event('input', { bubbles: true })); });
+    ta.addEventListener('keydown', function (e) {
+      if (!(e.ctrlKey || e.metaKey) || e.shiftKey || e.altKey) return;
+      var k = { b: 'bold', i: 'italic', u: 'underline', k: 'link' }[e.key.toLowerCase()]; if (k) { e.preventDefault(); ACT[k](ta); ta.dispatchEvent(new Event('input', { bubbles: true })); }
+    });
+    ta.addEventListener('input', count); ta._refresh = function () { count(); view('write'); }; count();
+  }
+  function mountEditors(root) { Array.prototype.forEach.call((root || document).querySelectorAll('textarea[data-editor]'), mountEditor); }
+  function fire(sel) { var el = $(sel); if (el) { el.dispatchEvent(new Event('input', { bubbles: true })); if (el._refresh) el._refresh(); } }
 
   /* ---------------- events ---------------- */
   document.addEventListener('click', function (e) {
@@ -219,6 +328,8 @@
     if (t.closest('#connect-btn')) { var b0 = t.closest('button'); b0.disabled = true; connect().then(function () { b0.disabled = false; }); return; }
     var tab = t.closest('[data-t]');
     if (tab) { $$('[data-t]').forEach(function (b) { b.setAttribute('aria-pressed', String(b === tab)); }); ['live', 'stories', 'breaking'].forEach(function (n) { $('#t-' + n).hidden = n !== tab.dataset.t; }); return; }
+    var st = t.closest('[data-st]');
+    if (st) { setStatus(st); return; }
     var rm = t.closest('[data-rmimg]'); if (rm) { if (rm.dataset.rmimg === '#p-imgprev') { S.pImg = ''; } else { S.sImg = ''; } showImg(rm.dataset.rmimg, ''); return; }
     var btn = t.closest('button'); if (!btn) return;
     switch (btn.id) {
@@ -226,9 +337,7 @@
         var title = $('#l-title').value.trim(); if (!title) throw new Error('Add a title.');
         return mutLive(function (d) { if (d.event) throw new Error('Coverage is already running.'); d.event = { id: slug(title) + '-' + uid().slice(-4), title: title, summary: $('#l-sum').value.trim(), status: 'live', started: now(), ended: null }; d.posts = []; }, 'Start live coverage').then(renderLive);
       }, 'You are live.'); break;
-      case 'l-save': run(btn, '#l-status', function () { return mutLive(function (d) { d.event.title = $('#l-title').value.trim() || d.event.title; d.event.summary = $('#l-sum').value.trim(); }, 'Edit live details').then(renderLive); }, 'Saved.'); break;
-      case 'l-end': if (confirm('End live coverage? Readers will see it as ended. You can reopen it later.')) run(btn, '#l-status', function () { return mutLive(function (d) { d.event.status = 'ended'; d.event.ended = now(); }, 'End live coverage').then(renderLive); }, 'Coverage ended.'); break;
-      case 'l-reopen': run(btn, '#l-status', function () { return mutLive(function (d) { d.event.status = 'live'; d.event.ended = null; }, 'Reopen live coverage').then(renderLive); }, 'Live again.'); break;
+      case 'l-save': run(btn, '#l-status', function () { var title = $('#l-title').value.trim(), sum = $('#l-sum').value.trim(), rs = ($('#l-resume') || { value: '' }).value.trim(); return mutLive(function (d) { d.event.title = title || d.event.title; d.event.summary = sum; if (d.event.status === 'paused') d.event.resume = rs; }, 'Edit live details').then(renderLive); }, 'Saved.'); break;
       case 'l-arch': if (confirm('Archive this coverage and clear the live area so you can start a new one? The old coverage stays available under "Past live coverage".')) run(btn, '#l-status', function () {
         var ev = S.live.event, posts = S.live.posts, aid = ev.id;
         return readFile('live/' + aid + '.json').then(function (f) {
@@ -252,7 +361,7 @@
     }
     id = btn.dataset.pedit; if (id) {
       var p = S.live.posts.filter(function (x) { return x.id === id; })[0]; if (!p) return;
-      S.editPost = id; S.pImg = p.image || ''; $('#p-kind').value = p.kind || 'update'; $('#p-head').value = p.headline || ''; $('#p-body').value = p.body || ''; $('#p-credit').value = p.credit || ''; showImg('#p-imgprev', S.pImg);
+      S.editPost = id; S.pImg = p.image || ''; $('#p-kind').value = p.kind || 'update'; $('#p-head').value = p.headline || ''; $('#p-body').value = p.body || ''; $('#p-credit').value = p.credit || ''; showImg('#p-imgprev', S.pImg); fire('#p-body');
       $('#comp-title').textContent = 'Edit update'; $('#p-send').textContent = 'Save changes'; $('#p-cancel').hidden = false; $('#composer').scrollIntoView({ behavior: 'smooth' });
     }
     id = btn.dataset.pdel; if (id && confirm('Delete this update?')) mutLive(function (d) { d.posts = d.posts.filter(function (x) { return x.id !== id; }); }, 'Delete live update').then(renderPosts, function (er) { alert(er.message); });
@@ -270,8 +379,15 @@
 
   /* boot */
   $('#who').value = ls('sw_who') || ''; $('#role').value = ls('sw_role') || '';
-  var dp = ls('sw_draft_post'); if (dp) $('#p-body').value = dp;
-  try { var ds = JSON.parse(ls('sw_draft_story') || 'null'); if (ds) { $('#s-head').value = ds.h || ''; $('#s-stand').value = ds.st || ''; $('#s-body').value = ds.b || ''; $('#s-tags').value = ds.t || ''; $('#s-credit').value = ds.c || ''; } } catch (e) { }
+  mountEditors(document);
+  var dp = ls('sw_draft_post'); if (dp) { $('#p-body').value = dp; fire('#p-body'); }
+  try { var ds = JSON.parse(ls('sw_draft_story') || 'null'); if (ds) { $('#s-head').value = ds.h || ''; $('#s-stand').value = ds.st || ''; $('#s-body').value = ds.b || ''; $('#s-tags').value = ds.t || ''; $('#s-credit').value = ds.c || ''; fire('#s-body'); } } catch (e) { }
   renderStories();
+  $('#open-guide').addEventListener('click', openGuide);
+  $('#guide-x').addEventListener('click', function () { var g = $('#guide'); if (g.close) g.close(); else g.removeAttribute('open'); });
+  $('#guide').addEventListener('click', function (e) { if (e.target === this && this.close) this.close(); });
+  $('#out-btn').addEventListener('click', function () { ss('sw_tok', null); location.reload(); });
+  function bannerPrev() { var tx = ($('#b-text').value || '').trim(); $('#b-prev').innerHTML = tx ? '<div class="bar breaking"><b>Breaking</b><span>' + esc(tx) + '</span></div>' : ''; }
+  document.addEventListener('input', function (e) { if (e.target.id === 'b-text') bannerPrev(); });
   var saved = ss('sw_tok'); if (saved && who()) { $('#token').value = saved; connect(); }
 })();

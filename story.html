@@ -39,6 +39,7 @@
 
 <script src="assets/config.js"></script>
 <script src="assets/nr.js"></script>
+<script src="assets/motion.js" defer></script>
 <script>
 (function () {
   var NR = window.NR, SW = window.SW, esc = NR.esc, id = new URLSearchParams(location.search).get('id');
@@ -52,7 +53,7 @@
     if (!s) { art.innerHTML = '<a class="crumb" href="newsroom.html">← Newsroom</a><div class="empty"><b>Story not found</b>It may have been removed or the link is incorrect. <a href="newsroom.html">Go to the Newsroom</a>.</div>'; return; }
     document.title = s.title + ' | StateWatch Victoria';
     var md = document.querySelector('meta[name=description]'); if (md) md.content = NR.plain(s.standfirst || s.body, 160);
-    var img = NR.safeUrl(s.image) ? '<figure><img src="' + esc(s.image) + '" alt="' + esc(s.title) + '">' + (s.credit ? '<figcaption>' + esc(s.credit) + '</figcaption>' : '') + '</figure>' : '';
+    var img = NR.safeUrl(s.image) ? '<figure><img src="' + esc(s.image) + '" alt="' + esc(s.title) + '">' + (NR.credit(s.credit) ? '<figcaption>' + NR.credit(s.credit) + '</figcaption>' : '') + '</figure>' : '';
     var by = [s.author ? '<strong>' + esc(s.author) + '</strong>' : '', s.role ? esc(s.role) : ''].filter(Boolean).join(', ');
     var upd = s.updated && s.updated !== s.published ? '<span>Updated ' + esc(NR.stamp(s.updated)) + '</span>' : '';
     var corr = (s.corrections && s.corrections.length) ? '<div class="corrbox"><h3 style="font:700 1.05rem var(--font-display);margin:0 0 10px;color:var(--ink)">Corrections and updates</h3><div class="corr">' + s.corrections.map(function (c) { return '<div><small>' + esc(NR.date(c.time)) + ', ' + esc(NR.time(c.time)) + '</small>' + esc(c.text) + '</div>'; }).join('') + '</div></div>' : '';

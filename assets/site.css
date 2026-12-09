@@ -198,3 +198,27 @@ footer a { color:#9cc7ff; }
   .panel-head h3 { font-size:1.3rem; }
   .count div { min-width:0; flex:1 1 0; } .count b { font-size:1.9rem; }
 }
+
+/* ---------- Motion (only when motion.js runs and the visitor has not asked for reduced motion) ---------- */
+.mo .rv { opacity:0; transform:translateY(22px); transition:opacity .7s cubic-bezier(.2,.7,.2,1) var(--d,0ms), transform .7s cubic-bezier(.2,.7,.2,1) var(--d,0ms); }
+.mo .rv.in { opacity:1; transform:none; }
+@media (prefers-reduced-motion:no-preference) {
+  .hero .copy > * { animation:heroin .8s cubic-bezier(.2,.7,.2,1) both; }
+  .hero .copy > :nth-child(1) { animation-delay:.05s; } .hero .copy > :nth-child(2) { animation-delay:.15s; } .hero .copy > :nth-child(3) { animation-delay:.28s; } .hero .copy > :nth-child(4) { animation-delay:.4s; }
+  .topbar { animation:heroin .7s ease-out both; }
+  @keyframes heroin { from { opacity:0; transform:translateY(16px); } }
+  .card, .scard, .tcard, .person { transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+  .card:hover, .scard:hover, .tcard:hover, .person:hover { transform:translateY(-4px); box-shadow:0 2px 4px rgba(11,22,38,.06),0 18px 40px rgba(11,22,38,.14); }
+  .btn.primary { background-image:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%); background-size:250% 100%; background-position:120% 0; }
+  .btn.primary:hover { background-position:-20% 0; transition:background-position .7s ease; }
+  .tabs [aria-selected="true"], .pillbtn { transition:background .2s,color .2s,border-color .2s,transform .15s; } .pillbtn:active { transform:scale(.96); }
+}
+.floatnav { position:fixed; inset:0 0 auto 0; z-index:50; background:rgba(11,22,38,.9); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-bottom:1px solid rgba(255,255,255,.1); transform:translateY(-102%); transition:transform .35s cubic-bezier(.2,.7,.2,1); }
+.floatnav.on { transform:none; }
+.floatnav .inner { display:flex; align-items:center; justify-content:space-between; gap:14px; padding-block:9px; }
+.floatnav img { display:block; height:28px; width:auto; }
+.floatnav nav { display:flex; gap:4px; }
+.floatnav nav a { color:#fff; text-decoration:none; font:600 .86rem/1 var(--font-display); padding:9px 13px; border-radius:999px; }
+.floatnav nav a:hover { background:rgba(255,255,255,.14); color:#fff; }
+@media (max-width:560px) { .floatnav nav a:nth-child(n+3) { display:none; } }
+.cards { grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); }

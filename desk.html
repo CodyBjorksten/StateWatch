@@ -10,54 +10,39 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/newsroom.css">
-<style>
-body { background:var(--band); }
-.desk { max-width:980px; margin-inline:auto; padding:24px max(20px,env(safe-area-inset-left,0px)) 80px; }
-.desk h1 { font:700 1.7rem/1.2 var(--font-display); color:var(--ink); margin:0 0 4px; }
-.dcard { background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:22px; box-shadow:var(--shadow); margin-top:18px; }
-.dcard h2 { font:700 1.2rem/1.3 var(--font-display); margin:0 0 12px; color:var(--ink); }
-.dcard h3 { font:600 1rem/1.3 var(--font-display); margin:18px 0 8px; color:var(--ink); }
-label.f { display:grid; gap:6px; font:600 .86rem/1.2 var(--font-display); color:var(--ink); margin-bottom:14px; }
-label.f small { font:400 .82rem/1.4 var(--font-body); color:var(--muted); }
-.in, textarea.in, select.in { font:400 1rem/1.4 var(--font-body); color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:11px 12px; width:100%; }
-textarea.in { min-height:130px; resize:vertical; }
-.two { display:grid; grid-template-columns:1fr 1fr; gap:14px; } .three { display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; }
-.row-btn { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:6px; }
-.btn.dark { background:var(--navy); color:#fff; } .btn.danger { background:#b3121f; color:#fff; }
-.btn.line { background:transparent; border:1px solid var(--line); color:var(--ink); }
-.btn[disabled] { opacity:.5; cursor:wait; }
-.status { margin-top:12px; font-size:.95rem; min-height:1.4em; } .status.err { color:#b3121f; } .status.ok { color:#0f6b38; }
-.dtabs { display:flex; gap:8px; flex-wrap:wrap; margin-top:18px; }
-.dpost { display:grid; grid-template-columns:1fr auto; gap:6px 14px; padding:12px 0; border-bottom:1px solid var(--line); align-items:start; }
-.dpost:last-child { border-bottom:0; } .dpost b { color:var(--ink); } .dpost small { color:var(--muted); display:block; }
-.mini { display:flex; gap:8px; } .mini button { font:600 .82rem var(--font-body); padding:7px 11px; border-radius:8px; border:1px solid var(--line); background:var(--surface); color:var(--ink); cursor:pointer; }
-.preview { border:1px dashed var(--line); border-radius:12px; padding:14px 16px; margin-top:12px; background:var(--bg); }
-.hint { font-size:.88rem; color:var(--muted); }
-.pill-ok { display:inline-block; font:700 .72rem var(--font-display); letter-spacing:.1em; text-transform:uppercase; padding:5px 9px; border-radius:999px; background:rgba(31,157,85,.14); color:#0f6b38; }
-.imgrow { display:flex; gap:10px; align-items:center; flex-wrap:wrap; } .imgrow img { height:60px; border-radius:8px; }
-@media (max-width:700px) { .two, .three { grid-template-columns:1fr; } }
-</style>
+<link rel="stylesheet" href="assets/desk.css">
 </head>
 <body>
-<header class="nr-top"><div class="inner">
-  <a href="index.html"><img src="assets/logo.png" alt="StateWatch Victoria" width="200" height="42"></a>
-  <nav><a href="newsroom.html" class="keep">View Newsroom</a></nav>
+<header class="dtop"><div class="inner">
+  <a href="index.html" aria-label="StateWatch Victoria home" style="padding:0;border:0"><img src="assets/logo.png" alt="StateWatch Victoria" width="160" height="34"></a>
+  <span class="ttl">Newsroom Desk</span><span class="sp"></span>
+  <span class="me" id="me"><span class="av" id="me-av"></span><span id="me-name"></span></span>
+  <a href="newsroom.html">View Newsroom</a>
+  <button class="lk" id="out-btn" type="button" hidden>Disconnect</button>
 </div></header>
 
 <main class="desk">
   <h1>Newsroom Desk</h1>
-  <p class="hint">Staff only. Publish live coverage, stories and the breaking banner. Changes appear on the public Newsroom within about a minute.</p>
+  <p class="lede">Staff only. Run live coverage, publish stories and control the breaking banner. Changes appear on the public Newsroom within about a minute.</p>
 
   <!-- connect -->
   <section class="dcard" id="connect">
-    <h2>1. Connect</h2>
+    <h2>Connect</h2>
+    <p class="sub">Your details appear on everything you publish.</p>
     <div class="two">
       <label class="f">Your name<input class="in" id="who" autocomplete="name" placeholder="e.g. Alex Smith"></label>
       <label class="f">Your role<input class="in" id="role" placeholder="e.g. Live News Specialist"></label>
     </div>
-    <label class="f">GitHub access token<small>A fine-grained token with Contents: read and write on this repository. It stays in this browser tab only and is never saved to the site.</small>
+    <label class="f">GitHub access token<small>A fine-grained token with Contents: Read and write on this repository. It stays in this browser tab only and is never saved to the site.</small>
       <input class="in" id="token" type="password" autocomplete="off" placeholder="github_pat_…"></label>
-    <div class="row-btn"><button class="btn dark" id="connect-btn" type="button">Connect</button><span class="status" id="connect-status"></span></div>
+    <div class="row-btn"><button class="btn dark" id="connect-btn" type="button">Connect</button><span class="status" id="connect-status" role="status"></span></div>
+    <details style="margin-top:18px"><summary class="hint" style="cursor:pointer;font-weight:600">How do I get a token?</summary>
+      <ol class="hint" style="margin:10px 0 0;padding-left:1.2em">
+        <li>GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token.</li>
+        <li>Resource owner: <b>CodyBjorksten</b>. Repository access: <b>Only select repositories</b> → StateWatch.</li>
+        <li>Repository permissions → <b>Add permissions</b> → <b>Contents: Read and write</b>.</li>
+        <li>Set an expiry, generate, copy the <code>github_pat_…</code> value and paste it above. Staff also need Write access on the repository.</li>
+      </ol></details>
   </section>
 
   <div id="app" hidden>
@@ -65,6 +50,7 @@ textarea.in { min-height:130px; resize:vertical; }
       <button class="pillbtn" data-t="live" aria-pressed="true">Live coverage</button>
       <button class="pillbtn" data-t="stories" aria-pressed="false">Stories</button>
       <button class="pillbtn" data-t="breaking" aria-pressed="false">Breaking banner</button>
+      <button class="pillbtn" id="open-guide" type="button" aria-pressed="false" style="margin-left:auto">Formatting guide</button>
     </div>
 
     <!-- LIVE -->
@@ -72,17 +58,18 @@ textarea.in { min-height:130px; resize:vertical; }
       <section class="dcard" id="live-state"></section>
       <section class="dcard" id="composer" hidden>
         <h2 id="comp-title">Post an update</h2>
+        <p class="sub">Updates appear on the live page straight away, newest first.</p>
         <div class="two">
-          <label class="f">Type<select class="in" id="p-kind"><option value="update">Update</option><option value="key">Key event</option><option value="breaking">Breaking</option></select></label>
+          <label class="f">Type<select class="in" id="p-kind"><option value="update">Update</option><option value="key">Key event (highlighted, listed in the timeline)</option><option value="breaking">Breaking (red highlight)</option></select></label>
           <label class="f">Headline <small>Optional for short updates</small><input class="in" id="p-head" maxlength="140"></label>
         </div>
-        <label class="f">Update<small>Plain text. Blank line = new paragraph. **bold**, *italic*, [link text](https://…), "- " for bullet points.</small><textarea class="in" id="p-body"></textarea></label>
+        <label class="f">Update<textarea class="in" id="p-body" data-editor placeholder="Write the update. Use the toolbar above for quotes, bold, links and more."></textarea></label>
         <div class="two">
           <label class="f">Photo (optional)<input class="in" id="p-file" type="file" accept="image/*"></label>
           <label class="f">Photo credit and source<small>Required when a photo is added. Only post photos we have the right to publish.</small><input class="in" id="p-credit" placeholder="e.g. Photo: Jane Citizen"></label>
         </div>
         <div class="imgrow" id="p-imgprev"></div>
-        <div class="row-btn"><button class="btn primary" id="p-send" type="button">Post update</button><button class="btn line" id="p-cancel" type="button" hidden>Cancel edit</button><span class="status" id="p-status"></span></div>
+        <div class="row-btn"><button class="btn primary" id="p-send" type="button">Post update</button><button class="btn line" id="p-cancel" type="button" hidden>Cancel edit</button><span class="status" id="p-status" role="status"></span></div>
       </section>
       <section class="dcard" id="posts-card" hidden><h2>Posted updates</h2><div id="posts-list"></div></section>
     </div>
@@ -92,19 +79,19 @@ textarea.in { min-height:130px; resize:vertical; }
       <section class="dcard">
         <h2 id="s-title">New story</h2>
         <label class="f">Headline<input class="in" id="s-head" maxlength="160"></label>
-        <label class="f">Standfirst <small>One or two sentences under the headline</small><textarea class="in" id="s-stand" style="min-height:70px" maxlength="300"></textarea></label>
+        <label class="f">Standfirst <small>One or two sentences under the headline. Plain text.</small><textarea class="in" id="s-stand" style="min-height:70px" maxlength="300"></textarea></label>
         <div class="three">
           <label class="f">Section<select class="in" id="s-sec"></select></label>
           <label class="f">Tags <small>Comma separated</small><input class="in" id="s-tags" placeholder="Bushfire, CFA"></label>
           <label class="f">Featured<select class="in" id="s-feat"><option value="0">No</option><option value="1">Yes, show in Top stories</option></select></label>
         </div>
-        <label class="f">Story<small>Blank line = new paragraph. ## Subheading. **bold**, *italic*, [link text](https://…), "- " bullets.</small><textarea class="in" id="s-body" style="min-height:260px"></textarea></label>
+        <label class="f">Story<textarea class="in" id="s-body" data-editor style="min-height:280px"></textarea></label>
         <div class="two">
           <label class="f">Main photo (optional)<input class="in" id="s-file" type="file" accept="image/*"></label>
           <label class="f">Photo credit and source<input class="in" id="s-credit"></label>
         </div>
         <div class="imgrow" id="s-imgprev"></div>
-        <div class="row-btn"><button class="btn line" id="s-prev" type="button">Preview</button><button class="btn primary" id="s-pub" type="button">Publish story</button><button class="btn line" id="s-new" type="button" hidden>Start a new story</button><span class="status" id="s-status"></span></div>
+        <div class="row-btn"><button class="btn line" id="s-prev" type="button">Preview page</button><button class="btn primary" id="s-pub" type="button">Publish story</button><button class="btn line" id="s-new" type="button" hidden>Start a new story</button><span class="status" id="s-status" role="status"></span></div>
         <div class="preview" id="s-preview" hidden></div>
         <div id="s-corr" hidden>
           <h3>Add a correction or update note</h3>
@@ -119,19 +106,20 @@ textarea.in { min-height:130px; resize:vertical; }
     <div id="t-breaking" hidden>
       <section class="dcard">
         <h2>Breaking banner</h2>
-        <p class="hint">Shows a red banner across the top of every page, including the homepage. Use for urgent, confirmed information only.</p>
+        <p class="sub">Shows a red banner across the top of every page, including the homepage. Use for urgent, confirmed information only.</p>
         <label class="f">Banner text<input class="in" id="b-text" maxlength="180"></label>
         <label class="f">Link (optional)<small>A story link such as story.html?id=… or any https:// address</small><input class="in" id="b-link"></label>
-        <div class="row-btn"><button class="btn primary" id="b-on" type="button">Publish banner</button><button class="btn line" id="b-off" type="button">Clear banner</button><span class="status" id="b-status"></span></div>
+        <div class="row-btn"><button class="btn primary" id="b-on" type="button">Publish banner</button><button class="btn line" id="b-off" type="button">Clear banner</button><span class="status" id="b-status" role="status"></span></div>
+        <div class="bprev" id="b-prev"></div>
       </section>
     </div>
   </div>
-
-  <section class="dcard">
-    <h2>Setup notes</h2>
-    <p class="hint">Create the token at GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens. Choose only the StateWatch repository, set an expiry, and give Contents: Read and write. Staff should use their own tokens so changes can be traced. Posts are saved in the <code>newsroom</code> branch of the repository.</p>
-  </section>
 </main>
+
+<dialog class="guide" id="guide" aria-labelledby="guide-h">
+  <div class="gh"><h2 id="guide-h">Formatting guide</h2><button class="btn line sm" id="guide-x" type="button">Close</button></div>
+  <div class="gb" id="guide-body"></div>
+</dialog>
 
 <script src="assets/config.js"></script>
 <script src="assets/nr.js"></script>
