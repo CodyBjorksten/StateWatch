@@ -1,0 +1,56 @@
+name: Update live feeds
+
+# Downloads the CFA / VicEmergency feeds and the road disruption APIs every 10 minutes
+# and publishes small JSON files to the `data` branch, which the website reads.
+# Needs one repository secret for the road feeds: TRANSPORT_API_KEY
+# (Settings > Secrets and variables > Actions > New repository secret).
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/fetch_feeds.py
+      - .github/workflows/update-feeds.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-feeds
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Load previous data (used if a feed is down)
+        run: |
+          mkdir -p prev
+          git fetch origin data --depth=1 || true
+          git show origin/data:fire.json > prev/fire.json 2>/dev/null || true
+          git show origin/data:roads.json > prev/roads.json 2>/dev/null || true
+
+      - name: Collect feeds
+        env:
+          TRANSPORT_API_KEY: ${{ secrets.TRANSPORT_API_KEY }}
+        run: python scripts/fetch_feeds.py out prev
+
+      - name: Publish to data branch
+        run: |
+          cd out
+          git init -q -b data
+          git config user.name "StateWatch feed bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add fire.json roads.json
+          git commit -q -m "Feed update $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data

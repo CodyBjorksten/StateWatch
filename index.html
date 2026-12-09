@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="StateWatch Victoria: independent coverage of fire danger, Victoria emergencies and cyber attacks. Coming soon.">
+<meta name="description" content="StateWatch Victoria: independent coverage of fire danger, Victoria emergencies and cyber attacks, with live fire and road disruption feeds.">
 <title>StateWatch Victoria</title>
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
@@ -11,113 +11,54 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="theme-color" content="#0b1626">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap">
-<style>
-:root {
-  --bg:#ffffff; --band:#f4f6fa; --surface:#ffffff; --ink:#0b1626; --body:#2a374d; --muted:#586680; --line:#e0e5ee;
-  --navy:#0b1626; --ember:#ff6a1f; --ember-text:#b23c06; --on-ember:#14100a;
-  --red:#c8202c; --blue:#1f5fd6; --link:#0b4f9e; --link-hover:#083a75;
-  --shadow:0 1px 2px rgba(11,22,38,.06),0 10px 30px rgba(11,22,38,.08);
-  --alert-bg:#fdecec; --alert-line:#b91c1c; --alert-ink:#5f1212;
-  --font-display:"Poppins","Helvetica Neue",Arial,sans-serif;
-  --font-body:"Inter",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --bg:#0a1424; --band:#0e1b2f; --surface:#122238; --ink:#f1f4fa; --body:#d1d9e8; --muted:#a8b4ca; --line:#243850; --ember-text:#ff9a5c; --red:#ff6b73; --blue:#7fb2ff; --link:#8fc0ff; --link-hover:#c2dcff; --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35); --alert-bg:#3a1212; --alert-line:#f87171; --alert-ink:#ffdada; color-scheme:dark; }
-}
-* { box-sizing:border-box; }
-html { scroll-behavior:smooth; }
-body { margin:0; background:var(--bg); color:var(--body); font:400 1.0625rem/1.65 var(--font-body); }
-a { color:var(--link); text-underline-offset:4px; }
-a:hover { color:var(--link-hover); }
-a:focus-visible, .btn:focus-visible { outline:3px solid var(--ember); outline-offset:3px; }
-.inner { max-width:1120px; margin-inline:auto; padding-left:max(20px,env(safe-area-inset-left,0px)); padding-right:max(20px,env(safe-area-inset-right,0px)); }
-
-/* Hero */
-.hero { position:relative; color:#fff; background:
-  linear-gradient(90deg,rgba(6,12,22,.94) 0%,rgba(6,12,22,.80) 38%,rgba(6,12,22,.35) 72%,rgba(6,12,22,.20) 100%),
-  linear-gradient(0deg,rgba(6,12,22,.85) 0%,rgba(6,12,22,0) 38%),
-  url("assets/hero.jpg") center 62%/cover no-repeat #0b1626;
-  min-height:min(86vh,720px); display:flex; }
-.hero .inner { display:flex; flex-direction:column; width:100%; padding-block:28px 56px; }
-.hero img.logo { align-self:flex-start; display:block; height:54px; width:auto; max-width:100%; }
-.hero .copy { margin-top:auto; padding-top:72px; }
-.pill { display:inline-flex; align-items:center; gap:10px; font:600 .8rem/1 var(--font-display); letter-spacing:.14em; text-transform:uppercase; color:#fff; background:rgba(255,106,31,.18); border:1px solid rgba(255,138,76,.6); padding:9px 14px; border-radius:999px; margin-bottom:22px; backdrop-filter:blur(6px); }
-.pill i { width:8px; height:8px; border-radius:50%; background:var(--ember); box-shadow:0 0 0 4px rgba(255,106,31,.25); }
-.hero h1 { font:700 clamp(2.2rem,5.6vw,4rem)/1.06 var(--font-display); letter-spacing:-.015em; margin:0 0 20px; max-width:15em; text-wrap:balance; }
-.hero p { margin:0; max-width:34em; font-size:1.18rem; color:#dbe3f0; }
-.cta { display:flex; flex-wrap:wrap; gap:12px; margin-top:30px; }
-.btn { display:inline-flex; align-items:center; gap:8px; font:600 1rem/1 var(--font-display); text-decoration:none; padding:15px 22px; border-radius:12px; transition:transform .15s, background .15s; }
-.btn:hover { transform:translateY(-1px); }
-.btn.primary { background:var(--ember); color:var(--on-ember); }
-.btn.primary:hover { background:#ff7d3a; color:var(--on-ember); }
-.btn.ghost { color:#fff; border:1px solid rgba(255,255,255,.4); background:rgba(255,255,255,.08); backdrop-filter:blur(6px); }
-.btn.ghost:hover { background:rgba(255,255,255,.16); color:#fff; }
-
-section { padding-block:72px 0; }
-.eyebrow { font:600 .78rem/1 var(--font-display); letter-spacing:.16em; text-transform:uppercase; color:var(--ember-text); margin:0 0 12px; }
-h2 { font:700 clamp(1.7rem,3.4vw,2.3rem)/1.15 var(--font-display); letter-spacing:-.01em; color:var(--ink); margin:0 0 14px; text-wrap:balance; }
-.lede { color:var(--muted); margin:0 0 32px; max-width:40em; }
-
-.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px; }
-.card { background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:28px; box-shadow:var(--shadow); }
-.ico { width:48px; height:48px; border-radius:14px; display:grid; place-items:center; background:rgba(255,106,31,.12); color:var(--ember-text); margin-bottom:18px; }
-.ico svg { width:26px; height:26px; display:block; }
-.card h3 { margin:0 0 8px; font:600 1.2rem/1.3 var(--font-display); color:var(--ink); }
-.card p { margin:0; font-size:1rem; color:var(--muted); }
-.chip { display:inline-block; margin-bottom:14px; font:600 .7rem/1 var(--font-display); letter-spacing:.12em; text-transform:uppercase; color:var(--ember-text); background:rgba(255,106,31,.12); padding:6px 10px; border-radius:999px; }
-
-.alert { margin-top:72px; display:flex; gap:18px; align-items:flex-start; background:var(--alert-bg); border:1px solid var(--alert-line); border-radius:20px; color:var(--alert-ink); padding:26px 28px; }
-.alert svg { width:30px; height:30px; flex:none; margin-top:2px; }
-.alert h2 { font:700 1.25rem/1.3 var(--font-display); color:inherit; margin:0 0 6px; }
-.alert p { margin:0 0 6px; font-size:1rem; } .alert p:last-child { margin:0; }
-.alert a { color:inherit; font-weight:600; }
-
-.contact { background:var(--band); margin-top:72px; padding-block:72px 76px; }
-.contact section { padding:0; }
-.people { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px; }
-.person { position:relative; background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:26px 22px 26px 26px; box-shadow:var(--shadow); overflow:hidden; display:flex; flex-direction:column; }
-.person::before { content:""; position:absolute; inset:0 0 auto 0; height:6px; background:var(--c); }
-.person .top { display:flex; align-items:center; gap:14px; margin-bottom:16px; }
-.person img { width:52px; height:52px; border-radius:14px; display:block; }
-.person h3 { margin:0; font:600 1.15rem/1.25 var(--font-display); color:var(--ink); }
-.person .role { margin:2px 0 0; font-size:.88rem; color:var(--muted); }
-.person p.what { margin:0 0 20px; font-size:1rem; color:var(--muted); flex:1; }
-.mail { display:inline-flex; align-items:center; gap:8px; font:600 .9rem/1.2 var(--font-body); color:var(--ink); text-decoration:none; background:var(--band); border:1px solid var(--line); border-radius:12px; padding:13px 12px; white-space:nowrap; }
-.mail svg { width:20px; height:20px; flex:none; color:var(--c); }
-.mail:hover { border-color:var(--c); color:var(--ink); }
-.person.founder { --c:var(--red); }
-.person.media { --c:var(--blue); }
-.person.support { --c:#ffffff; background:#0b1626; border-color:#0b1626; }
-.person.support img { box-shadow:0 0 0 1px rgba(255,255,255,.28); }
-.person.support h3 { color:#fff; } .person.support .role, .person.support p.what { color:#b8c4da; }
-.person.support .mail { background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.22); color:#fff; }
-.person.support .mail svg { color:#fff; }
-.hours { display:flex; gap:14px; align-items:flex-start; margin-top:28px; padding:20px 24px; background:var(--surface); border:1px solid var(--line); border-radius:16px; font-size:1rem; color:var(--body); }
-.hours svg { width:24px; height:24px; flex:none; color:var(--ember-text); margin-top:2px; }
-.hours strong { color:var(--ink); }
-
-footer { background:#060d18; color:#b8c4da; font-size:.95rem; }
-footer .inner { padding-block:30px calc(34px + env(safe-area-inset-bottom,0px)); display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px 32px; align-items:center; }
-footer strong { color:#fff; font-family:var(--font-display); }
-footer p { margin:0; }
-@media (max-width:640px) {
-  .hero { min-height:640px; background-image:linear-gradient(180deg,rgba(6,12,22,.78) 0%,rgba(6,12,22,.55) 40%,rgba(6,12,22,.92) 100%),url("assets/hero.jpg"); background-size:cover; background-position:68% 60%; }
-  .hero img.logo { height:44px; } section { padding-block:56px 0; } .alert { margin-top:56px; flex-direction:column; gap:10px; } .contact { margin-top:56px; padding-block:56px; }
-}
-</style>
+<link rel="stylesheet" href="assets/site.css">
+<script>
+/* Public opening: Wednesday 9 December 2026, 3:00PM Melbourne time (AEDT, UTC+11).
+   Until then visitors see the countdown. Add ?preview to the address to view the full site early. */
+window.SW_LAUNCH = Date.parse('2026-12-09T15:00:00+11:00');
+(function () {
+  var preview = /[?&]preview(=|&|$)/.test(location.search);
+  if (!preview && Date.now() < window.SW_LAUNCH) document.documentElement.classList.add('locked');
+})();
+</script>
 </head>
 <body>
 
+<!-- ===================== Before 3:00PM ===================== -->
+<div id="prelaunch">
+  <header class="hero pre">
+    <div class="inner">
+      <div class="topbar"><img class="logo" src="assets/logo.png" alt="StateWatch Victoria" width="240" height="55"></div>
+      <div class="copy">
+        <span class="pill"><i></i>Opening today</span>
+        <h1>StateWatch Victoria opens at 3:00PM</h1>
+        <p>Fire danger, emergencies and cyber attacks, in plain view. Live Fire Watch and road disruption feeds open to the public today.</p>
+        <div class="count" role="timer" aria-live="off" aria-label="Time until opening">
+          <div><b id="c-h">00</b><span>Hours</span></div>
+          <div><b id="c-m">00</b><span>Minutes</span></div>
+          <div><b id="c-s">00</b><span>Seconds</span></div>
+        </div>
+        <small>Wednesday 9 December 2026, 3:00PM Melbourne time</small>
+      </div>
+    </div>
+  </header>
+</div>
+
+<!-- ===================== Public site ===================== -->
+<div id="site">
 <header class="hero">
   <div class="inner">
-    <img class="logo" src="assets/logo.png" alt="StateWatch Victoria" width="295" height="60">
+    <div class="topbar">
+      <img class="logo" src="assets/logo.png" alt="StateWatch Victoria" width="240" height="55">
+      <nav aria-label="Main"><a href="#live">Live feeds</a><a href="#coverage">Coverage</a><a href="#contact">Contact</a></nav>
+    </div>
     <div class="copy">
-      <span class="pill"><i></i>Coming soon</span>
+      <span class="pill live"><i></i>Fire Watch is live</span>
       <h1>Fire danger, emergencies and cyber attacks, in plain view</h1>
-      <p>StateWatch Victoria is moving from politics to the state issues that affect Victorians directly, with summer fire danger first. This site is being rebuilt.</p>
+      <p>Independent, plain-English tracking of the state issues that affect Victorians directly. Live fire and road disruption feeds are open now, with cyber coverage coming next.</p>
       <div class="cta">
-        <a class="btn primary" href="#contact">Contact us</a>
-        <a class="btn ghost" href="#emergency">Emergency information</a>
+        <a class="btn primary" href="#live" data-open="fire">Open Fire Watch</a>
+        <a class="btn ghost" href="#live" data-open="roads">Road disruptions</a>
       </div>
     </div>
   </div>
@@ -125,27 +66,47 @@ footer p { margin:0; }
 
 <main>
   <div class="inner">
-    <section aria-labelledby="focus-h">
-      <p class="eyebrow">What's coming</p>
-      <h2 id="focus-h">Three issues, one independent source</h2>
-      <p class="lede">Clear summaries, always linked to the official source.</p>
-      <div class="cards">
-        <article class="card">
-          <span class="chip">Summer priority</span>
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3.2 4.5 5.2 4.5 9.2A4.5 4.5 0 0 1 12 17a4.5 4.5 0 0 1-4.5-4.8c0-1.8.8-3 2-4.2.2 1.4.9 2.2 1.7 2.6C11 7.8 11.3 5.2 12 3z"/><path d="M12 21a6 6 0 0 0 6-6M12 21a6 6 0 0 1-6-6"/></svg></div>
-          <h3>Fire danger</h3>
-          <p>Fire danger ratings, total fire bans and warnings, explained simply and linked to the official source for your area.</p>
-        </article>
-        <article class="card">
-          <div class="ico" style="margin-top:28px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4.5M12 17.4v.1"/></svg></div>
-          <h3>Victoria emergencies</h3>
-          <p>Summaries of incidents and warnings from VicEmergency, including bushfires, floods and storms, with a link to the official warning.</p>
-        </article>
-        <article class="card">
-          <div class="ico" style="margin-top:28px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 2.9 8.2 7 10 4.1-1.8 7-5.5 7-10V6z"/><path d="M12 9v4M12 16.2v.1"/></svg></div>
-          <h3>Cyber attacks</h3>
-          <p>Cyber attacks and data breaches across Victoria and Australia: what happened, who is affected and what the official advice says.</p>
-        </article>
+    <section id="live" aria-labelledby="live-h">
+      <p class="eyebrow">Live feeds</p>
+      <h2 id="live-h">What's happening now</h2>
+      <p class="lede">Official data from the CFA, VicEmergency and the Department of Transport and Planning, refreshed about every 10 minutes and always linked to the source.</p>
+
+      <div class="tabs" role="tablist" aria-label="Live feeds">
+        <button class="tab" role="tab" id="tab-fire" aria-controls="panel-fire" aria-selected="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3.2 4.5 5.2 4.5 9.2A4.5 4.5 0 0 1 12 17a4.5 4.5 0 0 1-4.5-4.8c0-1.8.8-3 2-4.2.2 1.4.9 2.2 1.7 2.6C11 7.8 11.3 5.2 12 3z"/><path d="M12 21a6 6 0 0 0 6-6M12 21a6 6 0 0 1-6-6"/></svg>Fire Watch</button>
+        <button class="tab" role="tab" id="tab-roads" aria-controls="panel-roads" aria-selected="false" tabindex="-1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 21M16 3l4 18M12 4v3M12 10.5v3M12 17v3"/></svg>Road Disruptions</button>
+      </div>
+
+      <!-- Fire Watch -->
+      <div role="tabpanel" id="panel-fire" aria-labelledby="tab-fire">
+        <div class="panel-head">
+          <div><h3>Fire Watch</h3><p>Total Fire Bans, Fire Danger Ratings, live incidents and planned burns across Victoria.</p></div>
+          <div class="stamp" id="fire-stamp"><i></i><span>Loading…</span></div>
+        </div>
+        <div class="sub" id="fire-sub" role="group" aria-label="Fire Watch views">
+          <button class="pillbtn" data-v="bans" aria-pressed="true">Fire Bans &amp; Ratings</button>
+          <button class="pillbtn" data-v="incidents" aria-pressed="false">Live Incidents <span class="n" id="n-inc">0</span></button>
+          <button class="pillbtn" data-v="burns" aria-pressed="false">Planned Burns <span class="n" id="n-burn">0</span></button>
+          <button class="pillbtn" data-v="news" aria-pressed="false">CFA News</button>
+        </div>
+        <div id="fire-body"></div>
+        <p class="src">Sources: <a href="https://www.cfa.vic.gov.au/" target="_blank" rel="noopener">CFA</a> and <a href="https://www.emergency.vic.gov.au/respond/" target="_blank" rel="noopener">VicEmergency</a>. Always check the official source for current warnings.</p>
+      </div>
+
+      <!-- Road Disruptions -->
+      <div role="tabpanel" id="panel-roads" aria-labelledby="tab-roads" hidden>
+        <div class="panel-head">
+          <div><h3>Road Disruptions</h3><p>Unplanned closures and incidents, and planned works for the next 7 days, on Victoria's roads.</p></div>
+          <div class="stamp" id="roads-stamp"><i></i><span>Loading…</span></div>
+        </div>
+        <div class="sub" id="roads-sub" role="group" aria-label="Road views">
+          <button class="pillbtn" data-v="unplanned" aria-pressed="true">Unplanned <span class="n" id="n-unp">0</span></button>
+          <button class="pillbtn" data-v="planned" aria-pressed="false">Planned works <span class="n" id="n-pln">0</span></button>
+        </div>
+        <div class="tools"><input id="road-q" type="search" placeholder="Search a road, suburb or council" aria-label="Search road disruptions"></div>
+        <div id="roads-body"></div>
+        <p class="src">Source: Department of Transport and Planning open data. For routes and live traffic see <a href="https://traffic.vic.gov.au/" target="_blank" rel="noopener">VicTraffic</a>.</p>
       </div>
     </section>
 
@@ -154,9 +115,19 @@ footer p { margin:0; }
       <div>
         <h2>In an emergency</h2>
         <p>Call <strong>000</strong>. For current warnings, use the VicEmergency app or visit <a href="https://www.emergency.vic.gov.au/" target="_blank" rel="noopener">emergency.vic.gov.au</a>. VicEmergency Hotline: <strong>1800 226 226</strong>.</p>
-        <p>StateWatch is not an emergency service and does not replace official warnings.</p>
+        <p>StateWatch is not an emergency service and does not replace official warnings. Data on this page can be up to 15 minutes behind.</p>
       </div>
     </div>
+
+    <section id="coverage" aria-labelledby="cov-h">
+      <p class="eyebrow">Coverage</p>
+      <h2 id="cov-h">Three issues, one independent source</h2>
+      <div class="cards">
+        <article class="card"><span class="tag live">Live</span><h3>Fire danger</h3><p>Total Fire Bans, Fire Danger Ratings and planned burns, explained simply and linked to the official source.</p></article>
+        <article class="card"><span class="tag live">Live</span><h3>Victoria emergencies</h3><p>Incidents from VicEmergency, plus road closures and works from the Department of Transport and Planning.</p></article>
+        <article class="card"><span class="tag soon">Coming soon</span><h3>Cyber attacks</h3><p>Cyber attacks and data breaches across Victoria and Australia: what happened and what the official advice says.</p></article>
+      </div>
+    </section>
   </div>
 
   <div class="contact" id="contact">
@@ -193,10 +164,12 @@ footer p { margin:0; }
 
 <footer>
   <div class="inner">
-    <p><strong>StateWatch Victoria</strong> &nbsp;Independent. Informed. Accountable.</p>
-    <p>Melbourne, Victoria</p>
+    <div class="row2"><p><strong>StateWatch Victoria</strong> &nbsp;Independent. Informed. Accountable.</p><p>Melbourne, Victoria</p></div>
+    <p class="fine">Fire and emergency data is published by the CFA and Emergency Management Victoria (VicEmergency). Road disruption data is published by the Victorian Department of Transport and Planning. StateWatch republishes it for convenience, can be delayed or incomplete, and is not an official source.</p>
   </div>
 </footer>
+</div>
 
+<script src="assets/app.js"></script>
 </body>
 </html>
