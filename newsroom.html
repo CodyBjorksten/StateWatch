@@ -22,31 +22,30 @@
   </div>
 </header>
 
-<section class="nr-head">
-  <div class="inner">
-    <p class="eyebrow">StateWatch Newsroom</p>
-    <h1>Live coverage and reports from the Media Team</h1>
-    <p>Reporting on ongoing issues across Melbourne, Victoria and Australia: fire and emergencies, cyber attacks, roads and the decisions that affect you.</p>
-    <nav class="jump" aria-label="Newsroom sections"><a href="#live">Live coverage</a><a href="#top">Top stories</a><a href="#latest">Latest reports</a><a href="#corrections">Corrections</a><a href="#tips">Send a tip</a></nav>
+<section class="mast">
+  <div class="inner row">
+    <div><p class="eyebrow">StateWatch Newsroom</p><h1>Newsroom</h1></div>
+    <div><time id="today"></time><p>Live coverage and reports from the Media Team on Melbourne, Victoria and Australia-wide issues.</p></div>
   </div>
 </section>
+<nav class="secnav" id="secnav" aria-label="Newsroom sections"><div class="inner" id="secnav-in"><a href="#live">Live coverage</a><a href="#top">Top stories</a><a href="#latest">Latest</a><a href="#corrections">Corrections</a><a href="#tips">Send a tip</a></div></nav>
 
 <main class="inner">
-  <section class="nr-sec" id="live" aria-labelledby="live-h">
-    <h2 id="live-h">Live coverage</h2>
-    <p class="sec-sub">Our Live News team reports developing stories as they happen. This page updates by itself, no refresh needed.</p>
+  <section class="nr-sec" id="live" aria-label="Live coverage" style="padding-top:34px">
     <div id="live-root"><div class="empty">Loading live coverage…</div></div>
   </section>
 
   <section class="nr-sec" id="top" aria-labelledby="top-h" hidden>
     <h2 id="top-h">Top stories</h2>
     <div class="lead-grid" id="top-root"></div>
+    <ul class="morelist" id="more-root"></ul>
   </section>
 
   <section class="nr-sec" id="latest" aria-labelledby="latest-h">
     <h2 id="latest-h">Latest reports</h2>
     <div class="filters" id="filters" role="group" aria-label="Filter by section"></div>
     <div id="latest-root"><div class="empty">Loading stories…</div></div>
+    <div class="moreb"><button class="btn ghost-dark" id="more-btn" type="button" hidden>Show more reports</button></div>
   </section>
 
   <section class="nr-sec" id="corrections" aria-labelledby="corr-h">

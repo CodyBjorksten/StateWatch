@@ -70,7 +70,7 @@
         var link = NR.safeUrl(b.link) || (b.link && /^[\w./?=&#-]+$/.test(b.link) ? b.link : '');
         html += '<div class="bar breaking" role="status"><b>Breaking</b><span>' + esc(b.text) + '</span>' + (link ? '<a href="' + esc(link) + '">Read more</a>' : '') + '</div>';
       }
-      if (ev && ev.status === 'live') html += '<div class="bar liveb"><b><i></i>Live</b><span>' + esc(ev.title) + '</span><a href="newsroom.html#live">Follow live</a></div>';
+      if (ev && ev.status === 'live') html += '<div class="bar liveb"><b><i></i>Live</b><span>' + esc(ev.title) + '</span><a href="live.html">Follow live</a></div>';
       el.innerHTML = html; el.hidden = !html;
     }
     function go() { NR.live().then(paint); }

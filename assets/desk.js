@@ -9,23 +9,35 @@
 
   /* ---------------- GitHub API ---------------- */
   function api(method, path, body) {
-    return fetch('https://api.github.com' + path, {
-      method: method,
-      headers: { Authorization: 'Bearer ' + tok, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'Content-Type': 'application/json' },
-      body: body ? JSON.stringify(body) : undefined
-    }).then(function (r) {
+    var h = { Authorization: 'Bearer ' + tok, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
+    if (body) h['Content-Type'] = 'application/json';
+    return fetch('https://api.github.com' + path, { method: method, headers: h, cache: 'no-store', body: body ? JSON.stringify(body) : undefined }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (j) {
-        if (!r.ok) { var e = new Error(j.message || ('HTTP ' + r.status)); e.status = r.status; throw e; }
+        if (!r.ok) {
+          var m = j.message || ('HTTP ' + r.status);
+          if (r.status === 401) m = 'That token was not accepted. Check it has not expired.';
+          else if (r.status === 403 && /rate limit/i.test(m)) m = 'GitHub is rate limiting this connection. Wait a minute and try again.';
+          else if (r.status === 403) m = 'This token is not allowed to do that. It needs Contents: Read and write on ' + SW.repo + '.';
+          var e = new Error(m); e.status = r.status; throw e;
+        }
         return j;
       });
-    });
+    }, function () { throw new Error('Could not reach GitHub. Check your internet connection and try again.'); });
   }
   var b64 = function (s) { return btoa(unescape(encodeURIComponent(s))); };
   var unb64 = function (s) { return decodeURIComponent(escape(atob(s.replace(/\s/g, '')))); };
+  function parse(path, text) {
+    try { return JSON.parse(text); } catch (e) { throw new Error(path + ' could not be read because it is not valid JSON. It may have been edited by hand on GitHub.'); }
+  }
   function readFile(path) {
     return api('GET', '/repos/' + SW.repo + '/contents/' + path + '?ref=' + SW.newsBranch).then(function (j) {
-      if (!j.content) throw new Error(path + ' is too large to edit here. Archive older items first.');
-      return { data: JSON.parse(unb64(j.content)), sha: j.sha };
+      if (Array.isArray(j) || j.type === 'dir') throw new Error(path + ' is a folder, not a file.');
+      if (j.content && j.encoding === 'base64') return { data: parse(path, unb64(j.content)), sha: j.sha };
+      /* The contents API leaves content empty for large files; the blob endpoint still returns it. */
+      return api('GET', '/repos/' + SW.repo + '/git/blobs/' + j.sha).then(function (bl) {
+        if (bl.encoding !== 'base64') throw new Error(path + ' could not be loaded (unexpected encoding).');
+        return { data: parse(path, unb64(bl.content)), sha: j.sha };
+      });
     }).catch(function (e) { if (e.status === 404) return { data: null, sha: null }; throw e; });
   }
   function writeFile(path, obj, sha, msg) {
