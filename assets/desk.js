@@ -141,11 +141,22 @@
       '<label class="f">Title<input class="in" id="l-title" maxlength="140" value="' + esc(ev.title) + '"></label>' +
       '<label class="f">What we know<small>The summary readers see first.</small><textarea class="in" id="l-sum" data-editor style="min-height:110px">' + esc(ev.summary || '') + '</textarea></label>' +
       '<div class="row-btn"><button class="btn dark" id="l-save" type="button">Save details</button>' +
-      '<button class="btn line" id="l-arch" type="button">Archive and start new coverage</button><span class="status" id="l-status" role="status"></span></div>';
+      '<button class="btn line" id="l-arch" type="button">Archive and start new coverage</button><button class="btn danger" id="l-del" type="button">Delete coverage</button><span class="status" id="l-status" role="status"></span></div>';
     mountEditors(el);
     $('#composer').hidden = false; $('#posts-card').hidden = false; renderPosts();
   }
+  function renderArchive() {
+    var a = (S.live.archive || []).slice().reverse(), card = $('#arch-card');
+    card.hidden = !a.length;
+    $('#arch-list').innerHTML = a.map(function (x) {
+      return '<div class="dpost"><div><b>' + esc(x.title) + '</b><small>' + esc(NR.date(x.started)) + ' · ' + (x.posts || 0) + ' updates</small></div><div class="mini"><a class="btn line sm" style="padding:7px 11px;font-size:.82rem" href="live.html?id=' + encodeURIComponent(x.id) + '" target="_blank" rel="noopener">View</a><button type="button" data-adel="' + esc(x.id) + '">Delete</button></div></div>';
+    }).join('');
+  }
+  function delFile(path) {
+    return readFile(path).then(function (f) { return f.sha ? api('DELETE', '/repos/' + SW.repo + '/contents/' + path, { message: 'Delete live coverage', sha: f.sha, branch: SW.newsBranch }) : null; });
+  }
   function renderPosts() {
+    renderArchive();
     var p = S.live.posts.slice().sort(function (a, b) { return new Date(b.time) - new Date(a.time); });
     $('#posts-list').innerHTML = p.length ? p.map(function (x) {
       return '<div class="dpost"><div><b>' + (x.kind === 'key' ? '<span class="tagk">Key event</span>' : x.kind === 'breaking' ? '<span class="tagk breaking">Breaking</span>' : '') + esc(x.headline || NR.plain(x.body, 90)) + '</b><small>' + esc(NR.stamp(x.time)) + ' · ' + esc(x.author || '') + (x.edited ? ' · edited' : '') + '</small></div>' +
@@ -338,6 +349,10 @@
         return mutLive(function (d) { if (d.event) throw new Error('Coverage is already running.'); d.event = { id: slug(title) + '-' + uid().slice(-4), title: title, summary: $('#l-sum').value.trim(), status: 'live', started: now(), ended: null }; d.posts = []; }, 'Start live coverage').then(renderLive);
       }, 'You are live.'); break;
       case 'l-save': run(btn, '#l-status', function () { var title = $('#l-title').value.trim(), sum = $('#l-sum').value.trim(), rs = ($('#l-resume') || { value: '' }).value.trim(); return mutLive(function (d) { d.event.title = title || d.event.title; d.event.summary = sum; if (d.event.status === 'paused') d.event.resume = rs; }, 'Edit live details').then(renderLive); }, 'Saved.'); break;
+      case 'l-del': if (confirm('Permanently delete this live coverage and all ' + S.live.posts.length + ' of its updates? This cannot be undone. Use "Archive" instead if you want to keep a record.') && confirm('Last check: delete "' + S.live.event.title + '" for good?')) run(btn, '#l-status', function () {
+        var id = S.live.event.id;
+        return mutLive(function (d) { d.event = null; d.posts = []; d.archive = d.archive.filter(function (x) { return x.id !== id; }); }, 'Delete live coverage').then(function () { return delFile('live/' + id + '.json').catch(function () { }); }).then(renderLive);
+      }, 'Coverage deleted.'); break;
       case 'l-arch': if (confirm('Archive this coverage and clear the live area so you can start a new one? The old coverage stays available under "Past live coverage".')) run(btn, '#l-status', function () {
         var ev = S.live.event, posts = S.live.posts, aid = ev.id;
         return readFile('live/' + aid + '.json').then(function (f) {
@@ -366,6 +381,13 @@
     }
     id = btn.dataset.pdel; if (id && confirm('Delete this update?')) mutLive(function (d) { d.posts = d.posts.filter(function (x) { return x.id !== id; }); }, 'Delete live update').then(renderPosts, function (er) { alert(er.message); });
     id = btn.dataset.sedit; if (id) loadStory(id);
+    id = btn.dataset.adel; if (id) {
+      var ar = S.live.archive.filter(function (x) { return x.id === id; })[0]; if (!ar) return;
+      if (confirm('Permanently delete the archived coverage "' + ar.title + '" and its ' + (ar.posts || 0) + ' updates? This cannot be undone.') && confirm('Last check: delete it for good?')) {
+        btn.disabled = true;
+        mutLive(function (d) { d.archive = d.archive.filter(function (x) { return x.id !== id; }); }, 'Delete archived coverage').then(function () { return delFile('live/' + id + '.json'); }).then(renderArchive, function (er) { btn.disabled = false; alert(er.message || String(er)); });
+      }
+    }
   });
 
   /* draft autosave so nothing is lost on a refresh */
