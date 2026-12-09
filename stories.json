@@ -1,19 +1,19 @@
 {
- "updated": "2026-12-09T23:14:19.194Z",
+ "updated": "2026-12-09T23:15:04.927Z",
  "stories": [
   {
    "id": "technical-issues-affecting-statewatch-victoria-w-iy1s",
    "author": "Cody Bjorksten",
    "role": "Live News Specialist",
    "published": "2026-12-09T23:14:19.194Z",
-   "updated": "2026-12-09T23:14:19.194Z",
+   "updated": "2026-12-09T23:15:04.927Z",
    "corrections": [],
    "title": "Technical Issues Affecting StateWatch Victoria Website",
    "standfirst": "StateWatch Victoria is currently experiencing technical issues affecting our website and internal systems. Our technical team is actively investigating the cause to restore full access as quickly as possible.",
-   "section": "Explainers",
+   "section": "Victoria",
    "tags": [],
-   "body": "Readers attempting to access the StateWatch Victoria website today may encounter slow loading times, intermittent errors, or difficulty viewing articles and live alerts due to an ongoing systems issue.\n\nOur technical team has identified the disruption and is currently reviewing system logs and infrastructure to pinpoint the root cause and implement a fix. While our main web platform is being stabilised, our editorial team remains active and continues to monitor developing news, emergencies, and public alerts across Victoria.\n\nWe apologise for any inconvenience caused to readers relying on our platform for timely updates and appreciate your patience while we work to resolve the issue.\n\n> \"Our team is actively working through our systems to identify what is causing the disruption and get everything back online smoothly. We thank our readers for their patience and will provide an update as soon as normal service is restored.\"\n> - StateWatch Victoria Operations Team\n\nDuring this disruption, readers can continue to follow breaking updates via our official social media channels on [Facebook](https://www.facebook.com/StateWatchVictoria/) and [X (Twitter)](https://x.com/StateWatchVic)**bold text**. For urgent enquiries or to report a tip, please reach out to our team directly via email at news@statewatchvictoria.com.au (or update with your preferred contact address).",
-   "featured": true,
+   "body": "Readers attempting to access the StateWatch Victoria website today may encounter slow loading times, intermittent errors, or difficulty viewing articles and live alerts due to an ongoing systems issue.\n\nOur technical team has identified the disruption and is currently reviewing system logs and infrastructure to pinpoint the root cause and implement a fix. While our main web platform is being stabilised, our editorial team remains active and continues to monitor developing news, emergencies, and public alerts across Victoria.\n\nWe apologise for any inconvenience caused to readers relying on our platform for timely updates and appreciate your patience while we work to resolve the issue.\n\n> \"Our team is actively working through our systems to identify what is causing the disruption and get everything back online smoothly. We thank our readers for their patience and will provide an update as soon as normal service is restored.\"\n> - StateWatch Victoria Operations Team\n\nDuring this disruption, readers can continue to follow breaking updates via our official social media channels on [Facebook](https://www.facebook.com/StateWatchVictoria/) and [X (Twitter)](https://x.com/StateWatchVic)**bold text**. For urgent enquiries or to report a tip, please reach out to our team directly via email at news@statewatchvictoria.com.au (or update with your preferred contact address).**bold text**",
+   "featured": false,
    "credit": "StateWatch Victoria",
    "image": "https://raw.githubusercontent.com/CodyBjorksten/StateWatch/newsroom/media/mxgqw62gehj.jpg"
   },
