@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T00:35:41.111Z",
+ "updated": "2026-12-10T00:36:50.680Z",
  "breaking": {
   "active": false,
   "text": "",
@@ -24,6 +24,17 @@
    "kind": "update",
    "headline": "TEST",
    "body": "TEST",
+   "image": "",
+   "credit": ""
+  },
+  {
+   "id": "pmxgtucfsn1k",
+   "time": "2026-12-10T00:36:50.680Z",
+   "author": "Cody Bjorksten",
+   "role": "Live News Specialist",
+   "kind": "update",
+   "headline": "Markdown Tests",
+   "body": "!success Power has been restored.\n\n!alert Leave now if you are in the warning zone.\n\n!warning Avoid the area if you can.\n\n!info Services are running as normal.",
    "image": "",
    "credit": ""
   }
