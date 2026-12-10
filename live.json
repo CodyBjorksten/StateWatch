@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T04:32:06.069Z",
+ "updated": "2026-12-10T04:35:51.558Z",
  "breaking": {
   "active": false,
   "text": "",
@@ -14,6 +14,18 @@
   "started": "2026-12-10T04:30:43.218Z",
   "ended": null
  },
- "posts": [],
+ "posts": [
+  {
+   "id": "pmxh2dpxirlg",
+   "time": "2026-12-10T04:35:51.558Z",
+   "author": "Cody Bjorksten",
+   "role": "Live News Specialist",
+   "kind": "update",
+   "headline": "Boost Juice Vibe Rewards members affected by data breach",
+   "body": "Boost Juice has notified members of its Vibe Rewards loyalty program of a cybersecurity incident involving an external service provider.\n\nThe company says an unauthorised party accessed information held by a third-party vendor supporting the platform. The data is understood to be limited to basic customer contact and profile details.\n\nBoost Juice says no financial information was affected.",
+   "image": "https://raw.githubusercontent.com/CodyBjorksten/StateWatch/newsroom/media/mxh2dnk28t0.jpg",
+   "credit": "⠀"
+  }
+ ],
  "archive": []
 }
