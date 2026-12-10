@@ -1,6 +1,24 @@
 {
- "updated": "2026-12-10T03:36:19.871Z",
+ "updated": "2026-12-10T06:53:35.282Z",
  "stories": [
+  {
+   "id": "monash-ivf-hackers-threaten-to-release-details-o-eyfo",
+   "author": "Cody Bjorksten",
+   "role": "Live News Specialist",
+   "published": "2026-12-10T06:53:35.282Z",
+   "updated": "2026-12-10T06:53:35.282Z",
+   "corrections": [],
+   "title": "Monash IVF hackers threaten to release details of more than 18,000 patients",
+   "standfirst": "A hacking group claiming responsibility for a series of attacks against Australian healthcare providers has threatened to publish sensitive Monash IVF patient information unless a ransom is paid. The group claims to have obtained records belonging to thousands of patients, with a deadline set for Su",
+   "section": "Fire & Emergencies",
+   "tags": [
+    "Cyber Crime"
+   ],
+   "body": "A hacking group claiming responsibility for a series of cyberattacks targeting Australian healthcare providers has threatened to publish the personal information of more than 18,000 Monash IVF patients unless the fertility provider pays an undisclosed ransom.\n\nThe group, calling itself 2027 Dataleaks, has set a deadline of 9am AEDT on Sunday for Monash IVF to meet its demands.\n\nIn a post published on the group's website, the attackers claim to have obtained 18,395 patient records, including contact details, partner names and pregnancy-related information.\n\nThe group also claims to hold details belonging to 2,076 donors, allegedly obtained during an earlier breach disclosed by Monash IVF.\n\nThe information allegedly stolen could include highly sensitive treatment, genetic, family and financial records. However, the claims published by the hacking group have not been independently verified.\n\nMonash IVF is among 11 Australian healthcare and aged care providers the group claims to have targeted in recent weeks. Several organisations have acknowledged cybersecurity incidents, although they have not confirmed the full extent of the information allegedly obtained by the attackers.\n\nOther organisations named in connection with the alleged attacks include Albury Wodonga Health, Latrobe Community Health Service, Regis Healthcare, Cabrini Health, Estia Health, Mind Australia and ForHealth Group.\n\nThe group's website lists additional organisations and displays countdowns associated with alleged ransom deadlines. The claims should be treated with caution while investigations continue.\n\n## ==Concerns over targeting of Australian healthcare providers==\n\nCybersecurity experts have raised concerns about the concentration of attacks against Australian healthcare organisations.\n\nEvan Vougdis, director of cyber forensics firm NSB Cyber, said the level of activity targeting the sector was unusual.\n\nHe said the attackers appeared to be using social engineering techniques, including impersonating IT support staff to gain access to organisations' systems.\n\nVougdis warned that the approach involves human interaction rather than relying solely on automated or AI-driven attacks.\n\n## ==Links to established ransomware group alleged==\n\nInvestigations have identified potential links between 2027 Dataleaks and a previously known cybercriminal operation called Silent Ransom Group, also known as Luna Moth and Chatty Spider.\n\nAccording to Vougdis, shared infrastructure between the groups suggests they may be operated or maintained by the same individuals.\n\nResearch by DomainTools Investigations has also identified infrastructure connections between the 2027 Dataleaks website and websites associated with Silent Ransom Group.\n\nSilent Ransom Group has previously been linked to attacks against major law firms in the United States.\n\nThe alleged connections raise further questions about whether the group is expanding its activities into Australia.\n\nInvestigations into the affected organisations remain ongoing, and the full extent of the alleged data theft is not yet known.\n\n[Statement From Monash IVF - Cyber Attack](https://monashivf.com/statement-from-monash-ivf/)",
+   "featured": false,
+   "credit": "Monash IVF | https://monashivf.com/statement-from-monash-ivf/",
+   "image": "https://raw.githubusercontent.com/CodyBjorksten/StateWatch/newsroom/media/mxh7asnv2z8.jpg"
+  },
   {
    "id": "boost-juice-confirms-customer-data-incident-affe-2889",
    "author": "Cody Bjorksten",
