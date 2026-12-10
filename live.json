@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T00:30:32.658Z",
+ "updated": "2026-12-10T00:32:22.191Z",
  "breaking": {
   "active": false,
   "text": "",
@@ -8,13 +8,5 @@
  },
  "event": null,
  "posts": [],
- "archive": [
-  {
-   "id": "australia-wide-cybersecurity-incidents-and-devel-4j7d",
-   "title": "Australia-Wide Cybersecurity Incidents and Developments",
-   "started": "2026-12-09T12:14:23.860Z",
-   "ended": "2026-12-09T12:38:03.383Z",
-   "posts": 2
-  }
- ]
+ "archive": []
 }
