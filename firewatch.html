@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Live Victorian fire danger, Total Fire Bans, VicEmergency incidents, planned burns and road disruptions, with links to the official source.">
+<title>Fire Watch and Road Disruptions | StateWatch Victoria</title>
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0b1626">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/nav.css">
+</head>
+<body>
+<div id="nr-bar" hidden></div>
+<header class="swnav" id="swnav">
+  <div class="inner">
+    <a class="brand" href="index.html" aria-label="StateWatch Victoria home"><img src="assets/logo.png" alt="StateWatch Victoria" width="168" height="38"></a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="swtabs"><span></span><span></span><span></span><b class="sr">Menu</b></button>
+    <nav id="swtabs" aria-label="Main"><a data-k="home" href="index.html">Home</a><a data-k="newsroom" href="newsroom.html">Newsroom</a><a data-k="cyber" href="cyber.html">Cyber</a><a data-k="fire" href="firewatch.html">Fire Watch</a><a data-k="roads" href="firewatch.html#roads">Roads</a><a data-k="contact" class="cta" href="contact.html">Contact</a></nav>
+  </div>
+</header>
+<section class="phero">
+  <div class="inner">
+    <p class="eyebrow">Live feeds</p>
+    <h1>Fire danger, incidents and road disruptions</h1>
+    <p class="pl">Official data from the CFA, VicEmergency and the Department of Transport and Planning, refreshed about every 10 minutes and always linked to the source.</p>
+  </div>
+</section>
+<main>
+  <div class="inner">
+    <section id="live" aria-labelledby="live-h">
+      <h2 id="live-h" class="sr-only">Live feeds</h2>
+
+      <div class="tabs" role="tablist" aria-label="Live feeds">
+        <button class="tab" role="tab" id="tab-fire" aria-controls="panel-fire" aria-selected="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3.2 4.5 5.2 4.5 9.2A4.5 4.5 0 0 1 12 17a4.5 4.5 0 0 1-4.5-4.8c0-1.8.8-3 2-4.2.2 1.4.9 2.2 1.7 2.6C11 7.8 11.3 5.2 12 3z"/><path d="M12 21a6 6 0 0 0 6-6M12 21a6 6 0 0 1-6-6"/></svg>Fire Watch</button>
+        <button class="tab" role="tab" id="tab-roads" aria-controls="panel-roads" aria-selected="false" tabindex="-1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 21M16 3l4 18M12 4v3M12 10.5v3M12 17v3"/></svg>Road Disruptions</button>
+      </div>
+
+      <!-- Fire Watch -->
+      <div role="tabpanel" id="panel-fire" aria-labelledby="tab-fire">
+        <div class="panel-head">
+          <div><h3>Fire Watch</h3><p>Total Fire Bans, Fire Danger Ratings, live incidents and planned burns across Victoria.</p></div>
+          <div class="stamp" id="fire-stamp"><i></i><span>Loading…</span></div>
+        </div>
+        <div class="sub" id="fire-sub" role="group" aria-label="Fire Watch views">
+          <button class="pillbtn" data-v="bans" aria-pressed="true">Fire Bans &amp; Ratings</button>
+          <button class="pillbtn" data-v="incidents" aria-pressed="false">Live Incidents <span class="n" id="n-inc">0</span></button>
+          <button class="pillbtn" data-v="burns" aria-pressed="false">Planned Burns <span class="n" id="n-burn">0</span></button>
+          <button class="pillbtn" data-v="news" aria-pressed="false">CFA News</button>
+        </div>
+        <div id="fire-body"></div>
+        <p class="src">Sources: <a href="https://www.cfa.vic.gov.au/" target="_blank" rel="noopener">CFA</a> and <a href="https://www.emergency.vic.gov.au/respond/" target="_blank" rel="noopener">VicEmergency</a>. Always check the official source for current warnings.</p>
+      </div>
+
+      <!-- Road Disruptions -->
+      <div role="tabpanel" id="panel-roads" aria-labelledby="tab-roads" hidden>
+        <div class="panel-head">
+          <div><h3>Road Disruptions</h3><p>Unplanned closures and incidents, and planned works for the next 7 days, on Victoria's roads.</p></div>
+          <div class="stamp" id="roads-stamp"><i></i><span>Loading…</span></div>
+        </div>
+        <div class="sub" id="roads-sub" role="group" aria-label="Road views">
+          <button class="pillbtn" data-v="unplanned" aria-pressed="true">Unplanned <span class="n" id="n-unp">0</span></button>
+          <button class="pillbtn" data-v="planned" aria-pressed="false">Planned works <span class="n" id="n-pln">0</span></button>
+        </div>
+        <div class="tools"><input id="road-q" type="search" placeholder="Search a road, suburb or council" aria-label="Search road disruptions"></div>
+        <div id="roads-body"></div>
+        <p class="src">Source: Department of Transport and Planning open data. For routes and live traffic see <a href="https://traffic.vic.gov.au/" target="_blank" rel="noopener">VicTraffic</a>.</p>
+      </div>
+    </section>
+
+    <div class="alert" id="emergency" role="note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4.5M12 17.4v.1"/></svg>
+      <div>
+        <h2>In an emergency</h2>
+        <p>Call <strong>000</strong>. For current warnings, use the VicEmergency app or visit <a href="https://www.emergency.vic.gov.au/" target="_blank" rel="noopener">emergency.vic.gov.au</a>. VicEmergency Hotline: <strong>1800 226 226</strong>.</p>
+        <p>StateWatch is not an emergency service and does not replace official warnings. Data on this page can be up to 15 minutes behind.</p>
+      </div>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="inner">
+    <div class="cols"><a href="index.html">Home</a><a href="newsroom.html">Newsroom</a><a href="cyber.html">Cyber attacks</a><a href="firewatch.html">Fire Watch</a><a href="firewatch.html#roads">Road disruptions</a><a href="contact.html">Contact</a></div>
+    <div class="row2"><p><strong>StateWatch Victoria</strong> &nbsp;Independent. Informed. Accountable.</p><p>Melbourne, Victoria</p></div>
+    <p class="fine">Fire and emergency data is published by the CFA and Emergency Management Victoria (VicEmergency). Road disruption data is published by the Victorian Department of Transport and Planning. StateWatch republishes it for convenience and links to the official source. StateWatch is independent and is not an emergency service.</p>
+  </div>
+</footer>
+<script src="assets/config.js"></script>
+<script src="assets/nr.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/motion.js" defer></script>
+<script src="assets/app.js"></script>
+<script>NR.mountBar(document.getElementById("nr-bar"));</script>
+</body>
+</html>

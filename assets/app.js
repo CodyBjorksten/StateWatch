@@ -223,6 +223,7 @@
       t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1;
       $('#panel-' + n).hidden = !on;
     });
+    try { history.replaceState(null, '', name === 'roads' ? '#roads' : location.pathname + location.search); window.dispatchEvent(new Event('swtab')); } catch (e) { }
   }
   function bind() {
     $$('.tab').forEach(function (t, i, all) {
@@ -258,6 +259,7 @@
     });
     $('#road-q').addEventListener('input', function (e) { S.rq = e.target.value; S.lim = {}; $('#roads-body').innerHTML = roadsList(); });
     if (location.hash === '#roads') selectTop('roads');
+    window.addEventListener('hashchange', function () { var r = location.hash === '#roads'; if ((S.top === 'roads') !== r) selectTop(r ? 'roads' : 'fire'); });
   }
 
   function boot() {
