@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T06:55:21.197Z",
+ "updated": "2026-12-10T06:57:09.077Z",
  "breaking": {
   "active": false,
   "text": "",
@@ -67,9 +67,10 @@
    "role": "Live News Specialist",
    "kind": "breaking",
    "headline": "Monash IVF hackers threaten to expose 18,000 patients' data",
-   "body": "Monash IVF hackers threaten to release details of more than 18,000 patients\n\nThe hacking group behind the Monash IVF data breach has threatened to publish sensitive personal information belonging to more than 18,000 patients unless the company pays an undisclosed ransom.\n\nThe group, known as 2027 Dataleaks, has set a deadline of 9am AEDT on Sunday, claiming to have obtained 18,395 patient records and details belonging to 2,076 fertility donors.\n\nThe attackers claim the stolen information includes contact details, partner names, pregnancy results and other sensitive fertility-related records. These claims have not been independently verified.\n\nThe group also claims to have targeted at least 10 other Australian health and aged care providers in recent weeks, with several organisations already investigating reported breaches.\n\nCybersecurity researchers have identified potential links between 2027 Dataleaks and an established ransomware operation known as Silent Ransom Group.\n\nThe full extent of the alleged data theft remains under investigation.**bold text**",
+   "body": "Monash IVF hackers threaten to release details of more than 18,000 patients\n\nThe hacking group behind the Monash IVF data breach has threatened to publish sensitive personal information belonging to more than 18,000 patients unless the company pays an undisclosed ransom.\n\nThe group, known as 2027 Dataleaks, has set a deadline of 9am AEDT on Sunday, claiming to have obtained 18,395 patient records and details belonging to 2,076 fertility donors.\n\nThe attackers claim the stolen information includes contact details, partner names, pregnancy results and other sensitive fertility-related records. These claims have not been independently verified.\n\nThe group also claims to have targeted at least 10 other Australian health and aged care providers in recent weeks, with several organisations already investigating reported breaches.\n\nCybersecurity researchers have identified potential links between 2027 Dataleaks and an established ransomware operation known as Silent Ransom Group.\n\nThe full extent of the alleged data theft remains under investigation.\n\n[Full Story - Statement From Monash IVF Included](https://www.statewatchvictoria.com/story.html?id=monash-ivf-hackers-threaten-to-release-details-o-eyfo)",
    "image": "https://raw.githubusercontent.com/CodyBjorksten/StateWatch/newsroom/media/mxh7d2amr2h.jpg",
-   "credit": "Monash IVF | https://monashivf.com/statement-from-monash-ivf/"
+   "credit": "Monash IVF | https://monashivf.com/statement-from-monash-ivf/",
+   "edited": "2026-12-10T06:57:09.077Z"
   }
  ],
  "archive": []
