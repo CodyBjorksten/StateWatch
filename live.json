@@ -1,42 +1,12 @@
 {
- "updated": "2026-12-10T00:37:33.490Z",
+ "updated": "2026-12-10T00:38:14.204Z",
  "breaking": {
   "active": false,
   "text": "",
   "link": "",
   "time": null
  },
- "event": {
-  "id": "test-coverage-please-ignore-5zzn",
-  "title": "Test Coverage (PLEASE IGNORE)",
-  "summary": "!info **System Test:** StateWatch Victoria is currently testing its live coverage and breaking news alert systems.\n\nThere is no active emergency or major incident associated with this feed. Please disregard any test updates published during this window normal newsroom operations are unaffected.",
-  "status": "live",
-  "started": "2026-12-10T00:33:57.533Z",
-  "ended": null
- },
- "posts": [
-  {
-   "id": "pmxgtsurbgds",
-   "time": "2026-12-10T00:35:41.111Z",
-   "author": "Cody Bjorksten",
-   "role": "Live News Specialist",
-   "kind": "update",
-   "headline": "TEST",
-   "body": "TEST",
-   "image": "",
-   "credit": ""
-  },
-  {
-   "id": "pmxgtucfsn1k",
-   "time": "2026-12-10T00:36:50.680Z",
-   "author": "Cody Bjorksten",
-   "role": "Live News Specialist",
-   "kind": "update",
-   "headline": "Markdown Tests",
-   "body": "!success Power has been restored.\n\n!alert Leave now if you are in the warning zone.\n\n!warning Avoid the area if you can.\n\n!info Services are running as normal.",
-   "image": "",
-   "credit": ""
-  }
- ],
+ "event": null,
+ "posts": [],
  "archive": []
 }
