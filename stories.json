@@ -1,16 +1,16 @@
 {
- "updated": "2026-12-10T03:35:08.810Z",
+ "updated": "2026-12-10T03:36:19.871Z",
  "stories": [
   {
    "id": "boost-juice-confirms-customer-data-incident-affe-2889",
    "author": "Cody Bjorksten",
    "role": "Live News Specialist",
    "published": "2026-12-10T03:35:08.810Z",
-   "updated": "2026-12-10T03:35:08.810Z",
+   "updated": "2026-12-10T03:36:19.871Z",
    "corrections": [],
    "title": "Boost Juice Confirms Customer Data Incident Affecting Vibe Rewards Members",
    "standfirst": "Boost Juice has notified Vibe Rewards members of a cybersecurity incident involving an external service provider, with basic customer contact and profile information potentially accessed without authorisation. The company says financial information was not affected.",
-   "section": "Fire & Emergencies",
+   "section": "Cyber Security",
    "tags": [
     "Cyber Crime"
    ],
