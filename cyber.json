@@ -1,6 +1,27 @@
 {
  "incidents": [
   {
+   "id": "australia-post-5hg7",
+   "updated": "2026-12-10T08:31:37.206Z",
+   "name": "Australia Post",
+   "sector": "Government",
+   "status": "contained",
+   "date": "2026-12-08T01:00:00.000Z",
+   "affected": "5 Million Customers and 335,000 Current/Former Employees",
+   "summary": "Australia Post confirmed a cybersecurity incident involving unauthorised access to customer and team member information.\n\nThe incident was identified on 4 December 2026 and was subsequently disclosed publicly on 8 December.\n\nCustomer information involved included names, residential addresses and email addresses.\n\nFor current and former employees, potentially affected information included names, contact details, dates of birth, employment information and, in some cases, salary information and superannuation fund details.\n\nAustralia Post confirmed that banking information, credit card details, tax file numbers and identity documents were not accessed.\n\nThe company says the incident has been contained, its operations and services have not been affected, and investigations are continuing with cybersecurity experts and relevant authorities.",
+   "advice": "- Be alert to unexpected emails, calls and text messages claiming to be from Australia Post.\n- Do not click suspicious links or provide passwords, verification codes or financial information.\n- Verify requests through official Australia Post channels.\n- Affected customers and current or former employees can contact Australia Post for assistance.\n\n!info Customer enquiries: 1800 867 025\n!info Team member enquiries: 1800 867 019",
+   "links": [
+    {
+     "label": "Australia Post",
+     "url": "https://auspost.com.au/disruptions-and-updates/domestic-service-updates/cyber-security-incident"
+    },
+    {
+     "label": "The Guardian",
+     "url": "https://www.theguardian.com/business/2026/dec/08/woolworths-online-shopping-shut-down-across-australia-and-new-zealand-after-second-cyberattack"
+    }
+   ]
+  },
+  {
    "id": "woolworths-group-h9a8",
    "updated": "2026-12-10T08:28:04.565Z",
    "name": "Woolworths Group",
@@ -13,5 +34,5 @@
    "links": []
   }
  ],
- "updated": "2026-12-10T08:28:04.565Z"
+ "updated": "2026-12-10T08:31:37.206Z"
 }
