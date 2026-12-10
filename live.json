@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T04:35:51.558Z",
+ "updated": "2026-12-10T04:39:52.718Z",
  "breaking": {
   "active": false,
   "text": "",
@@ -25,6 +25,17 @@
    "body": "Boost Juice has notified members of its Vibe Rewards loyalty program of a cybersecurity incident involving an external service provider.\n\nThe company says an unauthorised party accessed information held by a third-party vendor supporting the platform. The data is understood to be limited to basic customer contact and profile details.\n\nBoost Juice says no financial information was affected.",
    "image": "https://raw.githubusercontent.com/CodyBjorksten/StateWatch/newsroom/media/mxh2dnk28t0.jpg",
    "credit": "⠀"
+  },
+  {
+   "id": "pmxh2iw0eh7j",
+   "time": "2026-12-10T04:39:52.718Z",
+   "author": "Cody Bjorksten",
+   "role": "Live News Specialist",
+   "kind": "update",
+   "headline": "Slater and Gordon investigates potential Woolworths class action",
+   "body": "Law firm Slater and Gordon is investigating whether legal action could be brought against Woolworths following the recent cyberattacks affecting the retailer.\n\nThe firm says the incident may have exposed personal information belonging to millions of customers, including names, dates of birth and residential addresses.\n\nBen Hardwick, head of the firm's class action practice group, said customers had a reasonable expectation that their personal information would be protected when signing up for loyalty programs.\n\nHardwick warned that exposed personal details could leave customers vulnerable to scams and identity fraud for years, arguing that businesses must take greater responsibility for protecting customer information.\n\nThe investigation is ongoing, and no class action has been confirmed.**bold text**",
+   "image": "https://raw.githubusercontent.com/CodyBjorksten/StateWatch/newsroom/media/mxh2iuayq6d.jpg",
+   "credit": "Slater and Gordon | https://www.slatergordon.com.au/"
   }
  ],
  "archive": []
