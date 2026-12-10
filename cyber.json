@@ -1,0 +1,17 @@
+{
+ "incidents": [
+  {
+   "id": "woolworths-group-h9a8",
+   "updated": "2026-12-10T08:28:04.565Z",
+   "name": "Woolworths Group",
+   "sector": "Retail",
+   "status": "active",
+   "date": "2026-12-04T01:00:00.000Z",
+   "affected": "14+ Million Customer Records",
+   "summary": "Woolworths Group confirmed on 4 December 2026 that cybercriminals had gained unauthorised access to a customer database.\n\nThe information accessed included customer names, dates of birth, residential addresses, email addresses, phone numbers and Everyday Rewards card numbers.\n\nWoolworths said banking details, credit card information and passwords were not affected.\n\nOn 8 December, the company disclosed a further cybersecurity incident involving potential unauthorised activity across additional systems. As a precaution, online shopping and several digital services were taken offline, affecting Woolworths, BIG W and Milkrun.\n\nWoolworths stores have remained open, while investigations continue with external cybersecurity experts and government agencies.\n\nThe company has also confirmed that a sample of data claimed to relate to customers was published online, but says the material has not been verified.",
+   "advice": "- Be cautious of unexpected emails, text messages and phone calls claiming to be from Woolworths or Everyday Rewards.\n- Do not share passwords, banking details or one-time verification codes.\n- Use unique passwords and enable two-factor authentication where available.\n- Verify suspicious requests through official Woolworths contact channels.",
+   "links": []
+  }
+ ],
+ "updated": "2026-12-10T08:28:04.565Z"
+}
