@@ -6,16 +6,23 @@
   var esc = NR.esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   NR.safeUrl = function (u) { return /^https:\/\//i.test(u || '') ? u : ''; };
 
-  /* ---- data: GitHub API (fresh, conditional) with raw.githubusercontent fallback ---- */
+  /* ---- data: GitHub API (fresh, conditional) with raw.githubusercontent fallback ----
+     Conditional API requests that come back 304 are free, so pages can poll every few seconds. If GitHub ever
+     rate-limits a visitor we switch to the raw host (cache-busted every 10 seconds) and back off for a while. */
   function fetchJSON(u, opt) { return fetch(u, opt).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
+  var apiBlockedUntil = 0;
   SW.getJSON = NR.getJSON = function (branch, path) {
-    var api = 'https://api.github.com/repos/' + SW.repo + '/contents/' + path + '?ref=' + branch;
-    return fetchJSON(api, { headers: { Accept: 'application/vnd.github.raw+json' }, cache: 'no-cache' })
-      .catch(function () { return fetchJSON('https://raw.githubusercontent.com/' + SW.repo + '/' + branch + '/' + path + '?t=' + Math.floor(Date.now() / 60000), { cache: 'no-store' }); });
+    var viaRaw = function () { return fetchJSON('https://raw.githubusercontent.com/' + SW.repo + '/' + branch + '/' + path + '?t=' + Math.floor(Date.now() / 10000), { cache: 'no-store' }); };
+    if (Date.now() < apiBlockedUntil) return viaRaw();
+    return fetchJSON('https://api.github.com/repos/' + SW.repo + '/contents/' + path + '?ref=' + branch, { headers: { Accept: 'application/vnd.github.raw+json' }, cache: 'no-cache' })
+      .catch(function (e) { if (String(e.message) === '403' || String(e.message) === '429') apiBlockedUntil = Date.now() + 120000; return viaRaw(); });
   };
-  NR.live = function () { return NR.getJSON(SW.newsBranch, 'live.json').catch(function () { return null; }); };
+  var chFile = function (ch) { return ((SW.channels || {})[ch || 'general'] || { file: 'live.json' }).file; };
+  NR.live = function (ch) { return NR.getJSON(SW.newsBranch, chFile(ch)).catch(function () { return null; }); };
   NR.stories = function () { return NR.getJSON(SW.newsBranch, 'stories.json').then(function (d) { return (d && d.stories) || []; }).catch(function () { return []; }); };
   NR.archived = function (id) { return NR.getJSON(SW.newsBranch, 'live/' + encodeURIComponent(id) + '.json').catch(function () { return null; }); };
+  NR.cyber = function () { return NR.getJSON(SW.newsBranch, 'cyber.json').then(function (d) { return d && d.incidents ? d : { incidents: [] }; }).catch(function () { return { incidents: [] }; }); };
+  NR.POLL = 5000;   // how often an open live page checks for changes
 
   /* ---- time ---- */
   var fTime = new Intl.DateTimeFormat('en-AU', { timeZone: SW.tz, hour: 'numeric', minute: '2-digit', hour12: true });
@@ -113,6 +120,8 @@
     c = String(c || '').replace(/[\u3164\uFFA0\u2800\u200B-\u200F\u2060\uFEFF]/g, '').trim(); if (!/[\p{L}\p{N}]/u.test(c)) return '';
     return esc(c).replace(/(https:\/\/[^\s<]+[^\s<.,;:!?)])/g, '<a href="$1" target="_blank" rel="noopener nofollow">$1</a>');
   };
+  /* a post's or story's photo credit: nothing when it is our own photo */
+  NR.photoCredit = function (p) { return p && p.ownPhoto ? '' : NR.credit(p && p.credit); };
   /* click or Enter reveals a ||spoiler|| */
   document.addEventListener('click', function (e) { var s = e.target.closest && e.target.closest('.sp'); if (s) s.classList.toggle('on'); });
   document.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('sp')) { e.preventDefault(); e.target.classList.toggle('on'); } });
@@ -134,18 +143,22 @@
   /* ---- breaking / live bar (mounted into any element with id="nr-bar") ---- */
   NR.mountBar = function (el) {
     if (!el) return;
-    function paint(d0) {
-      var b = d0 && d0.breaking, ev = d0 && d0.event, html = '';
+    function row(ev, ch) {
+      var paused = ev.status === 'paused', cy = ch === 'cyber', href = (SW.channels[ch] || {}).page || 'live.html';
+      return '<div class="bar liveb' + (paused ? ' paused' : '') + '"><b><i></i>' + (cy ? 'Cyber ' : '') + (paused ? 'Paused' : 'Live') + '</b><span>' + esc(ev.title) + (paused && ev.resume ? ' · ' + esc(ev.resume) : '') + '</span><a href="' + href + '">' + (paused ? 'Read coverage' : 'Follow live') + '</a></div>';
+    }
+    function paint(g, c) {
+      var b = g && g.breaking, html = '';
       if (b && b.active && b.text) {
         var link = NR.safeUrl(b.link) || (b.link && /^[\w./?=&#-]+$/.test(b.link) ? b.link : '');
         html += '<div class="bar breaking" role="status"><b>Breaking</b><span>' + esc(b.text) + '</span>' + (link ? '<a href="' + esc(link) + '">Read more</a>' : '') + '</div>';
       }
-      if (ev && (ev.status === 'live' || ev.status === 'paused')) html += '<div class="bar liveb' + (ev.status === 'paused' ? ' paused' : '') + '"><b><i></i>' + (ev.status === 'paused' ? 'Paused' : 'Live') + '</b><span>' + esc(ev.title) + (ev.status === 'paused' && ev.resume ? ' · ' + esc(ev.resume) : '') + '</span><a href="live.html">' + (ev.status === 'paused' ? 'Read coverage' : 'Follow live') + '</a></div>';
+      [[g, 'general'], [c, 'cyber']].forEach(function (x) { var ev = x[0] && x[0].event; if (ev && (ev.status === 'live' || ev.status === 'paused')) html += row(ev, x[1]); });
       el.innerHTML = html; el.hidden = !html;
     }
-    function go() { NR.live().then(paint); }
-    go(); setInterval(go, 60000);
-    document.addEventListener('visibilitychange', function () { if (!document.hidden) go(); });
+    function go() { Promise.all([NR.live('general'), NR.live('cyber')]).then(function (r) { paint(r[0], r[1]); }); }
+    go(); setInterval(go, 15000);
+    ['visibilitychange', 'focus', 'online'].forEach(function (ev) { window.addEventListener(ev, function () { if (!document.hidden) go(); }); });
   };
 
   /* ---- homepage teaser: latest stories ---- */
@@ -159,6 +172,24 @@
         return '<a class="tcard" href="story.html?id=' + encodeURIComponent(s.id) + '">' + img + '<div><span class="kick">' + esc(s.section || 'News') + '</span><b>' + esc(s.title) + '</b><small>' + esc(NR.ago(s.published)) + '</small></div></a>';
       }).join('');
       sec.hidden = false;
+    });
+  };
+
+  /* ---- cyber incident helpers ---- */
+  NR.INC = { active: { label: 'Active', cls: 'active' }, contained: { label: 'Contained', cls: 'contained' }, resolved: { label: 'Resolved', cls: 'resolved' } };
+  NR.incStatus = function (i) { return NR.INC[i && i.status] ? i.status : 'active'; };
+  NR.mountCyberTeaser = function (sec) {
+    if (!sec) return;
+    Promise.all([NR.cyber(), NR.live('cyber')]).then(function (r) {
+      var inc = (r[0].incidents || []).slice().sort(function (a, b) { return new Date(b.updated || b.date) - new Date(a.updated || a.date); }), ev = r[1] && r[1].event;
+      var act = inc.filter(function (i) { return NR.incStatus(i) !== 'resolved'; });
+      var live = ev && (ev.status === 'live' || ev.status === 'paused');
+      sec.querySelector('[data-cy-count]').textContent = act.length ? act.length + ' incident' + (act.length === 1 ? '' : 's') + ' being tracked' : 'No active incidents tracked right now';
+      sec.querySelector('[data-cy-live]').innerHTML = live ? '<a class="cy-live" href="live.html?ch=cyber"><span class="lv' + (ev.status === 'paused' ? ' paused' : '') + '"><i></i>' + (ev.status === 'paused' ? 'Paused' : 'Live') + '</span><b>' + esc(ev.title) + '</b><em>Follow coverage →</em></a>' : '';
+      sec.querySelector('[data-cy-list]').innerHTML = inc.slice(0, 3).map(function (i) {
+        var st = NR.incStatus(i);
+        return '<a class="inc-card" href="cyber.html#i-' + esc(i.id) + '"><span class="inc-st ' + st + '">' + NR.INC[st].label + '</span><b>' + esc(i.name) + '</b><small>' + esc(i.sector || 'Cyber incident') + ' · ' + esc(NR.ago(i.updated || i.date)) + '</small><p>' + esc(NR.plain(i.summary, 130)) + '</p></a>';
+      }).join('') || '<p class="hint">Confirmed incidents will be listed here as our team verifies them.</p>';
     });
   };
 })();

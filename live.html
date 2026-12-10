@@ -19,7 +19,7 @@
 <header class="nr-top">
   <div class="inner">
     <a href="index.html" aria-label="StateWatch Victoria home"><img src="assets/logo.png" alt="StateWatch Victoria" width="200" height="42"></a>
-    <nav aria-label="Main"><a href="index.html" class="keep">Home</a><a href="newsroom.html" class="keep">Newsroom</a><a href="index.html#live">Fire Watch</a><a href="index.html#contact">Contact</a></nav>
+    <nav aria-label="Main"><a href="index.html" class="keep">Home</a><a href="newsroom.html" class="keep">Newsroom</a><a href="cyber.html" class="keep">Cyber</a><a href="index.html#live">Fire Watch</a><a href="index.html#contact">Contact</a></nav>
   </div>
 </header>
 
@@ -35,6 +35,20 @@
 <main id="main">
   <div class="inner"><div class="empty" style="margin-top:30px">Loading live coverage…</div></div>
 </main>
+
+<dialog class="ask" id="askdlg" aria-labelledby="ask-h">
+  <form id="askform" novalidate>
+    <h2 id="ask-h">Submit a comment or question</h2>
+    <label>Name<input id="ask-name" maxlength="40" autocomplete="given-name"></label>
+    <label>Message<textarea id="ask-msg" maxlength="500" placeholder="Tell us what's important to you…"></textarea></label>
+    <input id="ask-web" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" name="website">
+    <p class="fine"><span id="ask-count">500 characters left</span></p>
+    <p class="fine" id="ask-note"></p>
+    <p class="fine" id="ask-status" role="status"></p>
+    <div class="btns"><button type="button" class="btn line" id="ask-cancel">Cancel</button><button type="submit" class="btn primary" id="ask-send">Submit</button></div>
+  </form>
+  <div id="ask-ok" hidden><h2>Thanks, we have your message</h2><p class="fine">Our live team reads every comment. If we answer it, it will appear in the coverage.</p><div class="btns"><button type="button" class="btn primary" id="ask-done">Close</button></div></div>
+</dialog>
 
 <footer>
   <div class="inner">

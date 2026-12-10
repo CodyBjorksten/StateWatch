@@ -12,6 +12,7 @@
 <meta name="theme-color" content="#0b1626">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap">
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/cyber.css">
 <link rel="stylesheet" href="assets/newsroom.css">
 <script>
 /* Public opening: Wednesday 9 December 2026, 1:25PM Melbourne time (AEDT, UTC+11).
@@ -52,12 +53,12 @@ window.SW_LAUNCH = Date.parse('2026-12-09T13:25:00+11:00');
   <div class="inner">
     <div class="topbar">
       <img class="logo" src="assets/logo.png" alt="StateWatch Victoria" width="240" height="55">
-      <nav aria-label="Main"><a href="newsroom.html">Newsroom</a><a href="#live">Live feeds</a><a href="#coverage">Coverage</a><a href="#contact">Contact</a></nav>
+      <nav aria-label="Main"><a href="newsroom.html">Newsroom</a><a href="cyber.html">Cyber</a><a href="#live">Live feeds</a><a href="#coverage">Coverage</a><a href="#contact">Contact</a></nav>
     </div>
     <div class="copy">
       <span class="pill live"><i></i>Fire Watch is live</span>
       <h1>Fire danger, emergencies and cyber attacks, in plain view</h1>
-      <p>Independent, plain-English tracking of the state issues that affect Victorians directly. Live fire and road disruption feeds are open now, with cyber coverage coming next.</p>
+      <p>Independent, plain-English tracking of the state issues that affect Victorians directly. Live fire and road disruption feeds are open now, alongside our tracker for cyber attacks across Australia.</p>
       <div class="cta">
         <a class="btn primary" href="#live" data-open="fire">Open Fire Watch</a>
         <a class="btn ghost" href="#live" data-open="roads">Road disruptions</a>
@@ -128,6 +129,15 @@ window.SW_LAUNCH = Date.parse('2026-12-09T13:25:00+11:00');
       <div class="teaser-grid" data-teaser></div>
     </section>
 
+    <section id="cyber-teaser" aria-labelledby="cy-h">
+      <p class="eyebrow">Cyber attacks</p>
+      <h2 id="cy-h">Cyber attacks in Australia, right now</h2>
+      <p class="lede" data-cy-count>Checking the tracker…</p>
+      <div data-cy-live></div>
+      <div class="inc-cards" data-cy-list></div>
+      <p style="margin:18px 0 0"><a class="btn primary" href="cyber.html">Open the cyber attack tracker</a></p>
+    </section>
+
     <section id="coverage" aria-labelledby="cov-h">
       <p class="eyebrow">Coverage</p>
       <h2 id="cov-h">Three issues, one independent source</h2>
@@ -135,7 +145,7 @@ window.SW_LAUNCH = Date.parse('2026-12-09T13:25:00+11:00');
         <article class="card"><span class="tag live">Live</span><h3>Fire danger</h3><p>Total Fire Bans, Fire Danger Ratings and planned burns, explained simply and linked to the official source.</p></article>
         <article class="card"><span class="tag live">Live</span><h3>Victoria emergencies</h3><p>Incidents from VicEmergency, plus road closures and works from the Department of Transport and Planning.</p></article>
         <article class="card"><span class="tag live">Live</span><h3>Newsroom</h3><p>Live coverage and reports from the Media Team on Victoria and Australia-wide issues. <a href="newsroom.html">Visit the Newsroom</a>.</p></article>
-        <article class="card"><span class="tag soon">Coming soon</span><h3>Cyber attacks</h3><p>Cyber attacks and data breaches across Victoria and Australia: what happened and what the official advice says.</p></article>
+        <article class="card"><span class="tag live">Live</span><h3>Cyber attacks</h3><p>Cyber attacks and data breaches across Australia: what happened, who is affected and what to do. <a href="cyber.html">Open the tracker</a>.</p></article>
       </div>
     </section>
   </div>
@@ -184,6 +194,6 @@ window.SW_LAUNCH = Date.parse('2026-12-09T13:25:00+11:00');
 <script src="assets/nr.js"></script>
 <script src="assets/motion.js" defer></script>
 <script src="assets/app.js"></script>
-<script>NR.mountBar(document.getElementById("nr-bar")); NR.mountTeaser(document.getElementById("newsroom-teaser"));</script>
+<script>NR.mountBar(document.getElementById("nr-bar")); NR.mountTeaser(document.getElementById("newsroom-teaser")); NR.mountCyberTeaser(document.getElementById("cyber-teaser"));</script>
 </body>
 </html>

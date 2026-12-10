@@ -3,7 +3,7 @@
   var SW = window.SW, NR = window.NR, esc = NR.esc;
   var $ = function (s) { return document.querySelector(s); };
   var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
-  var tok = '', S = { live: null, stories: [], editPost: null, editStory: null, pImg: '', sImg: '' };
+  var tok = '', S = { live: null, by: {}, ch: 'general', cyber: { incidents: [] }, cmts: [], reply: null, editInc: null, stories: [], editPost: null, editStory: null, pImg: '', sImg: '' };
   function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
   function ss(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) { return null; } }
 
@@ -65,7 +65,7 @@
     d = d || {};
     return { updated: d.updated || now(), breaking: d.breaking || { active: false, text: '', link: '', time: null }, event: d.event || null, posts: d.posts || [], archive: d.archive || [] };
   }
-  function mutLive(fn, msg) { return mutate('live.json', function (d) { d = liveDefault(d); fn(d); d.updated = now(); return d; }, msg).then(function (d) { S.live = d; return d; }); }
+  function mutLive(fn, msg, ch) { ch = ch || S.ch; return mutate(SW.channels[ch].file, function (d) { d = liveDefault(d); fn(d); d.updated = now(); return d; }, msg).then(function (d) { S.by[ch] = d; if (ch === S.ch) S.live = d; return d; }); }
 
   /* ---------------- ui helpers ---------------- */
   function say(sel, msg, kind) { var el = $(sel); el.textContent = msg || ''; el.className = 'status' + (kind ? ' ' + kind : ''); }
@@ -109,12 +109,12 @@
       return api('GET', '/repos/' + SW.repo + '/branches/' + SW.newsBranch).catch(function () { throw new Error('The "' + SW.newsBranch + '" branch was not found.'); });
     }).then(function () {
       ss('sw_tok', tok);
-      return Promise.all([readFile('live.json'), readFile('stories.json')]);
+      return Promise.all([readFile('live.json'), readFile('stories.json'), readFile('live-cyber.json'), readFile('cyber.json')]);
     }).then(function (r) {
-      S.live = liveDefault(r[0].data); S.stories = (r[1].data && r[1].data.stories) || [];
+      S.by.general = liveDefault(r[0].data); S.by.cyber = liveDefault(r[2].data); S.live = S.by[S.ch]; S.stories = (r[1].data && r[1].data.stories) || []; S.cyber = r[3].data && r[3].data.incidents ? r[3].data : { incidents: [] };
       $('#app').hidden = false; $('#connect').hidden = true; $('#out-btn').hidden = false;
       $('#me').classList.add('on'); $('#me-name').textContent = who() + (role() ? ' · ' + role() : ''); $('#me-av').textContent = (who().split(/\s+/).map(function (w) { return w[0]; }).join('').slice(0, 2) || '?').toUpperCase();
-      renderLive(); renderStories(); fillBreaking();
+      renderLive(); renderStories(); fillBreaking(); renderCyber(); startComments();
     }).catch(function (e) { tok = ''; say('#connect-status', e.message === 'Bad credentials' ? 'That token was not accepted.' : e.message, 'err'); });
   }
 
@@ -127,7 +127,7 @@
   function renderLive() {
     var d = S.live, ev = d.event, el = $('#live-state');
     if (!ev) {
-      el.innerHTML = '<h2>Start live coverage</h2><p class="sub">Only one live event runs at a time. Readers see it at the top of the Newsroom and in the site banner.</p>' +
+      el.innerHTML = '<h2>Start live coverage: ' + esc(SW.channels[S.ch].label) + '</h2><p class="sub">Only one live event runs at a time on this channel. ' + (S.ch === 'cyber' ? 'Readers see it on the Cyber Attacks page, the Newsroom and the site banner.' : 'Readers see it at the top of the Newsroom and in the site banner.') + '</p>' +
         '<label class="f">Live coverage title<input class="in" id="l-title" maxlength="140" placeholder="e.g. Bushfire near Heathcote: live updates"></label>' +
         '<label class="f">What we know<small>The summary readers see first. Keep it short and factual.</small><textarea class="in" id="l-sum" data-editor style="min-height:110px"></textarea></label>' +
         '<div class="row-btn"><button class="btn primary" id="l-go" type="button">Go live</button><span class="status" id="l-status" role="status"></span></div>';
@@ -135,13 +135,13 @@
       $('#composer').hidden = true; $('#posts-card').hidden = d.posts.length === 0; return renderPosts();
     }
     var st = STS.some(function (x) { return x[0] === ev.status; }) ? ev.status : 'ended';
-    el.innerHTML = '<h2><span class="pill-ok ' + st + '">' + esc(NR.STATUS[st].badge) + '</span>Coverage settings</h2><p class="sub">Choose what readers see. You can change this at any time.</p>' +
+    el.innerHTML = '<h2><span class="pill-ok ' + st + '">' + esc(NR.STATUS[st].badge) + '</span>Coverage settings · ' + esc(SW.channels[S.ch].label) + '</h2><p class="sub">Choose what readers see. You can change this at any time.</p>' +
       '<div class="stsel" role="group" aria-label="Coverage status">' + STS.map(function (x) { return '<button type="button" class="s-' + x[0] + '" data-st="' + x[0] + '" aria-pressed="' + (x[0] === st) + '"><span><i></i>' + x[1] + '</span><small>' + x[2] + '</small></button>'; }).join('') + '</div>' +
       '<label class="f" id="resume-f"' + (st === 'paused' ? '' : ' hidden') + '>Back-at note <small>Shown to readers while paused, e.g. "Back at 10:00 AM Melbourne time".</small><input class="in" id="l-resume" maxlength="140" value="' + esc(ev.resume || '') + '"></label>' +
       '<label class="f">Title<input class="in" id="l-title" maxlength="140" value="' + esc(ev.title) + '"></label>' +
       '<label class="f">What we know<small>The summary readers see first.</small><textarea class="in" id="l-sum" data-editor style="min-height:110px">' + esc(ev.summary || '') + '</textarea></label>' +
       '<div class="row-btn"><button class="btn dark" id="l-save" type="button">Save details</button>' +
-      '<button class="btn line" id="l-arch" type="button">Archive and start new coverage</button><button class="btn danger" id="l-del" type="button">Delete coverage</button><span class="status" id="l-status" role="status"></span></div>';
+      '<button class="btn line" id="l-arch" type="button">Archive and start new coverage</button><button class="btn danger" id="l-del" type="button">Delete coverage</button><a class="btn line" href="' + esc(SW.channels[S.ch].page) + '" target="_blank" rel="noopener">Open live page</a><span class="status" id="l-status" role="status"></span></div>';
     mountEditors(el);
     $('#composer').hidden = false; $('#posts-card').hidden = false; renderPosts();
   }
@@ -159,22 +159,24 @@
     renderArchive();
     var p = S.live.posts.slice().sort(function (a, b) { return new Date(b.time) - new Date(a.time); });
     $('#posts-list').innerHTML = p.length ? p.map(function (x) {
-      return '<div class="dpost"><div><b>' + (x.kind === 'key' ? '<span class="tagk">Key event</span>' : x.kind === 'breaking' ? '<span class="tagk breaking">Breaking</span>' : '') + esc(x.headline || NR.plain(x.body, 90)) + '</b><small>' + esc(NR.stamp(x.time)) + ' · ' + esc(x.author || '') + (x.edited ? ' · edited' : '') + '</small></div>' +
-        '<div class="mini"><button type="button" data-pedit="' + esc(x.id) + '">Edit</button><button type="button" data-pdel="' + esc(x.id) + '">Delete</button></div></div>';
+      return '<div class="dpost"><div><b>' + (x.pinned ? '<span class="tagk" style="background:rgba(74,90,115,.16);color:var(--muted)">Pinned</span>' : '') + (x.replyTo ? '<span class="tagk" style="background:rgba(31,95,214,.14);color:#1f5fd6">Reply</span>' : '') + (x.kind === 'key' ? '<span class="tagk">Key event</span>' : x.kind === 'breaking' ? '<span class="tagk breaking">Breaking</span>' : '') + esc(x.headline || NR.plain(x.body, 90)) + '</b><small>' + esc(NR.stamp(x.time)) + ' · ' + esc(x.author || '') + (x.edited ? ' · edited' : '') + '</small></div>' +
+        '<div class="mini"><button type="button" data-ppin="' + esc(x.id) + '">' + (x.pinned ? 'Unpin' : 'Pin') + '</button><button type="button" data-pedit="' + esc(x.id) + '">Edit</button><button type="button" data-pdel="' + esc(x.id) + '">Delete</button></div></div>';
     }).join('') : '<p class="hint">No updates yet.</p>';
   }
   function resetComposer() {
-    S.editPost = null; S.pImg = ''; ['#p-head', '#p-body', '#p-credit'].forEach(function (s) { $(s).value = ''; }); $('#p-file').value = ''; $('#p-kind').value = 'update';
+    S.editPost = null; S.pImg = ''; S.reply = null; showReply(); ['#p-head', '#p-body', '#p-credit'].forEach(function (s) { $(s).value = ''; }); $('#p-file').value = ''; $('#p-kind').value = 'update'; $('#p-own').checked = false; $('#p-pin').checked = false; $('#p-credit').disabled = false; $('#p-tpl').value = '';
     showImg('#p-imgprev', ''); fire('#p-body'); $('#comp-title').textContent = 'Post an update'; $('#p-send').textContent = 'Post update'; $('#p-cancel').hidden = true; ls('sw_draft_post', '');
   }
   function sendPost() {
     var body = $('#p-body').value.trim(), head = $('#p-head').value.trim(), file = $('#p-file').files[0];
     if (!who()) throw new Error('Enter your name at the top (reload and connect again).');
     if (!body && !head) throw new Error('Write an update first.');
-    if ((file || S.pImg) && !$('#p-credit').value.trim()) throw new Error('Add a photo credit and source.');
+    var own = $('#p-own').checked;
+    if ((file || S.pImg) && !own && !$('#p-credit').value.trim()) throw new Error('Add a photo credit and source, or tick "This photo is ours".');
     var editing = S.editPost;
     return (file ? upload(file) : Promise.resolve(S.pImg)).then(function (img) {
-      var post = { kind: $('#p-kind').value, headline: head, body: body, image: img || '', credit: img ? $('#p-credit').value.trim() : '' };
+      var post = { kind: $('#p-kind').value, headline: head, body: body, image: img || '', credit: img && !own ? $('#p-credit').value.trim() : '', ownPhoto: !!(img && own), pinned: $('#p-pin').checked };
+      var rp = S.reply; if (rp && !editing) post.replyTo = { name: rp.name, text: rp.message };
       return mutLive(function (d) {
         if (!d.event) throw new Error('There is no live coverage running.');
         if (editing) {
@@ -185,7 +187,7 @@
           d.posts.push(Object.assign({ id: 'p' + uid(), time: now(), author: who(), role: role() }, post));
         }
       }, editing ? 'Edit live update' : 'Live update');
-    }).then(function () { resetComposer(); renderPosts(); });
+    }).then(function () { var rp = S.reply; if (rp && !editing) markComment(rp.id, 'replied'); resetComposer(); renderPosts(); });
   }
 
   /* ---------------- stories ---------------- */
@@ -196,26 +198,26 @@
     }).join('') : '<p class="hint">No stories published yet.</p>';
   }
   function storyForm() {
-    return { title: $('#s-head').value.trim(), standfirst: $('#s-stand').value.trim(), section: $('#s-sec').value, tags: $('#s-tags').value.split(',').map(function (t) { return t.trim(); }).filter(Boolean).slice(0, 8), body: $('#s-body').value.trim(), featured: $('#s-feat').value === '1', credit: $('#s-credit').value.trim() };
+    return { title: $('#s-head').value.trim(), standfirst: $('#s-stand').value.trim(), section: $('#s-sec').value, tags: $('#s-tags').value.split(',').map(function (t) { return t.trim(); }).filter(Boolean).slice(0, 8), body: $('#s-body').value.trim(), featured: $('#s-feat').value === '1', credit: $('#s-own').checked ? '' : $('#s-credit').value.trim(), ownPhoto: $('#s-own').checked };
   }
   function resetStory() {
-    S.editStory = null; S.sImg = ''; ['#s-head', '#s-stand', '#s-tags', '#s-body', '#s-credit', '#s-corrtext'].forEach(function (s) { $(s).value = ''; }); $('#s-file').value = ''; $('#s-feat').value = '0';
+    S.editStory = null; S.sImg = ''; ['#s-head', '#s-stand', '#s-tags', '#s-body', '#s-credit', '#s-corrtext'].forEach(function (s) { $(s).value = ''; }); $('#s-file').value = ''; $('#s-feat').value = '0'; $('#s-own').checked = false; $('#s-credit').disabled = false;
     showImg('#s-imgprev', ''); fire('#s-body'); $('#s-title').textContent = 'New story'; $('#s-pub').textContent = 'Publish story'; $('#s-new').hidden = true; $('#s-corr').hidden = true; $('#s-preview').hidden = true; ls('sw_draft_story', '');
   }
   function publishStory() {
     var f = storyForm(), file = $('#s-file').files[0], editing = S.editStory;
     if (!who()) throw new Error('Enter your name at the top (reload and connect again).');
     if (!f.title || !f.body) throw new Error('A headline and story text are required.');
-    if ((file || S.sImg) && !f.credit) throw new Error('Add a photo credit and source.');
+    if ((file || S.sImg) && !f.ownPhoto && !f.credit) throw new Error('Add a photo credit and source, or tick "This photo is ours".');
     return (file ? upload(file) : Promise.resolve(S.sImg)).then(function (img) {
       return mutate('stories.json', function (d) {
         d = d || { stories: [] }; d.stories = d.stories || [];
         if (editing) {
           var i = d.stories.findIndex(function (x) { return x.id === editing; });
           if (i < 0) throw new Error('That story no longer exists.');
-          Object.assign(d.stories[i], f, { image: img || '', credit: img ? f.credit : '', updated: now() });
+          Object.assign(d.stories[i], f, { image: img || '', credit: img ? f.credit : '', ownPhoto: !!(img && f.ownPhoto), updated: now() });
         } else {
-          d.stories.unshift(Object.assign({ id: slug(f.title) + '-' + uid().slice(-4), author: who(), role: role(), published: now(), updated: now(), corrections: [] }, f, { image: img || '', credit: img ? f.credit : '' }));
+          d.stories.unshift(Object.assign({ id: slug(f.title) + '-' + uid().slice(-4), author: who(), role: role(), published: now(), updated: now(), corrections: [] }, f, { image: img || '', credit: img ? f.credit : '', ownPhoto: !!(img && f.ownPhoto) }));
         }
         d.updated = now(); return d;
       }, editing ? 'Edit story' : 'Publish story');
@@ -225,13 +227,13 @@
     var s = S.stories.filter(function (x) { return x.id === id; })[0]; if (!s) return;
     S.editStory = id; S.sImg = s.image || '';
     $('#s-head').value = s.title; $('#s-stand').value = s.standfirst || ''; $('#s-sec').value = s.section || SW.sections[0]; $('#s-tags').value = (s.tags || []).join(', ');
-    $('#s-body').value = s.body || ''; fire('#s-body'); $('#s-credit').value = s.credit || ''; $('#s-feat').value = s.featured ? '1' : '0'; showImg('#s-imgprev', S.sImg);
+    $('#s-body').value = s.body || ''; fire('#s-body'); $('#s-credit').value = s.credit || ''; $('#s-own').checked = !!s.ownPhoto; $('#s-credit').disabled = !!s.ownPhoto; $('#s-feat').value = s.featured ? '1' : '0'; showImg('#s-imgprev', S.sImg);
     $('#s-title').textContent = 'Edit story'; $('#s-pub').textContent = 'Save changes'; $('#s-new').hidden = false; $('#s-corr').hidden = false;
     $('#s-head').scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
   /* ---------------- breaking ---------------- */
-  function fillBreaking() { var b = S.live.breaking || {}; $('#b-text').value = b.active ? b.text : ''; $('#b-link').value = b.active ? (b.link || '') : ''; $('#b-prev').innerHTML = b.active && b.text ? '<div class="bar breaking"><b>Breaking</b><span>' + esc(b.text) + '</span></div>' : ''; }
+  function fillBreaking() { var b = (S.by.general || {}).breaking || {}; $('#b-text').value = b.active ? b.text : ''; $('#b-link').value = b.active ? (b.link || '') : ''; $('#b-prev').innerHTML = b.active && b.text ? '<div class="bar breaking"><b>Breaking</b><span>' + esc(b.text) + '</span></div>' : ''; }
 
   function setStatus(btn) {
     var to = btn.dataset.st; if (btn.getAttribute('aria-pressed') === 'true') return;
@@ -243,6 +245,114 @@
       d.event.status = to; d.event.ended = to === 'ended' ? now() : null;
       if (to === 'paused') d.event.resume = rs || d.event.resume || ''; else delete d.event.resume;
     }, to === 'live' ? 'Coverage live' : to === 'paused' ? 'Pause coverage' : 'End coverage').then(function () { renderLive(); say('#l-status', to === 'live' ? 'You are live.' : to === 'paused' ? 'Coverage paused.' : 'Coverage ended.', 'ok'); }, function (e) { renderLive(); say('#l-status', e.message || String(e), 'err'); });
+  }
+
+  /* ---------------- channels ---------------- */
+  function switchChannel(ch) {
+    if (!SW.channels[ch] || ch === S.ch) return;
+    S.ch = ch; S.live = S.by[ch]; resetComposer(); say('#p-status', '');
+    $$('[data-ch]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.ch === ch)); });
+    renderLive();
+  }
+  document.addEventListener('change', function (e) {
+    if (e.target.id === 'p-own') $('#p-credit').disabled = e.target.checked;
+    if (e.target.id === 's-own') $('#s-credit').disabled = e.target.checked;
+    if (e.target.id === 'p-tpl') { var k = e.target.value; e.target.value = ''; if (k) tpl(k); }
+  });
+  var TPL = {
+    warning: '!alert **Official warning:** \n\nSource: ',
+    source: '> \n> — ',
+    unconfirmed: '!warning **Unconfirmed:** StateWatch has not been able to verify this independently. We will update when it is confirmed.',
+    confirmed: '!success **Confirmed:** ',
+    explainer: '### What this means\n- \n- \n\n-# Source: '
+  };
+  function tpl(k) { var ta = $('#p-body'), a = ta.selectionStart; ta.value = ta.value.slice(0, a) + (a && ta.value[a - 1] !== '\n' ? '\n' : '') + TPL[k] + ta.value.slice(ta.selectionEnd); ta.focus(); ta.dispatchEvent(new Event('input', { bubbles: true })); }
+
+  /* ---------------- cyber incident tracker ---------------- */
+  var SECTORS = ['Retail', 'Telecommunications', 'Health', 'Finance and banking', 'Government', 'Education', 'Technology', 'Energy and utilities', 'Transport and logistics', 'Other'];
+  function renderCyber() {
+    $('#ci-sector').innerHTML = SECTORS.map(function (x) { return '<option>' + esc(x) + '</option>'; }).join('');
+    var list = (S.cyber.incidents || []).slice().sort(function (a, b) { return new Date(b.updated || b.date) - new Date(a.updated || a.date); });
+    $('#ci-list').innerHTML = list.length ? list.map(function (i) {
+      return '<div class="dpost"><div><b><span class="tagk' + (NR.incStatus(i) === 'active' ? ' breaking' : '') + '">' + esc(NR.INC[NR.incStatus(i)].label) + '</span>' + esc(i.name) + '</b><small>' + esc(i.sector || '') + ' · updated ' + esc(NR.stamp(i.updated || i.date)) + '</small></div><div class="mini"><button type="button" data-iedit="' + esc(i.id) + '">Edit</button><button type="button" data-idel="' + esc(i.id) + '">Delete</button></div></div>';
+    }).join('') : '<p class="hint">No incidents listed yet.</p>';
+  }
+  function parseLinks(t) { return String(t || '').split('\n').map(function (l) { var m = l.split('|'); var url = (m.pop() || '').trim(), label = (m.join('|') || '').trim(); return /^https:\/\//i.test(url) ? { label: label || url, url: url } : null; }).filter(Boolean).slice(0, 8); }
+  function resetIncident() {
+    S.editInc = null; ['#ci-name', '#ci-aff', '#ci-sum', '#ci-adv', '#ci-links', '#ci-date'].forEach(function (x) { $(x).value = ''; }); $('#ci-status').value = 'active'; $('#ci-sector').value = SECTORS[0];
+    fire('#ci-sum'); fire('#ci-adv'); $('#ci-title').textContent = 'Add a cyber incident'; $('#ci-save').textContent = 'Publish incident'; $('#ci-new').hidden = true;
+  }
+  function saveIncident() {
+    var f = { name: $('#ci-name').value.trim(), sector: $('#ci-sector').value, status: $('#ci-status').value, date: $('#ci-date').value ? new Date($('#ci-date').value + 'T12:00:00+11:00').toISOString() : now(), affected: $('#ci-aff').value.trim(), summary: $('#ci-sum').value.trim(), advice: $('#ci-adv').value.trim(), links: parseLinks($('#ci-links').value) };
+    if (!f.name || !f.summary) throw new Error('An incident name and a description of what happened are required.');
+    var editing = S.editInc;
+    return mutate('cyber.json', function (d) {
+      d = d || { incidents: [] }; d.incidents = d.incidents || [];
+      if (editing) { var i = d.incidents.findIndex(function (x) { return x.id === editing; }); if (i < 0) throw new Error('That incident no longer exists.'); Object.assign(d.incidents[i], f, { updated: now() }); }
+      else d.incidents.unshift(Object.assign({ id: slug(f.name) + '-' + uid().slice(-4), updated: now() }, f));
+      d.updated = now(); return d;
+    }, editing ? 'Update cyber incident' : 'Add cyber incident').then(function (d) { S.cyber = d; renderCyber(); resetIncident(); });
+  }
+  function loadIncident(id) {
+    var i = S.cyber.incidents.filter(function (x) { return x.id === id; })[0]; if (!i) return;
+    S.editInc = id; $('#ci-name').value = i.name; $('#ci-sector').value = i.sector || SECTORS[0]; $('#ci-status').value = NR.incStatus(i); $('#ci-date').value = i.date ? i.date.slice(0, 10) : ''; $('#ci-aff').value = i.affected || '';
+    $('#ci-sum').value = i.summary || ''; $('#ci-adv').value = i.advice || ''; $('#ci-links').value = (i.links || []).map(function (l) { return l.label + ' | ' + l.url; }).join('\n'); fire('#ci-sum'); fire('#ci-adv');
+    $('#ci-title').textContent = 'Edit incident'; $('#ci-save').textContent = 'Save changes'; $('#ci-new').hidden = false; $('#ci-name').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  function delIncident(id) {
+    var i = S.cyber.incidents.filter(function (x) { return x.id === id; })[0]; if (!i || !confirm('Delete "' + i.name + '" from the tracker? This cannot be undone.')) return;
+    mutate('cyber.json', function (d) { d = d || { incidents: [] }; d.incidents = (d.incidents || []).filter(function (x) { return x.id !== id; }); d.updated = now(); return d; }, 'Delete cyber incident').then(function (d) { S.cyber = d; renderCyber(); if (S.editInc === id) resetIncident(); }, function (er) { alert(er.message); });
+  }
+
+  /* ---------------- reader comments (via the Cloudflare Worker in /worker) ---------------- */
+  var cFilter = 'new', cTimer = null;
+  function cmtApi(method, path, body) {
+    var key = ss('sw_ckey') || '';
+    return fetch(SW.commentsApi.replace(/\/$/, '') + path, { method: method, headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined, cache: 'no-store' }).then(function (r) {
+      if (r.status === 401) { var e = new Error('That comments key was not accepted.'); e.status = 401; throw e; }
+      if (!r.ok) throw new Error('The comments service returned an error (' + r.status + ').');
+      return r.json();
+    }, function () { throw new Error('Could not reach the comments service.'); });
+  }
+  function startComments() {
+    $('#cm-setup').hidden = !!SW.commentsApi; $('#cm-main').hidden = !SW.commentsApi;
+    if (!SW.commentsApi) return; loadComments(true);
+    clearInterval(cTimer); cTimer = setInterval(function () { if (!document.hidden) loadComments(true); }, 20000);
+  }
+  function loadComments(quiet) {
+    if (!SW.commentsApi) return;
+    if (!ss('sw_ckey')) { $('#cm-keybox').hidden = false; $('#cm-list').innerHTML = '<p class="hint">Enter your comments key to see reader comments.</p>'; return; }
+    $('#cm-keybox').hidden = true; if (!quiet) say('#cm-status', 'Loading…');
+    cmtApi('GET', '/list').then(function (r) { S.cmts = r.comments || []; renderComments(); if (!quiet) say('#cm-status', ''); }, function (e) { if (e.status === 401) { ss('sw_ckey', null); $('#cm-keybox').hidden = false; } say('#cm-status', e.message, 'err'); });
+  }
+  function renderComments() {
+    var n = S.cmts.filter(function (c) { return c.status === 'new'; }).length, b = $('#cm-badge'); b.hidden = !n; b.textContent = n;
+    document.title = (n ? '(' + n + ') ' : '') + 'Newsroom Desk | StateWatch Victoria';
+    var cnt = { new: n, replied: 0, dismissed: 0, all: S.cmts.length }; S.cmts.forEach(function (c) { if (c.status !== 'new' && cnt[c.status] != null) cnt[c.status]++; });
+    $('#cm-filter').innerHTML = ['new', 'replied', 'dismissed', 'all'].map(function (k) { return '<button class="pillbtn" data-cf="' + k + '" aria-pressed="' + (cFilter === k) + '">' + k[0].toUpperCase() + k.slice(1) + ' <span class="n">' + cnt[k] + '</span></button>'; }).join('');
+    var list = S.cmts.filter(function (c) { return cFilter === 'all' || c.status === cFilter; });
+    $('#cm-list').innerHTML = list.length ? list.map(function (c) {
+      return '<div class="cmt"><div class="top"><b>' + esc(c.name) + '</b><span>' + esc(NR.stamp(c.time)) + '</span><span>on ' + esc(c.title || c.event) + '</span><span class="st ' + esc(c.status) + '">' + esc(c.status) + '</span></div><p>' + esc(c.message) + '</p>' +
+        '<div class="mini"><button type="button" class="go" data-creply="' + esc(c.id) + '">Reply in coverage</button>' + (c.status === 'dismissed' ? '<button type="button" data-cdismiss="' + esc(c.id) + '" data-to="new">Restore</button>' : '<button type="button" data-cdismiss="' + esc(c.id) + '">Dismiss</button>') + '<button type="button" data-cdel="' + esc(c.id) + '">Delete</button></div></div>';
+    }).join('') : '<p class="hint">' + (cFilter === 'new' ? 'No new comments. This page checks every 20 seconds.' : 'Nothing here.') + '</p>';
+  }
+  document.addEventListener('click', function (e) { var f = e.target.closest('[data-cf]'); if (f) { cFilter = f.dataset.cf; renderComments(); } });
+  function markComment(id, status) {
+    return cmtApi('POST', '/status', { id: id, status: status }).then(function () { S.cmts.forEach(function (c) { if (c.id === id) c.status = status; }); renderComments(); }, function (er) { say('#cm-status', er.message, 'err'); });
+  }
+  function showReply() {
+    var el = $('#p-reply'); if (!S.reply) { el.hidden = true; el.innerHTML = ''; return; }
+    el.hidden = false; el.innerHTML = '<b>Replying to ' + esc(S.reply.name) + '</b><p>' + esc(S.reply.message) + '</p><button type="button" id="p-reply-x">Remove quote</button>';
+  }
+  document.addEventListener('click', function (e) { if (e.target.id === 'p-reply-x') { S.reply = null; showReply(); } });
+  function startReply(id) {
+    var c = S.cmts.filter(function (x) { return x.id === id; })[0]; if (!c) return;
+    var ch = c.channel === 'cyber' ? 'cyber' : 'general';
+    if (ch !== S.ch) switchChannel(ch);
+    if (!S.live || !S.live.event || S.live.event.id !== c.event) { if (!confirm('That comment was sent on different coverage from the one currently running here. Reply anyway?')) return; }
+    $$('[data-t]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.t === 'live')); }); ['live', 'cyber', 'comments', 'stories', 'breaking'].forEach(function (n) { $('#t-' + n).hidden = n !== 'live'; });
+    S.editPost = null; S.reply = { id: c.id, name: c.name, message: c.message }; showReply(); $('#comp-title').textContent = 'Reply to ' + c.name; $('#p-send').textContent = 'Post reply'; $('#p-cancel').hidden = false;
+    $('#composer').hidden = false; $('#composer').scrollIntoView({ behavior: 'smooth' }); setTimeout(function () { $('#p-body').focus(); }, 400);
   }
 
   /* ---------------- formatting editor ---------------- */
@@ -338,7 +448,8 @@
     var t = e.target, id;
     if (t.closest('#connect-btn')) { var b0 = t.closest('button'); b0.disabled = true; connect().then(function () { b0.disabled = false; }); return; }
     var tab = t.closest('[data-t]');
-    if (tab) { $$('[data-t]').forEach(function (b) { b.setAttribute('aria-pressed', String(b === tab)); }); ['live', 'stories', 'breaking'].forEach(function (n) { $('#t-' + n).hidden = n !== tab.dataset.t; }); return; }
+    if (tab) { $$('[data-t]').forEach(function (b) { b.setAttribute('aria-pressed', String(b === tab)); }); ['live', 'cyber', 'comments', 'stories', 'breaking'].forEach(function (n) { $('#t-' + n).hidden = n !== tab.dataset.t; }); if (tab.dataset.t === 'comments') loadComments(); return; }
+    var chb = t.closest('[data-ch]'); if (chb) { switchChannel(chb.dataset.ch); return; }
     var st = t.closest('[data-st]');
     if (st) { setStatus(st); return; }
     var rm = t.closest('[data-rmimg]'); if (rm) { if (rm.dataset.rmimg === '#p-imgprev') { S.pImg = ''; } else { S.sImg = ''; } showImg(rm.dataset.rmimg, ''); return; }
@@ -359,6 +470,10 @@
           return writeFile('live/' + aid + '.json', { event: Object.assign({}, ev, { status: 'ended', ended: ev.ended || now() }), posts: posts }, f.sha, 'Archive live coverage');
         }).then(function () { return mutLive(function (d) { d.archive.push({ id: aid, title: ev.title, started: ev.started, ended: ev.ended || now(), posts: posts.length }); d.event = null; d.posts = []; }, 'Clear live area'); }).then(renderLive);
       }, 'Archived.'); break;
+      case 'ci-save': run(btn, '#ci-status-msg', saveIncident, 'Published.'); break;
+      case 'ci-new': resetIncident(); say('#ci-status-msg', ''); break;
+      case 'cm-refresh': loadComments(); break;
+      case 'cm-keysave': ss('sw_ckey', $('#cm-key').value.trim()); loadComments(); break;
       case 'p-send': run(btn, '#p-status', sendPost, 'Posted.'); break;
       case 'p-cancel': resetComposer(); say('#p-status', ''); break;
       case 's-prev': var f = storyForm(); var pv = $('#s-preview'); pv.hidden = false; pv.innerHTML = '<div class="art" style="padding:0"><span class="kick">' + esc(f.section) + '</span><h1>' + esc(f.title) + '</h1><p class="stand">' + esc(f.standfirst) + '</p><div class="text">' + NR.md(f.body) + '</div></div>'; break;
@@ -371,14 +486,20 @@
       case 's-del': if (confirm('Remove this story from the site? This cannot be undone from here.')) run(btn, '#s-status', function () {
         return mutate('stories.json', function (d) { d.stories = d.stories.filter(function (x) { return x.id !== S.editStory; }); d.updated = now(); return d; }, 'Remove story').then(function (d) { S.stories = d.stories; renderStories(); resetStory(); });
       }, 'Story removed.'); break;
-      case 'b-on': run(btn, '#b-status', function () { var tx = $('#b-text').value.trim(); if (!tx) throw new Error('Enter the banner text.'); var lk = $('#b-link').value.trim(); if (lk && !/^https:\/\//.test(lk) && !/^[\w./?=&#-]+$/.test(lk)) throw new Error('The link must start with https:// or be a page on this site.'); return mutLive(function (d) { d.breaking = { active: true, text: tx, link: lk, time: now() }; }, 'Publish breaking banner'); }, 'Banner is live.'); break;
-      case 'b-off': run(btn, '#b-status', function () { return mutLive(function (d) { d.breaking = { active: false, text: '', link: '', time: null }; }, 'Clear breaking banner').then(function () { $('#b-text').value = ''; $('#b-link').value = ''; }); }, 'Banner cleared.'); break;
+      case 'b-on': run(btn, '#b-status', function () { var tx = $('#b-text').value.trim(); if (!tx) throw new Error('Enter the banner text.'); var lk = $('#b-link').value.trim(); if (lk && !/^https:\/\//.test(lk) && !/^[\w./?=&#-]+$/.test(lk)) throw new Error('The link must start with https:// or be a page on this site.'); return mutLive(function (d) { d.breaking = { active: true, text: tx, link: lk, time: now() }; }, 'Publish breaking banner', 'general'); }, 'Banner is live.'); break;
+      case 'b-off': run(btn, '#b-status', function () { return mutLive(function (d) { d.breaking = { active: false, text: '', link: '', time: null }; }, 'Clear breaking banner', 'general').then(function () { $('#b-text').value = ''; $('#b-link').value = ''; }); }, 'Banner cleared.'); break;
     }
     id = btn.dataset.pedit; if (id) {
       var p = S.live.posts.filter(function (x) { return x.id === id; })[0]; if (!p) return;
-      S.editPost = id; S.pImg = p.image || ''; $('#p-kind').value = p.kind || 'update'; $('#p-head').value = p.headline || ''; $('#p-body').value = p.body || ''; $('#p-credit').value = p.credit || ''; showImg('#p-imgprev', S.pImg); fire('#p-body');
+      S.editPost = id; S.pImg = p.image || ''; $('#p-kind').value = p.kind || 'update'; $('#p-head').value = p.headline || ''; $('#p-body').value = p.body || ''; $('#p-credit').value = p.credit || ''; $('#p-own').checked = !!p.ownPhoto; $('#p-credit').disabled = !!p.ownPhoto; $('#p-pin').checked = !!p.pinned; S.reply = null; showReply(); showImg('#p-imgprev', S.pImg); fire('#p-body');
       $('#comp-title').textContent = 'Edit update'; $('#p-send').textContent = 'Save changes'; $('#p-cancel').hidden = false; $('#composer').scrollIntoView({ behavior: 'smooth' });
     }
+    id = btn.dataset.ppin; if (id) mutLive(function (d) { var x = d.posts.filter(function (y) { return y.id === id; })[0]; if (x) x.pinned = !x.pinned; }, 'Pin or unpin update').then(renderPosts, function (er) { alert(er.message); });
+    id = btn.dataset.iedit; if (id) loadIncident(id);
+    id = btn.dataset.idel; if (id) delIncident(id);
+    id = btn.dataset.creply; if (id) startReply(id);
+    id = btn.dataset.cdismiss; if (id) markComment(id, btn.dataset.to || 'dismissed');
+    id = btn.dataset.cdel; if (id && confirm('Delete this comment for good?')) cmtApi('POST', '/delete', { id: id }).then(function () { S.cmts = S.cmts.filter(function (c) { return c.id !== id; }); renderComments(); }, function (er) { say('#cm-status', er.message, 'err'); });
     id = btn.dataset.pdel; if (id && confirm('Delete this update?')) mutLive(function (d) { d.posts = d.posts.filter(function (x) { return x.id !== id; }); }, 'Delete live update').then(renderPosts, function (er) { alert(er.message); });
     id = btn.dataset.sedit; if (id) loadStory(id);
     id = btn.dataset.adel; if (id) {
@@ -404,7 +525,7 @@
   mountEditors(document);
   var dp = ls('sw_draft_post'); if (dp) { $('#p-body').value = dp; fire('#p-body'); }
   try { var ds = JSON.parse(ls('sw_draft_story') || 'null'); if (ds) { $('#s-head').value = ds.h || ''; $('#s-stand').value = ds.st || ''; $('#s-body').value = ds.b || ''; $('#s-tags').value = ds.t || ''; $('#s-credit').value = ds.c || ''; fire('#s-body'); } } catch (e) { }
-  renderStories();
+  renderStories(); renderCyber();
   $('#open-guide').addEventListener('click', openGuide);
   $('#guide-x').addEventListener('click', function () { var g = $('#guide'); if (g.close) g.close(); else g.removeAttribute('open'); });
   $('#guide').addEventListener('click', function (e) { if (e.target === this && this.close) this.close(); });

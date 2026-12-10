@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Cyber attacks in Australia right now: verified incidents, live coverage and what to do if you are affected. Independent reporting from StateWatch Victoria.">
+<title>Cyber attacks in Australia | StateWatch Victoria</title>
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0b1626">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/newsroom.css">
+<link rel="stylesheet" href="assets/cyber.css">
+</head>
+<body>
+<div id="nr-bar" hidden></div>
+<header class="nr-top">
+  <div class="inner">
+    <a href="index.html" aria-label="StateWatch Victoria home"><img src="assets/logo.png" alt="StateWatch Victoria" width="200" height="42"></a>
+    <nav aria-label="Main"><a href="index.html" class="keep">Home</a><a href="newsroom.html" class="keep">Newsroom</a><a href="cyber.html" aria-current="page" class="keep">Cyber</a><a href="index.html#live">Fire Watch</a><a href="index.html#contact">Contact</a></nav>
+  </div>
+</header>
+
+<section class="chero">
+  <div class="inner">
+    <p class="eyebrow">Cyber attacks · Australia</p>
+    <h1>Cyber attacks in Australia, tracked as they happen</h1>
+    <p class="cl">Verified incidents, live coverage from our Media Team, and plain-English advice on what to do if your information is involved.</p>
+    <div class="cstats" id="cstats" aria-live="polite"></div>
+  </div>
+</section>
+
+<nav class="secnav" aria-label="On this page"><div class="inner"><a href="#cy-live">Live coverage</a><a href="#cy-incidents">Incident tracker</a><a href="#cy-reports">Reports</a><a href="#cy-help">If you are affected</a></div></nav>
+
+<main class="inner">
+  <section class="nr-sec" id="cy-live" aria-label="Live coverage" style="padding-top:34px"><div id="cy-live-root"><div class="empty">Loading…</div></div></section>
+
+  <section class="nr-sec" id="cy-incidents" aria-labelledby="inc-h">
+    <h2 id="inc-h">Incident tracker</h2>
+    <p class="sec-sub">Incidents our team has verified through the affected organisation or an official source. Details change as more is confirmed.</p>
+    <div class="incbar">
+      <div class="filters" id="inc-filter" role="group" aria-label="Filter incidents by status"></div>
+      <label class="sortl">Sector <select id="inc-sector"><option value="">All sectors</option></select></label>
+    </div>
+    <div class="inc-grid" id="inc-root"><div class="empty">Loading incidents…</div></div>
+  </section>
+
+  <section class="nr-sec" id="cy-reports" aria-labelledby="rep-h" hidden>
+    <h2 id="rep-h">Latest cyber reports</h2>
+    <div class="grid3" id="rep-root"></div>
+  </section>
+
+  <section class="nr-sec" id="cy-help" aria-labelledby="help-h">
+    <h2 id="help-h">If you think you have been affected</h2>
+    <p class="sec-sub">Act on information from the organisation involved and from official sources. These steps help in most data breaches.</p>
+    <div class="help-grid">
+      <ol class="steps">
+        <li><b>Confirm it is real.</b> Go to the organisation's own website or app. Do not click links in unexpected emails or texts, since scammers use breach news to impersonate companies.</li>
+        <li><b>Change your password</b> on the affected service and anywhere you reused it. Turn on multi-factor authentication.</li>
+        <li><b>Watch your accounts.</b> Check bank and card statements and tell your bank if you see anything you do not recognise.</li>
+        <li><b>Be careful with calls, emails and texts</b> that mention the incident or ask for codes, passwords or payments.</li>
+        <li><b>Report it and get support</b> using the services on the right.</li>
+      </ol>
+      <div class="contacts">
+        <div class="ccard"><b>ReportCyber</b><span>Report a cybercrime to the Australian Government.</span><a href="https://www.cyber.gov.au/report-and-recover/report" target="_blank" rel="noopener">cyber.gov.au/report</a></div>
+        <div class="ccard"><b>Australian Cyber Security Hotline</b><span>Advice from the Australian Signals Directorate's Cyber Security Centre.</span><a href="tel:1300292371">1300 292 371</a></div>
+        <div class="ccard"><b>IDCARE</b><span>Free support if your identity may be at risk.</span><a href="tel:1800595160">1800 595 160</a> <a href="https://www.idcare.org/" target="_blank" rel="noopener">idcare.org</a></div>
+        <p class="hint">Phone numbers and links are run by those organisations. Check their websites for current details. In an emergency call 000.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="nr-sec" id="tips" style="padding-bottom:64px">
+    <div class="tipbox">
+      <div><h2>Know about an incident?</h2><p>Send tips, screenshots, notices you received from a company or documents to the Media Team. We verify before we publish.</p></div>
+      <a class="btn primary" href="mailto:media@statewatchvictoria.com?subject=Cyber%20incident%20tip">Email the Media Team</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="inner">
+    <div class="row2"><p><strong>StateWatch Victoria</strong> &nbsp;Independent. Informed. Accountable.</p><p><a href="index.html">Home</a> &nbsp;·&nbsp; <a href="newsroom.html">Newsroom</a></p></div>
+    <p class="fine">Incident details are reported from affected organisations and official sources and can change quickly. StateWatch is not a government agency or an emergency service. For official advice visit cyber.gov.au.</p>
+  </div>
+</footer>
+<script src="assets/config.js"></script>
+<script src="assets/nr.js"></script>
+<script src="assets/motion.js" defer></script>
+<script src="assets/cyber.js"></script>
+</body>
+</html>

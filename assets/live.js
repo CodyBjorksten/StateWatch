@@ -3,7 +3,7 @@
   var NR = window.NR, SW = window.SW, esc = NR.esc;
   var $ = function (s) { return document.querySelector(s); };
   var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
-  var archId = new URLSearchParams(location.search).get('id');
+  var QS = new URLSearchParams(location.search), archId = QS.get('id'), CH = QS.get('ch') === 'cyber' ? 'cyber' : 'general';
   var L = { data: null, archive: [], stories: [], filter: 'all', sort: 'latest', collapsed: false, seen: null, queued: 0, hold: null, shell: null };
   var main = $('#main');
   document.documentElement.classList.add('js');
@@ -15,21 +15,22 @@
   var statusOf = function () { var s = L.data && L.data.event && L.data.event.status; return NR.STATUS[s] ? s : 'ended'; };
   var ICON = { chev: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>', check: '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>' };
   function initials(n) { var w = String(n || '').trim().split(/\s+/).filter(Boolean); return ((w[0] || '?')[0] + (w.length > 1 ? w[w.length - 1][0] : '')).toUpperCase(); }
-  function pageLink() { return NR.shareUrl('live.html' + (archId ? '?id=' + encodeURIComponent(archId) : '')); }
+  function pageLink() { return NR.shareUrl('live.html' + (archId ? '?id=' + encodeURIComponent(archId) : CH === 'cyber' ? '?ch=cyber' : '')); }
   function title(p) { return p.headline || NR.plain(p.body, 90) || 'Update'; }
 
   /* ---------- pieces ---------- */
   function entry(p, isNew) {
     var cls = (p.kind === 'key' ? ' key' : p.kind === 'breaking' ? ' breaking' : '') + (L.collapsed ? ' collapsed' : '') + (isNew ? ' isnew' : '');
-    var badge = p.kind === 'key' ? '<span class="badge">Key event</span>' : p.kind === 'breaking' ? '<span class="badge">Breaking</span>' : '';
-    var cr = NR.credit(p.credit);
+    var badge = (p.pinned ? '<span class="badge pin">Pinned</span> ' : '') + (p.kind === 'key' ? '<span class="badge">Key event</span>' : p.kind === 'breaking' ? '<span class="badge">Breaking</span>' : '');
+    var reply = p.replyTo && p.replyTo.text ? '<blockquote class="reply"><b>' + (p.replyTo.name ? 'Question from ' + esc(p.replyTo.name) : 'Reader question') + '</b><p>' + esc(p.replyTo.text) + '</p></blockquote>' : '';
+    var cr = NR.photoCredit(p);
     var img = NR.safeUrl(p.image) ? '<figure><img src="' + esc(p.image) + '" alt="' + esc(p.headline || 'Photo from the live coverage') + '" loading="lazy">' + (cr ? '<figcaption>' + cr + '</figcaption>' : '') + '</figure>' : '';
     return '<li class="entry rv' + cls + '" id="p-' + esc(p.id) + '" data-id="' + esc(p.id) + '">' +
       '<div class="tm"><b>' + esc(NR.time(p.time)) + '</b><small>' + esc(NR.ago(p.time)) + '</small></div>' +
       '<article class="card"><div class="eh" data-toggle role="button" tabindex="0" aria-expanded="' + !L.collapsed + '"><div class="ehx">' + badge +
       (p.headline ? '<h3>' + esc(p.headline) + '</h3>' : '<p class="snip">' + esc(title(p)) + '</p>') + '</div><span class="chev" aria-hidden="true">' + ICON.chev + '</span></div>' +
       '<div class="ebody"><div class="byline"><span class="av" aria-hidden="true">' + esc(initials(p.author)) + '</span><span>By <b>' + esc(p.author || 'StateWatch') + '</b>' + (p.role ? ' · ' + esc(p.role) : '') + '</span>' + (p.edited ? '<em>Edited ' + esc(NR.time(p.edited)) + '</em>' : '') + '</div>' +
-      '<div class="body">' + NR.md(p.body) + '</div>' + img +
+      '<div class="body">' + reply + NR.md(p.body) + '</div>' + img +
       '<div class="foot"><button type="button" data-copy="' + esc(p.id) + '">Copy link to this update</button></div></div></article></li>';
   }
   function feedHtml(newIds) {
@@ -37,6 +38,10 @@
     if (L.filter === 'key') p = p.filter(isKey);
     if (!p.length) return '<li class="empty" style="list-style:none;margin-top:22px">' + (L.filter === 'key' ? 'No key events yet.' : (statusOf() === 'ended' ? 'No updates were posted.' : 'No updates yet. The team will post here shortly.')) + '</li>';
     var out = '', day = '';
+    if (L.filter === 'all') {
+      var pins = p.filter(function (x) { return x.pinned; });
+      if (pins.length) { out += '<li class="day" aria-hidden="true">Pinned</li>' + pins.map(function (x) { return entry(x, newIds && newIds[x.id]); }).join(''); p = p.filter(function (x) { return !x.pinned; }); }
+    }
     p.forEach(function (x) { var d = NR.date(x.time); if (d !== day) { day = d; out += '<li class="day" aria-hidden="true">' + esc(d) + '</li>'; } out += entry(x, newIds && newIds[x.id]); });
     return out;
   }
@@ -70,7 +75,7 @@
     var pastbox = past.length ? '<div class="sidebox"><h4>Past live coverage</h4><div class="related">' + past.map(function (a) { return '<a href="live.html?id=' + encodeURIComponent(a.id) + '"><span>' + esc(a.title) + '</span><small>' + esc(NR.date(a.started)) + '</small></a>'; }).join('') + '</div></div>' : '';
     return '<aside class="lside" aria-label="Live coverage extras">' + timelineHtml() +
       '<div class="sidebox"><h4>Share this coverage</h4><div class="shares"><button type="button" id="sh-copy">Copy link</button><a href="mailto:?subject=' + encodeURIComponent(L.data.event.title) + '&body=' + encodeURIComponent(pageLink()) + '">Email</a>' + (navigator.share ? '<button type="button" id="sh-native">Share…</button>' : '') + '</div></div>' +
-      relbox + '<div class="sidebox"><h4>Fire Watch</h4><p>Live fire bans, danger ratings and incidents. <a href="index.html#live">Open Fire Watch</a></p></div>' +
+      relbox + (statusOf() !== 'ended' && !archId ? '<div class="sidebox"><h4>Ask our team</h4><p>Got a question about this story? <a href="#" id="ask2">Send it to our live team</a>.</p></div>' : '') + '<div class="sidebox"><h4>' + (CH === 'cyber' ? 'Cyber tracker' : 'Fire Watch') + '</h4><p>' + (CH === 'cyber' ? 'Every incident we are tracking, with what to do if you are affected. <a href="cyber.html">Open the Cyber Attacks page</a>' : 'Live fire bans, danger ratings and incidents. <a href="index.html#live">Open Fire Watch</a>') + '</p></div>' +
       '<div class="sidebox"><h4>Know something?</h4><p>Send a tip, photo or document to the Media Team. <a href="mailto:' + esc(SW.mediaEmail) + '?subject=' + encodeURIComponent('Tip: ' + L.data.event.title) + '">Email us</a></p></div>' + pastbox + '</aside>';
   }
   function jumpHtml() {
@@ -95,10 +100,10 @@
     document.body.dataset.status = s;
     $('#sb-tag').className = 'lv ' + s; $('#sb-tag').innerHTML = '<i></i>' + esc(NR.STATUS[s].badge); $('#sb-title').textContent = ev.title; $('#stickybar').hidden = false;
     setTitle();
-    main.innerHTML = '<section class="lhead"><div class="inner"><a class="crumb" href="newsroom.html">← Newsroom</a><div class="lrow">' + badgeHtml(true) + '</div><h1>' + esc(ev.title) + '</h1>' +
+    main.innerHTML = '<section class="lhead"><div class="inner"><a class="crumb" href="' + (CH === 'cyber' ? 'cyber.html' : 'newsroom.html') + '">← ' + (CH === 'cyber' ? 'Cyber attacks' : 'Newsroom') + '</a><div class="lrow">' + badgeHtml(true) + '</div><h1>' + esc(ev.title) + '</h1>' +
       '<div class="lstats" id="lstats">' + statsHtml() + '</div>' +
       (ev.summary ? '<div class="know' + (plainSum.length > 420 ? ' long' : '') + '" id="know"><h2>What we know</h2><div class="kt rt" id="kt">' + NR.md(ev.summary) + '</div>' + (plainSum.length > 420 ? '<button type="button" id="know-btn" aria-expanded="false">Read more</button>' : '') + '</div>' : '') +
-      '<div class="lactions"><button class="btn ghost" id="top-copy" type="button">Copy link</button></div></div></section>' +
+      '<div class="lactions">' + (s !== 'ended' && !archId ? '<button class="btn primary" id="ask" type="button">Ask a question</button>' : '') + '<button class="btn ghost" id="top-copy" type="button">Copy link</button></div></div></section>' +
       '<div class="inner"><div class="lmain"><div id="col"><div id="notice">' + noticeHtml() + '</div><h2 class="uh">Live updates</h2>' +
       '<div class="ctrl"><label class="swt"><span>Collapse all posts</span><input type="checkbox" role="switch" id="collapse"' + (L.collapsed ? ' checked' : '') + '><i aria-hidden="true"></i><em id="swtxt">' + (L.collapsed ? 'On' : 'Off') + '</em></label>' +
       '<label class="sortl">Sort <select id="sort"><option value="latest"' + (L.sort === 'latest' ? ' selected' : '') + '>Latest</option><option value="oldest"' + (L.sort === 'oldest' ? ' selected' : '') + '>Oldest</option></select></label></div>' +
@@ -163,7 +168,7 @@
   }
   function poll() {
     if (archId) return;
-    NR.live().then(function (d) {
+    NR.live(CH).then(function (d) {
       var al = $('#autoline'), t = $('#autotxt');
       if (d === null) { if (al) { al.classList.add('off'); t.textContent = 'Having trouble checking for updates. Retrying…'; } return; }
       if (al) { al.classList.remove('off'); t.textContent = (statusOf() === 'paused' ? 'Paused. This page keeps checking and will update when coverage resumes. ' : 'Updates automatically. ') + 'Last checked ' + NR.time(new Date().toISOString()) + '.'; }
@@ -171,7 +176,7 @@
       apply(d);
     });
   }
-  function schedule() { setTimeout(function () { poll(); schedule(); }, L.data && L.data.event && L.data.event.status === 'ended' ? 90000 : 20000); }
+  function schedule() { setTimeout(function () { poll(); schedule(); }, L.data && L.data.event && L.data.event.status === 'ended' ? 60000 : NR.POLL); }
 
   /* ---------- hash / permalinks ---------- */
   function flash(el) { el.classList.add('in', 'flash'); setTimeout(function () { el.classList.remove('flash'); }, 2200); }
@@ -205,14 +210,48 @@
     if (e.target.id === 'collapse') { L.collapsed = e.target.checked; $('#swtxt').textContent = L.collapsed ? 'On' : 'Off'; $$('.entry').forEach(function (p) { setFold(p, L.collapsed); }); }
     if (e.target.id === 'sort') { L.sort = e.target.value; refreshParts(); }
   });
-  document.addEventListener('visibilitychange', function () { if (!document.hidden) poll(); });
+  ['visibilitychange', 'focus', 'online'].forEach(function (n) { window.addEventListener(n, function () { if (!document.hidden) poll(); }); });
+
+  /* ---------- reader questions ---------- */
+  var dlg = $('#askdlg');
+  function openAsk(e) {
+    if (e) e.preventDefault(); if (!dlg || !L.data || !L.data.event) return;
+    $('#ask-ok').hidden = true; $('#askform').hidden = false; $('#ask-status').textContent = '';
+    $('#ask-note').textContent = SW.commentsApi ? 'Your comment will be sent to the StateWatch Media Team for consideration and may be included in the live coverage. Comments are not published automatically. Please do not include personal details.' : 'Our comment box is being set up. Your question will open in your email app, addressed to the Media Team, and may be answered in the live coverage.';
+    if (dlg.showModal) { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute('open', '');
+    setTimeout(function () { $('#ask-name').focus(); }, 30);
+  }
+  function closeAsk() { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
+  if (dlg) {
+    $('#ask-cancel').addEventListener('click', closeAsk); $('#ask-done').addEventListener('click', closeAsk);
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) closeAsk(); });
+    $('#ask-msg').addEventListener('input', function () { $('#ask-count').textContent = (500 - this.value.length) + ' characters left'; });
+    $('#askform').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = $('#ask-name').value.trim(), msg = $('#ask-msg').value.trim(), st = $('#ask-status'), ev = L.data.event;
+      if (!name || !msg) { st.textContent = 'Please add your name and a message.'; return; }
+      if ($('#ask-web').value) { $('#ask-ok').hidden = false; $('#askform').hidden = true; return; }   // honeypot: pretend success
+      if (!SW.commentsApi) {
+        location.href = 'mailto:' + SW.mediaEmail + '?subject=' + encodeURIComponent('Live question: ' + ev.title) + '&body=' + encodeURIComponent(msg + '\n\nFrom: ' + name + '\nLive coverage: ' + pageLink());
+        return;
+      }
+      var last = 0; try { last = +localStorage.getItem('sw_ask') || 0; } catch (x) { }
+      if (Date.now() - last < 30000) { st.textContent = 'Please wait a moment before sending another.'; return; }
+      var btn = $('#ask-send'); btn.disabled = true; st.textContent = 'Sending…';
+      fetch(SW.commentsApi.replace(/\/$/, '') + '/submit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ channel: CH, event: ev.id, title: ev.title, name: name, message: msg, website: '' }) })
+        .then(function (r) { if (!r.ok) throw new Error(r.status === 429 ? 'You are sending comments too quickly. Please wait a minute.' : 'We could not send that. Please try again.'); try { localStorage.setItem('sw_ask', String(Date.now())); } catch (x) { } $('#ask-msg').value = ''; $('#ask-ok').hidden = false; $('#askform').hidden = true; })
+        .catch(function (er) { st.textContent = er.message && er.message.indexOf('Failed') < 0 ? er.message : 'We could not send that. Please try again.'; })
+        .then(function () { btn.disabled = false; });
+    });
+    document.addEventListener('click', function (e) { if (e.target.closest('#ask') || e.target.closest('#ask2')) openAsk(e); });
+  }
 
   /* ---------- boot ---------- */
   NR.stories().then(function (s) { L.stories = s; var sd = $('#side'); if (sd && L.data && L.data.event) sd.innerHTML = sideHtml(); });
   if (archId) {
     NR.archived(archId).then(function (d) { L.data = null; apply(d && d.event ? { event: d.event, posts: d.posts || [], archive: [] } : null); });
   } else {
-    NR.live().then(function (d) {
+    NR.live(CH).then(function (d) {
       if (d && !d.event && (d.archive || []).length) { L.archive = d.archive; }
       apply(d); schedule();
     });

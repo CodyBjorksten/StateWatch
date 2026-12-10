@@ -9,30 +9,32 @@
   $('#today').textContent = NR.date(new Date().toISOString());
 
   /* ---------------- live module ---------------- */
-  function liveHtml(d) {
-    var ev = d && d.event, archive = (d && d.archive) || [];
+  function liveHtml(d, ch) {
+    var ev = d && d.event, archive = (d && d.archive) || [], href = ch === 'cyber' ? 'live.html?ch=cyber' : 'live.html';
     if (ev && (ev.status === 'live' || ev.status === 'paused')) {
       var paused = ev.status === 'paused';
       var ps = (d.posts || []).slice().sort(function (a, b) { return new Date(b.time) - new Date(a.time); });
       var pic = ps.filter(function (p) { return NR.safeUrl(p.image); })[0];
       var ups = ps.slice(0, 3).map(function (p) { return '<li><time>' + esc(NR.time(p.time)) + '</time><span>' + esc(p.headline || NR.plain(p.body, 110)) + '</span></li>'; }).join('');
-      return '<div class="lhero"><div class="tx"><span class="lv' + (paused ? ' paused' : '') + '"><i></i>' + (paused ? 'Paused' : 'Live') + '</span><h2><a href="live.html">' + esc(ev.title) + '</a></h2>' +
+      return '<div class="lhero' + (ch === 'cyber' ? ' cy' : '') + '"><div class="tx"><span class="lv' + (paused ? ' paused' : '') + '"><i></i>' + (ch === 'cyber' ? 'Cyber ' : '') + (paused ? 'Paused' : 'Live') + '</span><h2><a href="' + href + '">' + esc(ev.title) + '</a></h2>' +
         (paused && ev.resume ? '<p class="sum"><b>' + esc(ev.resume) + '</b></p>' : (ev.summary ? '<p class="sum">' + esc(NR.plain(ev.summary, 220)) + '</p>' : '')) +
         (ups ? '<ul class="ups" aria-label="Latest updates">' + ups + '</ul>' : '') +
         '<div class="meta">' + ps.length + ' update' + (ps.length === 1 ? '' : 's') + (ps[0] ? ' · last ' + esc(NR.ago(ps[0].time)) : '') + '</div>' +
-        '<a class="btn primary go" href="live.html">' + (paused ? 'Read the coverage so far →' : 'Follow live coverage →') + '</a></div>' +
+        '<a class="btn primary go" href="' + href + '">' + (paused ? 'Read the coverage so far →' : 'Follow live coverage →') + '</a></div>' +
         '<div class="ph' + (pic ? '' : ' none') + '"' + (pic ? ' style="background-image:url(\'' + esc(pic.image) + '\')" role="img" aria-label="' + esc(pic.headline || 'Latest photo') + '"' : '') + '>' + (pic ? '' : '<img src="assets/logo.png" alt="">') + '</div></div>';
     }
     var past = archive.slice().reverse().slice(0, 4).map(function (a) { return '<a href="live.html?id=' + encodeURIComponent(a.id) + '">' + esc(a.title) + '</a>'; }).join('');
-    if (ev) past = '<a href="live.html">' + esc(ev.title) + ' (ended)</a>' + past;
+    if (ev) past = '<a href="' + href + '">' + esc(ev.title) + ' (ended)</a>' + past;
     return '<div class="quiet"><div><b>No live coverage right now</b><span>When our Live News team covers a developing story, it appears here and updates automatically.</span></div>' + (past ? '<div class="past" aria-label="Past live coverage">' + past + '</div>' : '') + '</div>';
   }
   function paintLive(d) {
-    S.live = d; $('#live-root').innerHTML = liveHtml(d);
-    var on = d && d.event && (d.event.status === 'live' || d.event.status === 'paused'), a = $('#secnav-in a[href="#live"]');
+    var g = d.g, c = d.c, isOn = function (x) { return x && x.event && (x.event.status === 'live' || x.event.status === 'paused'); };
+    S.live = d;
+    $('#live-root').innerHTML = (isOn(g) ? liveHtml(g, 'general') : '') + (isOn(c) ? '<div style="height:18px"></div>' + liveHtml(c, 'cyber') : '') + (!isOn(g) && !isOn(c) ? liveHtml(g, 'general') : '');
+    var on = isOn(g) || isOn(c), a = $('#secnav-in a[href="#live"]');
     if (a) { a.className = on ? 'livelink' : ''; a.innerHTML = (on ? '<i></i>' : '') + 'Live coverage'; }
   }
-  function pollLive() { NR.live().then(function (d) { if (d && JSON.stringify(d) !== JSON.stringify(S.live)) paintLive(d); }); }
+  function pollLive() { Promise.all([NR.live('general'), NR.live('cyber')]).then(function (r) { var d = { g: r[0] || { event: null, posts: [], archive: [] }, c: r[1] || { event: null, posts: [], archive: [] } }; if (JSON.stringify(d) !== JSON.stringify(S.live)) paintLive(d); }); }
 
   /* ---------------- stories ---------------- */
   function sCard(s, big) {
@@ -73,6 +75,6 @@
   window.addEventListener('scroll', spy, { passive: true });
 
   /* boot */
-  NR.live().then(function (d) { paintLive(d || { event: null, posts: [], archive: [] }); setInterval(pollLive, 30000); document.addEventListener('visibilitychange', function () { if (!document.hidden) pollLive(); }); });
+  pollLive(); setInterval(pollLive, NR.POLL * 2); ['visibilitychange', 'focus', 'online'].forEach(function (n) { window.addEventListener(n, function () { if (!document.hidden) pollLive(); }); });
   NR.stories().then(function (s) { S.stories = s; renderStories(); });
 })();
