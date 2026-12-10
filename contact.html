@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Contact the StateWatch Victoria Founder and Editor, Media Team or General Support.">
+<meta name="description" content="Send a message to the StateWatch Victoria Media Team, General Support or Executive Team.">
 <title>Contact | StateWatch Victoria</title>
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/nav.css">
+<link rel="stylesheet" href="assets/contact.css">
 </head>
 <body>
 <div id="nr-bar" hidden></div>
@@ -24,36 +25,54 @@
   </div>
 </header>
 <main>
-  <div class="contact" id="contact" style="margin-top:0">
-    <div class="inner">
-      <section aria-labelledby="contact-h">
-        <p class="eyebrow">Contact</p>
-        <h2 id="contact-h">Get in touch with the right team</h2>
-        <p class="lede">Choose the address that fits your message and we'll get it to the right person.</p>
-        <div class="people">
-          <article class="person founder">
-            <div class="top"><img src="assets/avatar-founder.png" alt="" width="52" height="52"><div><h3>Founder and Editor</h3><p class="role">Cody Bjorksten</p></div></div>
-            <p class="what">For serious editorial, legal and business matters. Please direct story tips and corrections to the Media Team.</p>
-            <a class="mail" href="mailto:cb@statewatchvictoria.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></svg>cb@statewatchvictoria.com</a>
-          </article>
-          <article class="person media">
-            <div class="top"><img src="assets/avatar-media.png" alt="" width="52" height="52"><div><h3>Media Team</h3><p class="role">Tips, corrections, media</p></div></div>
-            <p class="what">For news tips, story submissions, corrections and media enquiries. Supporting documents, photos and links are welcome.</p>
-            <a class="mail" href="mailto:media@statewatchvictoria.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></svg>media@statewatchvictoria.com</a>
-          </article>
-          <article class="person support">
-            <div class="top"><img src="assets/avatar-support.png" alt="" width="52" height="52"><div><h3>General Support</h3><p class="role">Website and general questions</p></div></div>
-            <p class="what">For website issues, access problems and general questions about StateWatch Victoria.</p>
-            <a class="mail" href="mailto:support@statewatchvictoria.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></svg>support@statewatchvictoria.com</a>
-          </article>
-        </div>
-        <div class="hours">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
-          <p style="margin:0"><strong>Email hours: 9:30am to 8:00pm.</strong> Our team operates on this schedule when it comes to emails. If you've contacted us outside these hours, please be patient, as emails can stack up and delays will sometimes occur.</p>
-        </div>
-      </section>
-    </div>
+<section class="phero">
+  <div class="inner">
+    <p class="eyebrow">Contact</p>
+    <h1>Send a message to the right team</h1>
+    <p class="pl">Choose who your message is for and write to us here. It goes straight to that team's inbox.</p>
   </div>
+</section>
+<div class="inner cwrap">
+  <form class="cform" id="cform" novalidate>
+    <fieldset class="depts">
+      <legend>Who is your message for?</legend>
+      <label class="dept"><input type="radio" name="dept" value="media" required><span class="dc"><span class="ico media"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2M8 9h5M8 13h5"/></svg></span><b>Media Team</b><small>Tips, corrections and media enquiries</small></span></label>
+      <label class="dept"><input type="radio" name="dept" value="support"><span class="dc"><span class="ico support"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1.9-1.1 1.8M12 17v.1"/></svg></span><b>General Support</b><small>Website issues and general questions</small></span></label>
+      <label class="dept"><input type="radio" name="dept" value="executive"><span class="dc"><span class="ico exec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.4 3 7.6 7.5 9.5 4.5-1.9 7.5-5.1 7.5-9.5V6z"/></svg></span><b>Executive Team</b><small>Serious editorial, legal and business matters</small></span></label>
+    </fieldset>
+    <p class="dhint" id="dhint" aria-live="polite"></p>
+
+    <div class="row2c">
+      <label class="fld">Your name<input id="c-name" name="name" type="text" autocomplete="name" maxlength="80" required></label>
+      <label class="fld">Your email<input id="c-email" name="email" type="email" autocomplete="email" maxlength="120" required><small>So the team can reply to you.</small></label>
+    </div>
+    <label class="fld">Subject<input id="c-subject" name="subject" type="text" maxlength="120" required></label>
+    <label class="fld">Message<textarea id="c-msg" name="message" rows="7" maxlength="3000" required></textarea><small id="c-count">0 / 3000</small></label>
+    <div class="hp" aria-hidden="true"><label>Leave this empty<input id="c-web" name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+    <div class="actions"><button class="btn primary" id="c-send" type="submit">Send message</button><span id="c-status" class="cstatus" role="status" aria-live="polite"></span></div>
+    <p class="fineprint">We only use your details to reply to you. Please do not send passwords, card numbers or other sensitive details. In an emergency call <strong>000</strong>.</p>
+  </form>
+
+  <div class="cdone" id="cdone" hidden tabindex="-1">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12.5 2.8 2.8L16 9.5"/></svg>
+    <h2>Message sent</h2>
+    <p id="cdone-t">Thank you. Your message is with the team.</p>
+    <button class="btn line" type="button" id="cagain">Send another message</button>
+  </div>
+
+  <aside class="cside" aria-label="About our inboxes">
+    <div class="hours">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+      <p style="margin:0"><strong>Inbox hours: 9:30am to 8:00pm.</strong> Messages sent outside these hours will be read when the team is back, so replies can be delayed.</p>
+    </div>
+    <h3>Which team?</h3>
+    <ul class="who">
+      <li><b>Media Team</b> News tips, story submissions, corrections and media enquiries. Photos, documents and links are welcome.</li>
+      <li><b>General Support</b> Website problems, access issues and general questions about StateWatch Victoria.</li>
+      <li><b>Executive Team</b> Serious editorial, legal and business matters. Story tips and corrections should go to the Media Team.</li>
+    </ul>
+  </aside>
+</div>
 </main>
 <footer>
   <div class="inner">
@@ -66,6 +85,7 @@
 <script src="assets/nr.js"></script>
 <script src="assets/nav.js"></script>
 <script src="assets/motion.js" defer></script>
+<script src="assets/contact.js"></script>
 <script>NR.mountBar(document.getElementById("nr-bar"));</script>
 </body>
 </html>

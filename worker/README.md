@@ -20,3 +20,20 @@ Notes
 - Comments are private. Readers never see them; staff answer by posting a reply in the live coverage (the question is quoted).
 - Each person can send one comment a minute. Comments are deleted automatically after 30 days.
 - The free plan allows far more than a small newsroom needs.
+
+# Contact form: email delivery (about 10 minutes, free)
+
+The Contact page sends each message to the Media Team, General Support or Executive Team inbox through the same Worker.
+The Worker sends the email through Resend (free: 3,000 emails a month).
+
+1. Create a free account at https://resend.com.
+2. **Domains → Add domain** → `statewatchvictoria.com`. Resend shows a few DNS records. Add them where your domain's DNS is managed, then click **Verify**. (This is what lets the email come from your own domain.)
+3. **API Keys → Create API key** (permission: Sending access). Copy it.
+4. In Cloudflare, open the Worker → **Settings → Variables and Secrets**:
+   - Type **Secret**, name `RESEND_API_KEY`, value: the key from step 3.
+   - Type **Text**, name `MAIL_FROM`, value: `StateWatch Website <website@statewatchvictoria.com>`
+5. **Deploy** the new `comments-worker.js` code (paste it over the old code in **Edit code**, then Deploy).
+6. Test: send yourself a message from the Contact page for each team.
+
+Where messages go is set inside the Worker (`TEAMS`), not on the website, so the addresses are not exposed to bots.
+Every message is also kept for 30 days in the KV store as a backup.

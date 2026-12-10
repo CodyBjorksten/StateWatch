@@ -4,6 +4,13 @@
 
 const DAY = 86400;
 
+// Where each contact-form choice is delivered. Kept here, not in the web page.
+const TEAMS = {
+  media: { name: 'Media Team', to: 'media@statewatchvictoria.com' },
+  support: { name: 'General Support', to: 'support@statewatchvictoria.com' },
+  executive: { name: 'Executive Team', to: 'cb@statewatchvictoria.com' },
+};
+
 function cors(env, req) {
   const allow = (env.ALLOW_ORIGIN || '').split(',').map(s => s.trim()).filter(Boolean);
   const origin = req.headers.get('Origin') || '';
@@ -46,6 +53,31 @@ export default {
         const id = time.replace(/\D/g, '') + Math.random().toString(36).slice(2, 7);
         const rec = { id, time, status: 'new', channel: b.channel === 'cyber' ? 'cyber' : 'general', event: clean(b.event, 120), title: clean(b.title, 160), name, message };
         await env.COMMENTS.put('c:' + id, JSON.stringify(rec), { expirationTtl: 30 * DAY });
+        return json({ ok: true }, 200, h);
+      }
+      if (path === '/contact' && req.method === 'POST') {
+        const origin = req.headers.get('Origin') || '';
+        const allow = (env.ALLOW_ORIGIN || '').split(',').map(s => s.trim()).filter(Boolean);
+        if (allow.length && !allow.includes(origin)) return json({ error: 'forbidden' }, 403, h);
+        let b; try { b = await req.json(); } catch (e) { return json({ error: 'bad request' }, 400, h); }
+        if (b.website) return json({ ok: true }, 200, h);            // honeypot
+        const dept = TEAMS[b.dept]; if (!dept) return json({ error: 'Choose which team your message is for.' }, 400, h);
+        const name = clean(b.name, 80), email = clean(b.email, 120), subject = clean(b.subject, 120), message = clean(b.message, 3000);
+        if (!name || !subject || message.length < 10 || !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/.test(email)) return json({ error: 'Please fill in every field with valid details.' }, 400, h);
+        const ip = req.headers.get('CF-Connecting-IP') || 'x', rl = 'cl:' + ip;
+        if (await env.COMMENTS.get(rl)) return json({ error: 'Please wait a minute before sending another message.' }, 429, h);
+        await env.COMMENTS.put(rl, '1', { expirationTtl: 60 });
+        const time = new Date().toISOString(), id = time.replace(/\D/g, '') + Math.random().toString(36).slice(2, 6);
+        // keep a copy so nothing is lost if email delivery fails (visible in the Cloudflare KV dashboard)
+        await env.COMMENTS.put('m:' + id, JSON.stringify({ id, time, dept: b.dept, name, email, subject, message }), { expirationTtl: 30 * DAY });
+        if (!env.RESEND_API_KEY) return json({ error: 'Messages cannot be sent right now. Please email ' + dept.to + ' directly.' }, 503, h);
+        const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const html = '<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.55;color:#0b1626"><p style="margin:0 0 4px"><b>' + esc(dept.name) + '</b> · StateWatch Victoria website</p><p style="margin:0 0 16px;color:#586680">From ' + esc(name) + ' &lt;' + esc(email) + '&gt; · ' + esc(time) + '</p><div style="white-space:pre-wrap;border-left:3px solid #ff6a1f;padding:4px 0 4px 14px">' + esc(message) + '</div><p style="margin:18px 0 0;color:#586680;font-size:13px">Reply to this email to answer ' + esc(name) + ' directly.</p></div>';
+        const r = await fetch('https://api.resend.com/emails', {
+          method: 'POST', headers: { Authorization: 'Bearer ' + env.RESEND_API_KEY, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ from: env.MAIL_FROM || 'StateWatch Website <website@statewatchvictoria.com>', to: [dept.to], reply_to: email, subject: '[' + dept.name + '] ' + subject, html, text: 'From ' + name + ' <' + email + '>\n\n' + message }),
+        });
+        if (!r.ok) return json({ error: 'Your message could not be delivered. Please email ' + dept.to + ' directly.' }, 502, h);
         return json({ ok: true }, 200, h);
       }
       if (!isStaff(req, env)) return json({ error: 'unauthorised' }, 401, h);
