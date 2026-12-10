@@ -1,6 +1,24 @@
 {
- "updated": "2026-12-10T02:04:15.149Z",
+ "updated": "2026-12-10T03:32:20.978Z",
  "stories": [
+  {
+   "id": "village-roadshow-theme-parks-confirms-customer-d-17ro",
+   "author": "Cody Bjorksten",
+   "role": "Live News Specialist",
+   "published": "2026-12-10T03:32:20.977Z",
+   "updated": "2026-12-10T03:32:20.978Z",
+   "corrections": [],
+   "title": "Village Roadshow Theme Parks Confirms Customer Data Breach Through Third-Party Ticketing Provider",
+   "standfirst": "Village Roadshow Theme Parks has notified customers of a data breach involving third-party ticketing provider Accesso, potentially exposing personal information linked to online ticket purchases. Payment and banking details were not affected, and existing theme park tickets remain valid.",
+   "section": "Cyber Security",
+   "tags": [
+    "Cyber Crime"
+   ],
+   "body": "Village Roadshow Theme Parks has notified customers of a cybersecurity incident involving Accesso, an external technology provider responsible for ticketing services used by theme parks and attractions.\n\nThe incident involved unauthorised access to personal information associated with online ticket purchases. According to customer notifications, the unauthorised access occurred on **22 November 2026** and was identified through Accesso's systems.\n\nInformation potentially accessed includes customers' names, email addresses and telephone numbers. For some individuals, the information may also include gender, dates of birth, residential address details, including city, state and postcode, and barcodes associated with ticket purchases.\n\nVillage Roadshow Theme Parks said it had been informed of the incident by Accesso and subsequently contacted affected guests to advise them of the potential exposure.\n\n!info Village Roadshow Theme Parks has advised customers that payment information, including credit card and banking details, was not involved in the incident.\n\nThe company has also confirmed that existing theme park tickets remain valid and can continue to be used.\n\nAccesso has reportedly contained the incident and advised Village Roadshow Theme Parks that its systems have been secured following the unauthorised access.\n\nVillage Roadshow Theme Parks operates several major attractions on the Gold Coast, including Warner Bros. Movie World and Sea World, making the incident relevant to customers who have purchased tickets through its online booking services.\n\nCustomers who received a notification are encouraged to remain alert to unexpected communications referencing their ticket purchases or personal details. Any suspicious requests for payments or additional personal information should be independently verified.\n\nThe incident adds to a growing number of cybersecurity disclosures involving Australian businesses and organisations that rely on external technology providers to manage customer information.",
+   "featured": false,
+   "credit": "Nine (Live Coverage) | https://www.nine.com.au",
+   "image": "https://raw.githubusercontent.com/CodyBjorksten/StateWatch/newsroom/media/mxh03zswetp.jpg"
+  },
   {
    "id": "hotel-guests-face-data-exposure-concerns-followi-y75l",
    "author": "Cody Bjorksten",
