@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T00:35:21.546Z",
+ "updated": "2026-12-10T00:35:41.111Z",
  "breaking": {
   "active": false,
   "text": "",
@@ -15,6 +15,18 @@
   "ended": null,
   "resume": "Back at 11:55AM, Melbourne time"
  },
- "posts": [],
+ "posts": [
+  {
+   "id": "pmxgtsurbgds",
+   "time": "2026-12-10T00:35:41.111Z",
+   "author": "Cody Bjorksten",
+   "role": "Live News Specialist",
+   "kind": "update",
+   "headline": "TEST",
+   "body": "TEST",
+   "image": "",
+   "credit": ""
+  }
+ ],
  "archive": []
 }
