@@ -1,6 +1,24 @@
 {
- "updated": "2026-12-10T03:32:20.978Z",
+ "updated": "2026-12-10T03:35:08.810Z",
  "stories": [
+  {
+   "id": "boost-juice-confirms-customer-data-incident-affe-2889",
+   "author": "Cody Bjorksten",
+   "role": "Live News Specialist",
+   "published": "2026-12-10T03:35:08.810Z",
+   "updated": "2026-12-10T03:35:08.810Z",
+   "corrections": [],
+   "title": "Boost Juice Confirms Customer Data Incident Affecting Vibe Rewards Members",
+   "standfirst": "Boost Juice has notified Vibe Rewards members of a cybersecurity incident involving an external service provider, with basic customer contact and profile information potentially accessed without authorisation. The company says financial information was not affected.",
+   "section": "Fire & Emergencies",
+   "tags": [
+    "Cyber Crime"
+   ],
+   "body": "# Boost Juice Confirms Customer Data Incident Affecting Vibe Rewards Members\n\nBoost Juice has notified members of its Vibe Rewards loyalty program following a cybersecurity incident involving an external technology provider responsible for supporting the platform.\n\nIn an email sent to customers, the company advised that an unauthorised individual had accessed information held by an external vendor connected to the Vibe Rewards platform.\n\nThe company said its understanding was that the information involved was limited to basic contact and profile details belonging to loyalty program members.\n\n!info Boost Juice has advised customers that no financial information was affected by the incident.\n\nThe disclosure adds another Australian business to the growing number of organisations reporting cybersecurity incidents involving external technology providers and customer information.\n\nCustomers who received the notification should remain alert to unexpected communications referencing their loyalty membership or personal details.\n\nStateWatch Victoria will continue monitoring developments and provide further information if additional details are released by Boost Juice.\n\n-# Source: Boost Juice – Customer notification to Vibe Rewards members.",
+   "featured": false,
+   "credit": "Nine (Live Coverage) | https://www.nine.com.au/",
+   "image": "https://raw.githubusercontent.com/CodyBjorksten/StateWatch/newsroom/media/mxh07kwxv1d.jpg"
+  },
   {
    "id": "village-roadshow-theme-parks-confirms-customer-d-17ro",
    "author": "Cody Bjorksten",
