@@ -13,6 +13,6 @@ window.SW = {
   /* Reader comments need the small free Cloudflare Worker in /worker (see worker/README.md).
      Paste its address here, e.g. 'https://statewatch-comments.yourname.workers.dev'. Leave empty until then:
      the "Ask a question" box falls back to an email to the Media Team. */
-  commentsApi: '',
+  commentsApi: 'https://statewatch-comments.codycontact2.workers.dev',
   sections: ['Fire & Emergencies', 'Cyber Security', 'Roads & Transport', 'Victoria', 'Australia', 'Government & Policy', 'Explainers']
 };
