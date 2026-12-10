@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T23:15:45.138Z",
+ "updated": "2026-12-10T00:11:42.961Z",
  "stories": [
   {
    "id": "nab-services-restored-following-distributed-deni-mjak",
@@ -38,8 +38,13 @@
    "author": "Cody Bjorksten",
    "role": "Live News Specialist",
    "published": "2026-12-09T22:07:43.944Z",
-   "updated": "2026-12-09T22:07:43.944Z",
-   "corrections": [],
+   "updated": "2026-12-10T00:11:42.961Z",
+   "corrections": [
+    {
+     "time": "2026-12-10T00:11:42.961Z",
+     "text": "Update (10 December 2026): Updated to include new details from 4WD Supacentre confirming it does not store credit card data, though payment details may have been captured during checkout between 30 November and 9 December. The company also confirmed its legacy online store has been shut down and replaced with a new eCommerce platform, which is now live with limited functionality while features are rebuilt."
+    }
+   ],
    "title": "Customer Data Exposed as 4WD Supacentre Pulls Website Offline Following Cyber Attack",
    "standfirst": "4WD Supacentre has pulled its online store offline after confirming a major cybersecurity breach that exposed customer payment card details and personal records. Shoppers who made purchases between November 30 and December 9 are being directly notified as federal cyber authorities investigate the in",
    "section": "Cyber Security",
