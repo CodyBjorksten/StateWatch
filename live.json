@@ -1,12 +1,19 @@
 {
- "updated": "2026-12-10T00:32:22.191Z",
+ "updated": "2026-12-10T00:33:57.534Z",
  "breaking": {
   "active": false,
   "text": "",
   "link": "",
   "time": null
  },
- "event": null,
+ "event": {
+  "id": "test-coverage-please-ignore-5zzn",
+  "title": "Test Coverage (PLEASE IGNORE)",
+  "summary": "!info **System Test:** StateWatch Victoria is currently testing its live coverage and breaking news alert systems.\n\nThere is no active emergency or major incident associated with this feed. Please disregard any test updates published during this window normal newsroom operations are unaffected.",
+  "status": "live",
+  "started": "2026-12-10T00:33:57.533Z",
+  "ended": null
+ },
  "posts": [],
  "archive": []
 }
