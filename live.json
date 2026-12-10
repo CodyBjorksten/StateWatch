@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T06:41:50.526Z",
+ "updated": "2026-12-10T06:55:21.197Z",
  "breaking": {
   "active": false,
   "text": "",
@@ -59,6 +59,17 @@
    "body": "Several major Australian healthcare providers, hospitals, aged care operators and pathology services are investigating cybersecurity incidents involving the potential exposure of personal and sensitive information.\n\nThe incidents have prompted warnings for patients, residents and staff to remain alert to unexpected phone calls, emails or text messages requesting personal details.\n\n## Albury Wodonga Health\n\nAlbury Wodonga Health is investigating claims made by hackers following unauthorised access to its systems.\n\nThe health service has not yet confirmed whose information may have been affected. Patient care has not been disrupted, with appointments continuing as scheduled.\n\n## Estia Health\n\nAged care provider Estia Health is investigating a potential data breach after hackers threatened to release approximately 15,000 files they claim to have obtained.\n\nThe full extent of the incident and the information potentially involved remain under investigation.\n\n## Monash IVF\n\nMonash IVF has confirmed that sensitive patient information was stolen during a cyberattack between December 1 and 2.\n\nThe information reportedly includes treatment records, Medicare numbers, bank account details and contact information.\n\nThe provider says stored embryos, eggs and sperm were not affected, and treatments are continuing as normal.\n\n## Regis Healthcare\n\nAged care operator Regis Healthcare has reported that information relating to some employees, residents and visitors was compromised.\n\nThe company says it has found no evidence that resident clinical records, identity documents or financial information were accessed.\n\n## Cabrini Health\n\nVictorian private hospital operator Cabrini Health has confirmed that some patient information was exposed following a breach involving an administrative staff member's account.\n\nThe organisation has begun notifying potentially affected patients by text message and says its official notifications will not contain links.\n\n## 4Cyte Pathology\n\nPathology provider 4Cyte is investigating a cybersecurity incident that it says appears to have been limited to a single device.\n\nSome employee records may have been compromised. While hackers claim to hold patient and laboratory information, the company says there is currently no indication that patient test results were accessed.\n\nPatients and staff should remain cautious of unsolicited communications claiming to be from healthcare providers, particularly messages requesting personal or financial information.**bold text**",
    "image": "https://raw.githubusercontent.com/CodyBjorksten/StateWatch/newsroom/media/mxh6vof5542.jpg",
    "credit": "StateWatch Victoria"
+  },
+  {
+   "id": "pmxh7d3zh6vv",
+   "time": "2026-12-10T06:55:21.197Z",
+   "author": "Cody Bjorksten",
+   "role": "Live News Specialist",
+   "kind": "breaking",
+   "headline": "Monash IVF hackers threaten to expose 18,000 patients' data",
+   "body": "Monash IVF hackers threaten to release details of more than 18,000 patients\n\nThe hacking group behind the Monash IVF data breach has threatened to publish sensitive personal information belonging to more than 18,000 patients unless the company pays an undisclosed ransom.\n\nThe group, known as 2027 Dataleaks, has set a deadline of 9am AEDT on Sunday, claiming to have obtained 18,395 patient records and details belonging to 2,076 fertility donors.\n\nThe attackers claim the stolen information includes contact details, partner names, pregnancy results and other sensitive fertility-related records. These claims have not been independently verified.\n\nThe group also claims to have targeted at least 10 other Australian health and aged care providers in recent weeks, with several organisations already investigating reported breaches.\n\nCybersecurity researchers have identified potential links between 2027 Dataleaks and an established ransomware operation known as Silent Ransom Group.\n\nThe full extent of the alleged data theft remains under investigation.**bold text**",
+   "image": "https://raw.githubusercontent.com/CodyBjorksten/StateWatch/newsroom/media/mxh7d2amr2h.jpg",
+   "credit": "Monash IVF | https://monashivf.com/statement-from-monash-ivf/"
   }
  ],
  "archive": []
