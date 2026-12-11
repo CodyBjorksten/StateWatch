@@ -1,91 +1,12 @@
 {
- "updated": "2026-12-11T08:23:57.517Z",
+ "updated": "2026-12-11T10:38:52.542Z",
  "breaking": {
   "active": false,
   "text": "",
   "link": "",
   "time": null
  },
- "event": {
-  "id": "cyber-attacks-across-australia-latest-updates-hjkv",
-  "title": "Australian Cyber Attacks and National Security Updates",
-  "summary": "-# Links in the **What We Know** section direct readers to ABC News, the source of the information used in this coverage.\n\n- **Woolworths:** The company says there is [no confirmed timeframe for restoring its online platforms](https://www.abc.net.au/news/2026-12-10/woolworths-cyber-attack-dec-10/107482302#live-blog-post-367610) following two cyber incidents that forced services offline.\n- **Government warning:** Home Affairs Minister Tony Burke has described the current cyber threat environment as [“part of a new era”](https://www.abc.net.au/news/2026-12-10/woolworths-cyber-attack-dec-10/107482302#live-blog-post-367629).\n- **Banking sector:** [NAB has been affected by a cyber attack](https://www.abc.net.au/news/2026-12-10/woolworths-cyber-attack-dec-10/107482302#live-blog-post-367619), with two other major Australian banks also reportedly targeted.\n- **4WD Supacentre:** The retailer [temporarily took its website offline](https://www.abc.net.au/news/2026-12-10/woolworths-cyber-attack-dec-10/107482302#live-blog-post-367707) after warning that hackers may have accessed customer information, potentially including payment details.\n- **Further incidents:** Aged care provider Estia Health and [beauty company McPherson’s](https://www.abc.net.au/news/2026-12-10/woolworths-cyber-attack-dec-10/107482302#live-blog-post-367726) have also disclosed cybersecurity incidents.\n- **Prime Minister's response:** [Anthony Albanese says](https://www.abc.net.au/news/2026-12-10/woolworths-cyber-attack-dec-10/107482302#live-blog-post-367640) a coordinated attack on Australian companies cannot be ruled out, but there is currently no indication a foreign state actor is involved.\n- **Government briefing:** Australian corporations have been called to [an emergency meeting with the Australian Signals Directorate](https://www.abc.net.au/news/2026-12-10/woolworths-cyber-attack-dec-10/107482302#live-blog-post-367699) to discuss the current cyber threat environment.**bold text**",
-  "status": "ended",
-  "started": "2026-12-10T04:30:43.218Z",
-  "ended": "2026-12-11T08:23:57.517Z"
- },
- "posts": [
-  {
-   "id": "pmxh2dpxirlg",
-   "time": "2026-12-10T04:35:51.558Z",
-   "author": "Cody Bjorksten",
-   "role": "Live News Specialist",
-   "kind": "breaking",
-   "headline": "Boost Juice Vibe Rewards members affected by data breach",
-   "body": "Boost Juice has notified members of its Vibe Rewards loyalty program of a cybersecurity incident involving an external service provider.\n\nThe company says an unauthorised party accessed information held by a third-party vendor supporting the platform. The data is understood to be limited to basic customer contact and profile details.\n\nBoost Juice says no financial information was affected.",
-   "image": "https://raw.githubusercontent.com/CodyBjorksten/StateWatch/newsroom/media/mxh2dnk28t0.jpg",
-   "credit": "⠀",
-   "edited": "2026-12-10T04:40:02.038Z"
-  },
-  {
-   "id": "pmxh2iw0eh7j",
-   "time": "2026-12-10T04:39:52.718Z",
-   "author": "Cody Bjorksten",
-   "role": "Live News Specialist",
-   "kind": "update",
-   "headline": "Slater and Gordon investigates potential Woolworths class action",
-   "body": "Law firm Slater and Gordon is investigating whether legal action could be brought against Woolworths following the recent cyberattacks affecting the retailer.\n\nThe firm says the incident may have exposed personal information belonging to millions of customers, including names, dates of birth and residential addresses.\n\nBen Hardwick, head of the firm's class action practice group, said customers had a reasonable expectation that their personal information would be protected when signing up for loyalty programs.\n\nHardwick warned that exposed personal details could leave customers vulnerable to scams and identity fraud for years, arguing that businesses must take greater responsibility for protecting customer information.\n\nThe investigation is ongoing, and no class action has been confirmed.**bold text**",
-   "image": "https://raw.githubusercontent.com/CodyBjorksten/StateWatch/newsroom/media/mxh2iuayq6d.jpg",
-   "credit": "Slater and Gordon | https://www.slatergordon.com.au/"
-  },
-  {
-   "id": "pmxh2t2dxyqk",
-   "time": "2026-12-10T04:47:47.541Z",
-   "author": "Cody Bjorksten",
-   "role": "Live News Specialist",
-   "kind": "update",
-   "headline": "Kathryn King appointed acting eSafety Commissioner",
-   "body": "The Albanese Government has appointed Kathryn King as Australia's next acting eSafety Commissioner, ahead of Julie Inman Grant's departure from the role in January.\n\nCommunications Minister Anika Wells announced on Thursday that Ms King will serve a 12-month term, taking over from Ms Inman Grant when she finishes on January 15.\n\nMs King previously served as the agency's Chief Information Officer and Chief Operating Officer, working alongside Ms Inman Grant on the Government's social media minimum age laws and proposed Digital Duty of Care.\n\nMs Wells said the coming year would be an important period for the regulator as it implements the Digital Duty of Care and considers recommendations from an independent review of the Online Safety Act.\n\nShe also thanked Ms Inman Grant for her leadership, saying she had helped establish eSafety as a globally recognised online safety regulator.\n\n## ==TikTok issued $364,000 infringement notice==\n\nIn one of her final major actions as Commissioner, Ms Inman Grant issued TikTok with a $364,000 infringement notice over an alleged failure to provide documents requested by the regulator.\n\nThe notice relates to eSafety's investigation into whether social media platforms are taking reasonable steps to prevent children under 16 from holding accounts. TikTok has been accused of failing to comply with a compulsory information-gathering notice. [Read more](https://www.abc.net.au/news/2026-12-09/tiktok-fined-for-failing-to-comply-under-social-media-crackdown/107481112).\n\n## ==Questions raised over eSafety's conduct==\n\nMs Inman Grant's tenure has also faced scrutiny over the regulator's conduct in legal proceedings.\n\nA dossier reported by News24.com.au alleges 28 instances of inappropriate conduct involving eSafety across multiple legal matters. The allegations include unsuccessful legal arguments, failures to notify individuals of review rights and restrictions placed on online content.\n\nThe claims have been raised amid broader debate over the regulator's powers and proposed changes to online safety laws. They should be understood as allegations, rather than established findings of misconduct.\n\n[Read the News24.com.au report](https://www.news24.com.au/politics/australian-politics/systematic-failings-explosive-dossier-details-28-instances-of-esafety-misconduct-as-labor-pushes-extraordinary-new-powers-for-regulator).",
-   "image": "https://raw.githubusercontent.com/CodyBjorksten/StateWatch/newsroom/media/mxh2t0ntg08.jpg",
-   "credit": "⠀"
-  },
-  {
-   "id": "pmxh6vqgu2bm",
-   "time": "2026-12-10T06:41:50.526Z",
-   "author": "Cody Bjorksten",
-   "role": "Live News Specialist",
-   "kind": "update",
-   "headline": "Australian health providers investigate cyber incidents affecting patient and staff information",
-   "body": "Several major Australian healthcare providers, hospitals, aged care operators and pathology services are investigating cybersecurity incidents involving the potential exposure of personal and sensitive information.\n\nThe incidents have prompted warnings for patients, residents and staff to remain alert to unexpected phone calls, emails or text messages requesting personal details.\n\n## Albury Wodonga Health\n\nAlbury Wodonga Health is investigating claims made by hackers following unauthorised access to its systems.\n\nThe health service has not yet confirmed whose information may have been affected. Patient care has not been disrupted, with appointments continuing as scheduled.\n\n## Estia Health\n\nAged care provider Estia Health is investigating a potential data breach after hackers threatened to release approximately 15,000 files they claim to have obtained.\n\nThe full extent of the incident and the information potentially involved remain under investigation.\n\n## Monash IVF\n\nMonash IVF has confirmed that sensitive patient information was stolen during a cyberattack between December 1 and 2.\n\nThe information reportedly includes treatment records, Medicare numbers, bank account details and contact information.\n\nThe provider says stored embryos, eggs and sperm were not affected, and treatments are continuing as normal.\n\n## Regis Healthcare\n\nAged care operator Regis Healthcare has reported that information relating to some employees, residents and visitors was compromised.\n\nThe company says it has found no evidence that resident clinical records, identity documents or financial information were accessed.\n\n## Cabrini Health\n\nVictorian private hospital operator Cabrini Health has confirmed that some patient information was exposed following a breach involving an administrative staff member's account.\n\nThe organisation has begun notifying potentially affected patients by text message and says its official notifications will not contain links.\n\n## 4Cyte Pathology\n\nPathology provider 4Cyte is investigating a cybersecurity incident that it says appears to have been limited to a single device.\n\nSome employee records may have been compromised. While hackers claim to hold patient and laboratory information, the company says there is currently no indication that patient test results were accessed.\n\nPatients and staff should remain cautious of unsolicited communications claiming to be from healthcare providers, particularly messages requesting personal or financial information.**bold text**",
-   "image": "https://raw.githubusercontent.com/CodyBjorksten/StateWatch/newsroom/media/mxh6vof5542.jpg",
-   "credit": "StateWatch Victoria"
-  },
-  {
-   "id": "pmxh7d3zh6vv",
-   "time": "2026-12-10T06:55:21.197Z",
-   "author": "Cody Bjorksten",
-   "role": "Live News Specialist",
-   "kind": "breaking",
-   "headline": "Monash IVF hackers threaten to expose 18,000 patients' data",
-   "body": "Monash IVF hackers threaten to release details of more than 18,000 patients\n\nThe hacking group behind the Monash IVF data breach has threatened to publish sensitive personal information belonging to more than 18,000 patients unless the company pays an undisclosed ransom.\n\nThe group, known as 2027 Dataleaks, has set a deadline of 9am AEDT on Sunday, claiming to have obtained 18,395 patient records and details belonging to 2,076 fertility donors.\n\nThe attackers claim the stolen information includes contact details, partner names, pregnancy results and other sensitive fertility-related records. These claims have not been independently verified.\n\nThe group also claims to have targeted at least 10 other Australian health and aged care providers in recent weeks, with several organisations already investigating reported breaches.\n\nCybersecurity researchers have identified potential links between 2027 Dataleaks and an established ransomware operation known as Silent Ransom Group.\n\nThe full extent of the alleged data theft remains under investigation.\n\n[Full Story - Statement From Monash IVF Included](https://www.statewatchvictoria.com/story.html?id=monash-ivf-hackers-threaten-to-release-details-o-eyfo)",
-   "image": "https://raw.githubusercontent.com/CodyBjorksten/StateWatch/newsroom/media/mxh7d2amr2h.jpg",
-   "credit": "Monash IVF | https://monashivf.com/statement-from-monash-ivf/",
-   "edited": "2026-12-10T06:57:09.077Z"
-  },
-  {
-   "id": "pmxiptxo83by",
-   "time": "2026-12-11T08:20:05.432Z",
-   "author": "Cody Bjorksten",
-   "role": "Executive Team",
-   "kind": "update",
-   "headline": "Statement from StateWatch Victoria Following Website Disruption",
-   "body": "Unfortunately, StateWatch Victoria is bringing this live coverage to an early close following technical and security issues identified across our website and newsroom.\n\nYesterday, our team identified critical errors affecting the platform, including instances of unauthorised users appearing within parts of the website and newsroom. Our team is actively investigating the circumstances surrounding the activity, including how it occurred and which areas of the platform may have been affected.\n\nAs a precaution, **the StateWatch Victoria website will be placed into temporary maintenance mode** while our investigation is underway. During this period, readers may be unable to access our website and published content.\n\nOur immediate priority is to investigate the activity, address the technical issues and ensure the security and reliability of our platform before restoring normal access. We apologise for the disruption and appreciate our readers' patience and understanding. Further updates regarding the website's availability and the outcome of our investigation will be provided when appropriate.\n\n> I sincerely apologise for the early conclusion of our live coverage and the disruption caused by our website being taken offline. Our team is working to resolve the issues and restore access as soon as possible. Thank you for your patience and understanding.\n> — Cody Bjorksten, Executive Team\n\n!success **No user data has been reported stolen.** StateWatch Victoria does not currently collect or store personal user information through its website. At this stage, we have no indication that reader information has been compromised.\n\n**This live coverage is now concluded.**",
-   "image": "https://raw.githubusercontent.com/CodyBjorksten/StateWatch/newsroom/media/mxiptvy8ro2.jpg",
-   "credit": "",
-   "ownPhoto": true,
-   "pinned": false,
-   "edited": "2026-12-11T08:21:46.611Z"
-  }
- ],
+ "event": null,
+ "posts": [],
  "archive": []
 }
