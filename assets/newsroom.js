@@ -2,7 +2,7 @@
   'use strict';
   var NR = window.NR, SW = window.SW, esc = NR.esc;
   var $ = function (s) { return document.querySelector(s); };
-  var S = { stories: [], section: 'all', shown: 9, live: null };
+  var S = { stories: [], section: (new URLSearchParams(location.search).get('section') || 'all'), shown: 9, live: null };
   var params = new URLSearchParams(location.search);
   if (params.get('live')) { location.replace('live.html?id=' + encodeURIComponent(params.get('live'))); return; }
   NR.mountBar($('#nr-bar'));

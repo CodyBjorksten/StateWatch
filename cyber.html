@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="theme-color" content="#0b1626">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&family=Source+Serif+4:wght@600;700&display=swap">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/nav.css">
 <link rel="stylesheet" href="assets/newsroom.css">
@@ -19,11 +19,9 @@
 <body>
 <div id="nr-bar" hidden></div>
 <header class="swnav" id="swnav">
-  <div class="inner">
-    <a class="brand" href="index.html" aria-label="StateWatch Victoria home"><img src="assets/logo.png" alt="StateWatch Victoria" width="168" height="38"></a>
-    <button class="menu" type="button" aria-expanded="false" aria-controls="swtabs"><span></span><span></span><span></span><b class="sr">Menu</b></button>
-    <nav id="swtabs" aria-label="Main"><a data-k="home" href="index.html">Home</a><a data-k="news" href="newsroom.html">News</a><a data-k="live" href="live.html">Live</a><a data-k="alerts" href="firewatch.html">Alerts</a><a data-k="about" href="about.html">About</a><a data-k="contact" class="cta" href="contact.html">Contact</a></nav>
-  </div>
+  <div class="util"><div class="inner"><time id="swdate" datetime=""></time><span class="ul"><a href="about.html">About</a><a href="contact.html?to=media">Send a tip</a><a href="contact.html">Contact</a></span></div></div>
+  <div class="brandbar"><div class="inner"><a class="brand" href="index.html" aria-label="StateWatch Victoria home"><img src="assets/logo.png" alt="StateWatch Victoria" width="190" height="42"></a><p class="tag">Independent. Informed. Accountable.</p></div></div>
+  <nav id="swtabs" aria-label="Sections"><div class="inner"><a data-k="home" href="index.html">Home</a><a data-k="latest" href="newsroom.html">Latest</a><a data-k="Melbourne" href="newsroom.html?section=Melbourne">Melbourne</a><a data-k="Victoria" href="newsroom.html?section=Victoria">Victoria</a><a data-k="Crime &amp; Courts" href="newsroom.html?section=Crime%20%26%20Courts">Crime &amp; Courts</a><a data-k="Politics &amp; Government" href="newsroom.html?section=Politics%20%26%20Government">Politics</a><a data-k="Transport" href="newsroom.html?section=Transport">Transport</a><a data-k="Business &amp; Cost of Living" href="newsroom.html?section=Business%20%26%20Cost%20of%20Living">Business</a><a data-k="Community" href="newsroom.html?section=Community">Community</a><a data-k="live" href="live.html">Live</a></div></nav>
 </header>
 
 <section class="chero">
@@ -83,11 +81,15 @@
   </section>
 </main>
 
-<footer>
+<footer class="sfoot">
   <div class="inner">
-    <div class="cols"><a href="index.html">Home</a><a href="newsroom.html">News</a><a href="live.html">Live coverage</a><a href="firewatch.html">Alerts</a><a href="cyber.html">Cyber attacks</a><a href="about.html">About and standards</a><a href="contact.html">Contact</a></div>
-    <div class="row2"><p><strong>StateWatch Victoria</strong> &nbsp;Independent. Informed. Accountable.</p><p>Melbourne, Victoria</p></div>
-    <p class="fine">StateWatch Victoria is an independent Melbourne news outlet. Fire and emergency information is published by the CFA and Emergency Management Victoria (VicEmergency); road disruption data by the Victorian Department of Transport and Planning. StateWatch republishes it for convenience and links to the official source. In an emergency call 000. StateWatch is not an emergency service.</p>
+    <div class="fcols">
+      <div><h4>News</h4><a href="newsroom.html">Latest</a><a href="newsroom.html?section=Melbourne">Melbourne</a><a href="newsroom.html?section=Victoria">Victoria</a><a href="newsroom.html?section=Crime%20%26%20Courts">Crime &amp; Courts</a><a href="newsroom.html?section=Politics%20%26%20Government">Politics</a></div>
+      <div><h4>More</h4><a href="newsroom.html?section=Transport">Transport</a><a href="newsroom.html?section=Business%20%26%20Cost%20of%20Living">Business</a><a href="newsroom.html?section=Community">Community</a><a href="newsroom.html?section=Explainers">Explainers</a><a href="cyber.html">Cyber security</a><a href="live.html">Live coverage</a></div>
+      <div><h4>StateWatch</h4><a href="about.html">About and standards</a><a href="about.html#corrections">Corrections</a><a href="contact.html?to=media">Send a tip</a><a href="contact.html">Contact</a></div>
+      <div class="fbrand"><img src="assets/logo.png" alt="StateWatch Victoria" width="170" height="38"><p>Independent. Informed. Accountable.</p><p>Melbourne, Victoria</p></div>
+    </div>
+    <p class="fine">StateWatch Victoria is an independent Melbourne news outlet. Our reporting standards and how to make a complaint are on our <a href="about.html">About page</a>. In an emergency call 000.</p>
   </div>
 </footer>
 <script src="assets/config.js"></script>
