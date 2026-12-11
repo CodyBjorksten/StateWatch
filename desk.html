@@ -14,17 +14,28 @@
 <link rel="stylesheet" href="assets/desk.css">
 </head>
 <body>
-<header class="dtop"><div class="inner">
-  <a href="index.html" aria-label="StateWatch Victoria home" style="padding:0;border:0"><img src="assets/logo.png" alt="StateWatch Victoria" width="160" height="34"></a>
-  <span class="ttl">Newsroom Desk</span><span class="sp"></span>
-  <span class="me" id="me"><span class="av" id="me-av"></span><span id="me-name"></span></span>
-  <a href="newsroom.html">View Newsroom</a>
-  <button class="lk" id="out-btn" type="button" hidden>Disconnect</button>
-</div></header>
-
-<main class="desk">
-  <h1>Newsroom Desk</h1>
-  <p class="lede">Staff only. Run live coverage, publish stories and control the breaking banner. Changes appear on the public Newsroom within about a minute.</p>
+<div class="dk" id="dk">
+<aside class="dk-side" id="dk-side">
+  <a class="dk-logo" href="index.html" aria-label="StateWatch Victoria home"><img src="assets/logo.png" alt="StateWatch Victoria" width="170" height="50"></a>
+  <p class="dk-label">Newsroom Desk</p>
+  <nav class="dk-nav" id="dk-nav" aria-label="Desk sections" hidden>
+    <button type="button" data-t="overview" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Overview</span></button>
+    <button type="button" data-t="live" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.5"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.5 4.5a10.6 10.6 0 0 0 0 15M19.5 4.5a10.6 10.6 0 0 1 0 15"/></svg><span>Live coverage</span></button>
+    <button type="button" data-t="stories" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 11h8M8 15h8M8 8h4"/></svg><span>Stories</span></button>
+    <button type="button" data-t="cyber" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.4 3 7.6 7.5 9.5 4.5-1.9 7.5-5.1 7.5-9.5V6z"/><path d="m9.5 12 2 2 3.5-4"/></svg><span>Cyber tracker</span></button>
+    <button type="button" data-t="comments" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Comments</span><b class="n" id="cm-badge" hidden>0</b></button>
+    <button type="button" data-t="breaking" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v2M5 12H3M21 12h-2M6.3 6.3 5 5M17.7 6.3 19 5"/><path d="M8 17a4 4 0 1 1 8 0v1H8z"/><path d="M6 21h12"/></svg><span>Breaking banner</span></button>
+    <button type="button" id="open-guide" class="dk-guide" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M8 8h8M8 12h6"/></svg><span>Formatting guide</span></button>
+  </nav>
+  <div class="dk-foot">
+    <span class="me" id="me"><span class="av" id="me-av"></span><span id="me-name"></span></span>
+    <a class="dk-link" href="newsroom.html" target="_blank" rel="noopener">View public site ↗</a>
+    <button class="dk-link lk" id="out-btn" type="button" hidden>Disconnect</button>
+  </div>
+</aside>
+<main class="desk" id="main">
+  <header class="dk-head" id="dk-head" hidden><div><p class="dk-date" id="dk-date"></p><h1 id="dk-title">Overview</h1></div><p class="lede" id="dk-sub">Everything happening across the newsroom right now.</p></header>
+  <div class="dk-in" id="dk-in"><h1 class="dk-h1">Newsroom Desk</h1><p class="lede">Staff only. Sign in to run live coverage, publish stories and control the breaking banner.</p></div>
 
   <!-- connect -->
   <section class="dcard" id="connect">
@@ -47,17 +58,18 @@
   </section>
 
   <div id="app" hidden>
-    <div class="dtabs" role="tablist">
-      <button class="pillbtn" data-t="live" aria-pressed="true">Live coverage</button>
-      <button class="pillbtn" data-t="cyber" aria-pressed="false">Cyber tracker</button>
-      <button class="pillbtn" data-t="comments" aria-pressed="false">Comments <span class="n" id="cm-badge" hidden>0</span></button>
-      <button class="pillbtn" data-t="stories" aria-pressed="false">Stories</button>
-      <button class="pillbtn" data-t="breaking" aria-pressed="false">Breaking banner</button>
-      <button class="pillbtn" id="open-guide" type="button" aria-pressed="false" style="margin-left:auto">Formatting guide</button>
+    <!-- OVERVIEW -->
+    <div id="t-overview">
+      <div class="kpis" id="kpis"></div>
+      <div class="ovgrid">
+        <section class="dcard"><h2>Quick actions</h2><p class="sub">Jump straight into the most common jobs.</p>
+          <div class="qa"><button type="button" class="qb" data-go="live"><b>Run live coverage</b><small>Start, update or end coverage</small></button><button type="button" class="qb" data-go="stories"><b>Write a story</b><small>Publish to the front page</small></button><button type="button" class="qb" data-go="comments"><b>Reader comments</b><small>Reply from the inbox</small></button><button type="button" class="qb" data-go="breaking"><b>Breaking banner</b><small>Alert every page</small></button></div></section>
+        <section class="dcard"><h2>Latest stories</h2><p class="sub">Most recently published.</p><div id="ov-stories"></div></section>
+      </div>
     </div>
 
     <!-- LIVE -->
-    <div id="t-live">
+    <div id="t-live" hidden>
       <div class="chsel" id="chsel" role="group" aria-label="Coverage channel">
         <button type="button" data-ch="general" aria-pressed="true"><b>Main newsroom</b><small>Shown on the Newsroom and site banner</small></button>
         <button type="button" data-ch="cyber" aria-pressed="false"><b>Cyber attacks</b><small>Shown on the Cyber Attacks page</small></button>
@@ -169,6 +181,7 @@
     </div>
   </div>
 </main>
+</div>
 
 <dialog class="guide" id="guide" aria-labelledby="guide-h">
   <div class="gh"><h2 id="guide-h">Formatting guide</h2><button class="btn line sm" id="guide-x" type="button">Close</button></div>

@@ -98,6 +98,31 @@
   }
   function showImg(sel, url) { $(sel).innerHTML = url ? '<img src="' + esc(url) + '" alt=""><button class="btn line sm" type="button" data-rmimg="' + sel + '">Remove photo</button>' : ''; }
 
+  /* ---------------- tabs and overview ---------------- */
+  var TABS = { overview: ['Overview', 'Everything happening across the newsroom right now.'], live: ['Live coverage', 'Run live coverage and post updates as they happen.'], stories: ['Stories', 'Write, publish and correct reports.'], cyber: ['Cyber tracker', 'Track confirmed cyber incidents in Australia.'], comments: ['Comments', 'Reader questions. Nothing is public until you reply.'], breaking: ['Breaking banner', 'A red banner across every page, for urgent confirmed information.'] };
+  function openTab(n) {
+    if (!TABS[n]) n = 'overview';
+    $$('[data-t]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.t === n)); });
+    Object.keys(TABS).forEach(function (k) { $('#t-' + k).hidden = k !== n; });
+    $('#dk-title').textContent = TABS[n][0]; $('#dk-sub').textContent = TABS[n][1];
+    if (n === 'comments') loadComments(); if (n === 'overview') renderOverview();
+    window.scrollTo({ top: 0 });
+  }
+  function renderOverview() {
+    var g = (S.by.general || {}).event, c = (S.by.cyber || {}).event, bk = (S.by.general || {}).breaking || {};
+    function lv(ev, name) { var st = ev && ev.status !== 'ended' ? ev.status : ''; return '<button type="button" class="kpi' + (st === 'live' ? ' hot' : '') + '" data-go="live"><span>' + name + '</span><b>' + (st === 'live' ? 'Live' : st === 'paused' ? 'Paused' : 'Off air') + '</b><small>' + (st ? esc(ev.title) : 'No coverage running') + '</small></button>'; }
+    var newc = (S.cmts || []).filter(function (x) { return x.status === 'new'; }).length, inc = (S.cyber.incidents || []).filter(function (i) { return i.status !== 'resolved'; }).length;
+    $('#kpis').innerHTML = lv(g, 'Main coverage') + lv(c, 'Cyber coverage') +
+      '<button type="button" class="kpi" data-go="stories"><span>Stories</span><b>' + S.stories.length + '</b><small>published</small></button>' +
+      '<button type="button" class="kpi' + (newc ? ' hot' : '') + '" data-go="comments"><span>Comments</span><b>' + newc + '</b><small>awaiting a reply</small></button>' +
+      '<button type="button" class="kpi" data-go="cyber"><span>Cyber tracker</span><b>' + inc + '</b><small>active incidents</small></button>' +
+      '<button type="button" class="kpi' + (bk.active ? ' hot' : '') + '" data-go="breaking"><span>Breaking banner</span><b>' + (bk.active ? 'On' : 'Off') + '</b><small>' + (bk.active ? esc(bk.text) : 'Not showing') + '</small></button>';
+    var l = S.stories.slice().sort(function (a, b) { return new Date(b.published || 0) - new Date(a.published || 0); }).slice(0, 5);
+    $('#ov-stories').innerHTML = l.length ? l.map(function (s) { return '<div class="dpost"><div><b>' + esc(s.title) + '</b><small>' + esc(s.section || 'News') + ' · ' + esc(NR.ago(s.published)) + '</small></div></div>'; }).join('') : '<p class="hint">No stories published yet.</p>';
+  }
+  try { var dd = new Date().toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Australia/Melbourne' }); $('#dk-date').textContent = dd; } catch (e) { }
+  setInterval(function () { if (!$('#t-overview').hidden && !document.hidden) renderOverview(); }, 5000);
+
   /* ---------------- connect ---------------- */
   function connect() {
     tok = ($('#token').value || '').trim();
@@ -112,9 +137,9 @@
       return Promise.all([readFile('live.json'), readFile('stories.json'), readFile('live-cyber.json'), readFile('cyber.json')]);
     }).then(function (r) {
       S.by.general = liveDefault(r[0].data); S.by.cyber = liveDefault(r[2].data); S.live = S.by[S.ch]; S.stories = (r[1].data && r[1].data.stories) || []; S.cyber = r[3].data && r[3].data.incidents ? r[3].data : { incidents: [] };
-      $('#app').hidden = false; $('#connect').hidden = true; $('#out-btn').hidden = false;
+      $('#app').hidden = false; $('#connect').hidden = true; $('#out-btn').hidden = false; $('#dk-in').hidden = true; $('#dk-head').hidden = false; $('#dk-nav').hidden = false; document.body.classList.add('dk-on');
       $('#me').classList.add('on'); $('#me-name').textContent = who() + (role() ? ' · ' + role() : ''); $('#me-av').textContent = (who().split(/\s+/).map(function (w) { return w[0]; }).join('').slice(0, 2) || '?').toUpperCase();
-      renderLive(); renderStories(); fillBreaking(); renderCyber(); startComments();
+      renderLive(); renderStories(); fillBreaking(); renderCyber(); startComments(); openTab('overview');
     }).catch(function (e) { tok = ''; say('#connect-status', e.message === 'Bad credentials' ? 'That token was not accepted.' : e.message, 'err'); });
   }
 
@@ -350,7 +375,7 @@
     var ch = c.channel === 'cyber' ? 'cyber' : 'general';
     if (ch !== S.ch) switchChannel(ch);
     if (!S.live || !S.live.event || S.live.event.id !== c.event) { if (!confirm('That comment was sent on different coverage from the one currently running here. Reply anyway?')) return; }
-    $$('[data-t]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.t === 'live')); }); ['live', 'cyber', 'comments', 'stories', 'breaking'].forEach(function (n) { $('#t-' + n).hidden = n !== 'live'; });
+    openTab('live');
     S.editPost = null; S.reply = { id: c.id, name: c.name, message: c.message }; showReply(); $('#comp-title').textContent = 'Reply to ' + c.name; $('#p-send').textContent = 'Post reply'; $('#p-cancel').hidden = false;
     $('#composer').hidden = false; $('#composer').scrollIntoView({ behavior: 'smooth' }); setTimeout(function () { $('#p-body').focus(); }, 400);
   }
@@ -448,7 +473,8 @@
     var t = e.target, id;
     if (t.closest('#connect-btn')) { var b0 = t.closest('button'); b0.disabled = true; connect().then(function () { b0.disabled = false; }); return; }
     var tab = t.closest('[data-t]');
-    if (tab) { $$('[data-t]').forEach(function (b) { b.setAttribute('aria-pressed', String(b === tab)); }); ['live', 'cyber', 'comments', 'stories', 'breaking'].forEach(function (n) { $('#t-' + n).hidden = n !== tab.dataset.t; }); if (tab.dataset.t === 'comments') loadComments(); return; }
+    if (tab) { openTab(tab.dataset.t); return; }
+    var go = t.closest('[data-go]'); if (go) { openTab(go.dataset.go); return; }
     var chb = t.closest('[data-ch]'); if (chb) { switchChannel(chb.dataset.ch); return; }
     var st = t.closest('[data-st]');
     if (st) { setStatus(st); return; }
