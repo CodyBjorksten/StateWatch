@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T08:34:46.394Z",
+ "updated": "2026-12-11T08:20:05.432Z",
  "breaking": {
   "active": false,
   "text": "",
@@ -71,6 +71,19 @@
    "image": "https://raw.githubusercontent.com/CodyBjorksten/StateWatch/newsroom/media/mxh7d2amr2h.jpg",
    "credit": "Monash IVF | https://monashivf.com/statement-from-monash-ivf/",
    "edited": "2026-12-10T06:57:09.077Z"
+  },
+  {
+   "id": "pmxiptxo83by",
+   "time": "2026-12-11T08:20:05.432Z",
+   "author": "Cody Bjorksten",
+   "role": "Executive Team",
+   "kind": "update",
+   "headline": "Statement from StateWatch Victoria following website disruption Ad Ad options Learn more",
+   "body": "Unfortunately, StateWatch Victoria is bringing this live coverage to an early close following technical and security issues identified across our website and newsroom.\n\nYesterday, our team identified critical errors affecting the platform, including instances of unauthorised users appearing within parts of the website and newsroom. Our team is actively investigating the circumstances surrounding the activity, including how it occurred and which areas of the platform may have been affected.\n\nAs a precaution, **the StateWatch Victoria website will be placed into temporary maintenance mode** while our investigation is underway. During this period, readers may be unable to access our website and published content.\n\nOur immediate priority is to investigate the activity, address the technical issues and ensure the security and reliability of our platform before restoring normal access. We apologise for the disruption and appreciate our readers' patience and understanding. Further updates regarding the website's availability and the outcome of our investigation will be provided when appropriate.\n\n> I sincerely apologise for the early conclusion of our live coverage and the disruption caused by our website being taken offline. Our team is working to resolve the issues and restore access as soon as possible. Thank you for your patience and understanding.\n> — Cody Bjorksten, Executive Team\n\n!success **No user data has been reported stolen.** StateWatch Victoria does not currently collect or store personal user information through its website. At this stage, we have no indication that reader information has been compromised.\n\n**This live coverage is now concluded.**",
+   "image": "https://raw.githubusercontent.com/CodyBjorksten/StateWatch/newsroom/media/mxiptvy8ro2.jpg",
+   "credit": "",
+   "ownPhoto": true,
+   "pinned": false
   }
  ],
  "archive": []
