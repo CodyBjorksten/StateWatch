@@ -1,7 +1,7 @@
 /* StateWatch maintenance switch. Set MAINTENANCE to false to bring the whole site back.
    To review the public pages while in maintenance mode, open any page with ?preview=1 (the Desk is never previewable). */
 (function () {
-  var MAINTENANCE = true;
+  var MAINTENANCE = false;
   if (!MAINTENANCE) return;
   var p = location.pathname;
   if (/maintenance(\.html)?$/.test(p)) return;
