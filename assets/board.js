@@ -11,16 +11,14 @@
 
   function fire(f) {
     var day = f && f.forecast && f.forecast.days && f.forecast.days[0], t = $('#t-fire');
-    if (!day) { $('#f-lvl').textContent = 'Awaiting data'; $('#f-sub').textContent = 'The fire danger forecast is not available right now. See the CFA for current ratings.'; return; }
+    if (!day) { $('#f-lvl').textContent = 'Awaiting data'; $('#f-ban').textContent = 'See the CFA for current ratings.'; return; }
     var r = day.rating || {}, names = Object.keys(r), top = 0;
     names.forEach(function (n) { top = Math.max(top, rk(r[n])); });
     var bans = Object.keys(day.tfb || {}).filter(function (n) { return /^yes/i.test(day.tfb[n]); });
     t.style.setProperty('--lvl', COL[top] || COL[1]);
-    $('#f-lvl').textContent = NAME[top] || 'No rating'; $('#f-lvl').dataset.l = String(top);
-    $('#f-sub').textContent = 'Highest Fire Danger Rating across Victoria. ' + (day.title || '');
+    $('#f-lvl').textContent = (NAME[top] || 'No rating'); $('#f-lvl').dataset.l = String(top);
     $('#f-ban').innerHTML = bans.length ? '<b>' + bans.length + ' of ' + names.length + '</b> districts under a Total Fire Ban' : 'No Total Fire Bans declared';
-    $('#f-dists').innerHTML = names.map(function (n) { var k = rk(r[n]); return '<span title="' + esc(n + ': ' + (r[n] || '')) + '"><i style="--c:' + (COL[k] || COL[1]) + '"></i>' + esc(n) + '</span>'; }).join('');
-    if (f.generated) $('#f-upd').textContent = 'Updated ' + NR.ago(f.generated) + '. Source: CFA.';
+    if (f.generated) $('#f-upd').textContent = 'Highest rating in Victoria. Updated ' + NR.ago(f.generated) + '. Source: CFA.';
   }
   function inc(f) {
     var list = (f && f.incidents) || [], live = list.filter(function (i) { return i.kind !== 'burn'; }).length, burns = list.length - live;
@@ -30,19 +28,28 @@
     $('#r-num').textContent = r && r.unplanned ? r.unplanned.total : '–';
     $('#r-sub').textContent = r && r.planned ? 'unplanned right now · ' + r.planned.total + ' planned works' : 'waiting for data';
   }
+  function when(v) { return v ? NR.ago(v) : ''; }
   function news() {
-    Promise.all([NR.live('general'), NR.stories()]).then(function (r) {
-      var ev = r[0] && r[0].event, on = ev && ev.status !== 'ended';
-      $('#n-live').innerHTML = on ? '<div class="lv' + (ev.status === 'paused' ? ' paused' : '') + '"><em>' + (ev.status === 'paused' ? 'Paused' : 'Live') + '</em><span>' + esc(ev.title) + '</span></div>' : '';
-      var l = r[1].slice(0, 3);
-      $('#n-list').innerHTML = l.length ? l.map(function (s) { return '<li><b>' + esc(s.title) + '</b><small>' + esc(s.section || 'News') + ' · ' + esc(NR.ago(s.published)) + '</small></li>'; }).join('') : '<li class="muted">' + (on ? 'Follow the live coverage for the latest.' : 'New reports from our Media Team will appear here.') + '</li>';
+    Promise.all([NR.live('general'), NR.live('cyber'), NR.stories()]).then(function (r) {
+      var evs = [[r[0], ''], [r[1], '?ch=cyber']].filter(function (x) { return x[0] && x[0].event && x[0].event.status !== 'ended'; }), stories = r[2];
+      if (evs.length) {
+        var ev = evs[0][0].event; $('#t-news').setAttribute('href', 'live.html' + evs[0][1]);
+        $('#n-live').innerHTML = '<div class="lv' + (ev.status === 'paused' ? ' paused' : '') + '"><em>' + (ev.status === 'paused' ? 'Paused' : 'Live') + '</em><span>' + esc(ev.title) + '</span></div>' + (ev.summary ? '<p class="tsub">' + esc(NR.plain ? NR.plain(ev.summary).slice(0, 180) : ev.summary) + '</p>' : '');
+      }
+      var lead = stories[0];
+      if (lead) {
+        var t = $('#t-lead'); t.setAttribute('href', 'story.html?id=' + encodeURIComponent(lead.id));
+        $('#l-kick').textContent = lead.section || 'News'; $('#l-title').textContent = lead.title; $('#l-dek').textContent = lead.standfirst || ''; $('#l-time').textContent = when(lead.published);
+        if (NR.safeUrl(lead.image)) { var im = $('#l-img'); im.style.backgroundImage = 'url("' + lead.image.replace(/"/g, '%22') + '")'; im.hidden = false; }
+      }
+      var l = stories.slice(lead ? 1 : 0, lead ? 5 : 4);
+      $('#n-list').innerHTML = l.length ? l.map(function (s) { return '<li><b>' + esc(s.title) + '</b><small>' + esc(s.section || 'News') + ' · ' + esc(when(s.published)) + '</small></li>'; }).join('') : '<li class="muted">' + (lead ? 'More reports will appear here as they are published.' : 'New reports from our Media Team will appear here.') + '</li>';
     });
   }
   function cyber() {
     Promise.all([NR.cyber(), NR.live('cyber')]).then(function (r) {
       var all = (r[0].incidents || []).slice().sort(function (a, b) { return new Date(b.updated || b.date) - new Date(a.updated || a.date); }), act = all.filter(function (i) { return NR.incStatus(i) !== 'resolved'; });
       $('#c-num').textContent = act.length; $('#c-sub').textContent = act.length === 1 ? 'incident being tracked' : 'incidents being tracked';
-      var ev = r[1] && r[1].event; $('#c-last').textContent = ev && ev.status !== 'ended' ? 'Live coverage: ' + ev.title : (all[0] ? 'Latest: ' + all[0].name : 'Confirmed incidents are listed as our team verifies them.');
     });
   }
   function go() { if (document.hidden) return; Promise.all([load('fire.json'), load('roads.json')]).then(function (r) { fire(r[0]); inc(r[0]); roads(r[1]); }); news(); cyber(); }
