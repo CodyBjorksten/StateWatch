@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T08:21:46.611Z",
+ "updated": "2026-12-11T08:23:57.517Z",
  "breaking": {
   "active": false,
   "text": "",
@@ -10,9 +10,9 @@
   "id": "cyber-attacks-across-australia-latest-updates-hjkv",
   "title": "Australian Cyber Attacks and National Security Updates",
   "summary": "-# Links in the **What We Know** section direct readers to ABC News, the source of the information used in this coverage.\n\n- **Woolworths:** The company says there is [no confirmed timeframe for restoring its online platforms](https://www.abc.net.au/news/2026-12-10/woolworths-cyber-attack-dec-10/107482302#live-blog-post-367610) following two cyber incidents that forced services offline.\n- **Government warning:** Home Affairs Minister Tony Burke has described the current cyber threat environment as [“part of a new era”](https://www.abc.net.au/news/2026-12-10/woolworths-cyber-attack-dec-10/107482302#live-blog-post-367629).\n- **Banking sector:** [NAB has been affected by a cyber attack](https://www.abc.net.au/news/2026-12-10/woolworths-cyber-attack-dec-10/107482302#live-blog-post-367619), with two other major Australian banks also reportedly targeted.\n- **4WD Supacentre:** The retailer [temporarily took its website offline](https://www.abc.net.au/news/2026-12-10/woolworths-cyber-attack-dec-10/107482302#live-blog-post-367707) after warning that hackers may have accessed customer information, potentially including payment details.\n- **Further incidents:** Aged care provider Estia Health and [beauty company McPherson’s](https://www.abc.net.au/news/2026-12-10/woolworths-cyber-attack-dec-10/107482302#live-blog-post-367726) have also disclosed cybersecurity incidents.\n- **Prime Minister's response:** [Anthony Albanese says](https://www.abc.net.au/news/2026-12-10/woolworths-cyber-attack-dec-10/107482302#live-blog-post-367640) a coordinated attack on Australian companies cannot be ruled out, but there is currently no indication a foreign state actor is involved.\n- **Government briefing:** Australian corporations have been called to [an emergency meeting with the Australian Signals Directorate](https://www.abc.net.au/news/2026-12-10/woolworths-cyber-attack-dec-10/107482302#live-blog-post-367699) to discuss the current cyber threat environment.**bold text**",
-  "status": "live",
+  "status": "ended",
   "started": "2026-12-10T04:30:43.218Z",
-  "ended": null
+  "ended": "2026-12-11T08:23:57.517Z"
  },
  "posts": [
   {
