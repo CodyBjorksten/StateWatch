@@ -13,12 +13,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/nav.css">
-<link rel="stylesheet" href="assets/cyber.css">
-<link rel="stylesheet" href="assets/newsroom.css">
+<link rel="stylesheet" href="assets/board.css">
 </head>
 <body>
-
-<div id="site">
 <div id="nr-bar" hidden></div>
 <header class="swnav" id="swnav">
   <div class="inner">
@@ -27,67 +24,64 @@
     <nav id="swtabs" aria-label="Main"><a data-k="home" href="index.html">Home</a><a data-k="newsroom" href="newsroom.html">Newsroom</a><a data-k="cyber" href="cyber.html">Cyber</a><a data-k="fire" href="firewatch.html">Fire Watch</a><a data-k="roads" href="firewatch.html#roads">Roads</a><a data-k="contact" class="cta" href="contact.html">Contact</a></nav>
   </div>
 </header>
-<header class="hero">
-  <div class="inner">
-    <div class="copy">
-      <span class="pill live"><i></i>Fire Watch is live</span>
-      <h1>Fire danger, emergencies and cyber attacks, in plain view</h1>
-      <p>Independent, plain-English tracking of the state issues that affect Victorians directly. Live fire and road disruption feeds are open now, alongside our tracker for cyber attacks across Australia.</p>
-      <div class="cta">
-        <a class="btn primary" href="newsroom.html">Open the Newsroom</a>
-        <a class="btn ghost" href="firewatch.html">Fire Watch</a>
-      </div>
+<main class="board">
+  <header class="mast">
+    <img src="assets/hero.jpg" alt="Melbourne skyline at dusk, looking across the Yarra River" width="1600" height="700" fetchpriority="high">
+    <div class="mast-in">
+      <p class="eyebrow" id="today">Melbourne, Victoria</p>
+      <h1>Victoria, right now</h1>
+      <p class="pl">Independent tracking of fire danger, emergencies and cyber attacks. Plain English, with every figure linked to its official source.</p>
     </div>
-  </div>
-</header>
+  </header>
 
-<main>
-  <div class="inner">
-    <section class="portals-sec" id="explore" aria-labelledby="ex-h">
-      <p class="eyebrow">Explore StateWatch</p>
-      <h2 id="ex-h">Where to start</h2>
-      <div class="portals">
-        <a class="portal p-news" href="newsroom.html"><span class="chip" data-live="general"></span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2M8 9h5M8 13h5"/></svg></span><h3>Newsroom</h3><p>Live coverage and reports from our Media Team on Victoria and Australia-wide issues.</p><span class="go">Open the Newsroom</span></a>
-        <a class="portal p-cyber" href="cyber.html"><span class="chip" data-live="cyber"></span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.4 3 7.6 7.5 9.5 4.5-1.9 7.5-5.1 7.5-9.5V6z"/><path d="m9.5 12 2 2 3.5-4"/></svg></span><h3>Cyber attacks</h3><p>A tracker of cyber attacks and data breaches across Australia, and what to do about them.</p><span class="go">Open the tracker</span></a>
-        <a class="portal p-fire" href="firewatch.html"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3.2 4.5 5.2 4.5 9.2A4.5 4.5 0 0 1 12 17a4.5 4.5 0 0 1-4.5-4.8c0-1.8.8-3 2-4.2.2 1.4.9 2.2 1.7 2.6C11 7.8 11.3 5.2 12 3z"/><path d="M9 21h6"/></svg></span><h3>Fire Watch</h3><p>Total Fire Bans, Fire Danger Ratings, live incidents and planned burns, linked to the official source.</p><span class="go">Open Fire Watch</span></a>
-        <a class="portal p-road" href="firewatch.html#roads"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 21M16 3l4 18M12 4v3M12 10.5v3M12 17v3"/></svg></span><h3>Road disruptions</h3><p>Unplanned incidents and planned works on Victorian roads, searchable by road, suburb or council.</p><span class="go">See road disruptions</span></a>
-      </div>
-    </section>
+  <section class="grid" aria-label="Status board">
+    <a class="tile t-fire" id="t-fire" href="firewatch.html">
+      <span class="lab">Fire danger · today</span><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+      <div class="lvl" id="f-lvl" data-l="">Checking…</div>
+      <p class="tsub" id="f-sub">Highest rating across Victoria's fire districts.</p>
+      <div class="ban" id="f-ban"></div>
+      <div class="dists" id="f-dists" aria-label="Rating by district"></div>
+      <small class="upd" id="f-upd"></small>
+    </a>
 
+    <a class="tile t-news" id="t-news" href="newsroom.html">
+      <span class="lab">Newsroom</span><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+      <div id="n-live"></div>
+      <ul class="rep" id="n-list"><li class="muted">Loading the latest reports…</li></ul>
+    </a>
 
-    <div class="alert" id="emergency" role="note">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4.5M12 17.4v.1"/></svg>
-      <div>
-        <h2>In an emergency</h2>
-        <p>Call <strong>000</strong>. For current warnings, use the VicEmergency app or visit <a href="https://www.emergency.vic.gov.au/" target="_blank" rel="noopener">emergency.vic.gov.au</a>. VicEmergency Hotline: <strong>1800 226 226</strong>.</p>
-        <p>StateWatch is not an emergency service and does not replace official warnings. Data on this page can be up to 15 minutes behind.</p>
-      </div>
+    <a class="tile t-cy" id="t-cy" href="cyber.html">
+      <span class="lab">Cyber attacks</span><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+      <div class="num" id="c-num">–</div>
+      <p class="tsub" id="c-sub">incidents being tracked</p>
+      <p class="last" id="c-last"></p>
+    </a>
+
+    <a class="tile t-inc" href="firewatch.html">
+      <span class="lab">Emergency incidents</span><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+      <div class="num" id="i-num">–</div>
+      <p class="tsub" id="i-sub">on VicEmergency</p>
+    </a>
+
+    <a class="tile t-road" href="firewatch.html#roads">
+      <span class="lab">Road disruptions</span><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+      <div class="num" id="r-num">–</div>
+      <p class="tsub" id="r-sub">unplanned right now</p>
+    </a>
+
+    <div class="tile t-000" role="note">
+      <span class="lab">In an emergency</span>
+      <div class="big">Call 000</div>
+      <p class="tsub">VicEmergency Hotline <a href="tel:1800226226">1800 226 226</a>. StateWatch is not an emergency service.</p>
     </div>
 
-    <section id="newsroom-teaser" aria-labelledby="nr-h" hidden>
-      <p class="eyebrow">Newsroom</p>
-      <h2 id="nr-h">Latest from the Newsroom</h2>
-      <p class="lede">Live coverage and reports from the StateWatch Media Team. <a href="newsroom.html">Visit the Newsroom</a></p>
-      <div class="teaser-grid" data-teaser></div>
-    </section>
-
-    <section id="cyber-teaser" aria-labelledby="cy-h">
-      <p class="eyebrow">Cyber attacks</p>
-      <h2 id="cy-h">Cyber attacks in Australia, right now</h2>
-      <p class="lede" data-cy-count>Checking the tracker…</p>
-      <div data-cy-live></div>
-      <div class="inc-cards" data-cy-list></div>
-      <p style="margin:18px 0 0"><a class="btn primary" href="cyber.html">Open the cyber attack tracker</a></p>
-    </section>
-
-    <div class="contact-strip">
-      <div><h2>Got a tip or a correction?</h2><p>Tell the Media Team. Photos, documents and links are welcome.</p></div>
-      <a class="btn primary" href="contact.html">Contact StateWatch</a>
-    </div>
-  </div>
-
+    <a class="tile t-tip" href="contact.html">
+      <span class="lab">Tips and corrections</span><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+      <div class="tipt">Know something we should cover?</div>
+      <p class="tsub">Send it straight to the Media Team. Photos, documents and links welcome.</p>
+    </a>
+  </section>
 </main>
-
 <footer>
   <div class="inner">
     <div class="cols"><a href="index.html">Home</a><a href="newsroom.html">Newsroom</a><a href="cyber.html">Cyber attacks</a><a href="firewatch.html">Fire Watch</a><a href="firewatch.html#roads">Road disruptions</a><a href="contact.html">Contact</a></div>
@@ -95,12 +89,11 @@
     <p class="fine">Fire and emergency data is published by the CFA and Emergency Management Victoria (VicEmergency). Road disruption data is published by the Victorian Department of Transport and Planning. StateWatch republishes it for convenience and links to the official source. StateWatch is independent and is not an emergency service.</p>
   </div>
 </footer>
-</div>
-
 <script src="assets/config.js"></script>
 <script src="assets/nr.js"></script>
 <script src="assets/nav.js"></script>
 <script src="assets/motion.js" defer></script>
-<script>NR.mountBar(document.getElementById("nr-bar")); NR.mountTeaser(document.getElementById("newsroom-teaser")); NR.mountCyberTeaser(document.getElementById("cyber-teaser"));</script>
+<script src="assets/board.js"></script>
+<script>NR.mountBar(document.getElementById("nr-bar"));</script>
 </body>
 </html>
