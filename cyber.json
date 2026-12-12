@@ -137,12 +137,14 @@
   {
    "name": "DoorDash",
    "sector": "Technology",
-   "status": "active",
+   "status": "resolved",
    "summary": "DoorDash has been linked to the current wave of reported cyber incidents affecting Australian organisations.\n\nWhat, if anything, was accessed has not been confirmed. StateWatch will update this entry when DoorDash or the authorities confirm details.",
    "advice": "- Be cautious of unexpected emails, text messages and calls claiming to be from DoorDash.\n- Do not click links or share passwords, banking details or one-time codes.\n- Use unique passwords and turn on two-factor authentication where you can.\n- Contact DoorDash directly through its official website or app if you are unsure.",
    "id": "doordash-7pck",
-   "updated": "2026-12-12T02:01:30.000Z",
-   "links": []
+   "updated": "2026-12-12T02:11:06.674Z",
+   "links": [],
+   "date": "2026-12-12T02:11:06.201Z",
+   "affected": ""
   },
   {
    "name": "Regional Australia Bank",
@@ -291,5 +293,5 @@
    ]
   }
  ],
- "updated": "2026-12-12T02:10:52.546Z"
+ "updated": "2026-12-12T02:11:06.674Z"
 }
