@@ -229,12 +229,14 @@
   {
    "name": "Crown Resorts",
    "sector": "Other",
-   "status": "active",
+   "status": "resolved",
    "summary": "Crown Resorts has been linked to the current wave of reported cyber incidents affecting Australian organisations.\n\nWhat, if anything, was accessed has not been confirmed. StateWatch will update this entry when Crown Resorts or the authorities confirm details.",
    "advice": "- Be cautious of unexpected emails, text messages and calls claiming to be from Crown Resorts.\n- Do not click links or share passwords, banking details or one-time codes.\n- Use unique passwords and turn on two-factor authentication where you can.\n- Contact Crown Resorts directly through its official website or app if you are unsure.",
    "id": "crown-resorts-uzq6",
-   "updated": "2026-12-12T01:58:50.000Z",
-   "links": []
+   "updated": "2026-12-12T02:13:08.385Z",
+   "links": [],
+   "date": "2026-12-12T02:13:07.909Z",
+   "affected": ""
   },
   {
    "name": "McPherson's (Manicare and Swisspers)",
@@ -307,5 +309,5 @@
    ]
   }
  ],
- "updated": "2026-12-12T02:12:59.402Z"
+ "updated": "2026-12-12T02:13:08.385Z"
 }
