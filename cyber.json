@@ -125,12 +125,14 @@
   {
    "name": "David Jones",
    "sector": "Retail",
-   "status": "active",
+   "status": "contained",
    "summary": "David Jones has been linked to the current wave of reported cyber incidents affecting Australian organisations.\n\nWhat, if anything, was accessed has not been confirmed. StateWatch will update this entry when David Jones or the authorities confirm details.",
    "advice": "- Be cautious of unexpected emails, text messages and calls claiming to be from David Jones.\n- Do not click links or share passwords, banking details or one-time codes.\n- Use unique passwords and turn on two-factor authentication where you can.\n- Contact David Jones directly through its official website or app if you are unsure.",
    "id": "david-jones-23sx",
-   "updated": "2026-12-12T02:01:50.000Z",
-   "links": []
+   "updated": "2026-12-12T02:10:52.546Z",
+   "links": [],
+   "date": "2026-12-12T02:10:51.985Z",
+   "affected": ""
   },
   {
    "name": "DoorDash",
@@ -289,5 +291,5 @@
    ]
   }
  ],
- "updated": "2026-12-12T02:10:33.038Z"
+ "updated": "2026-12-12T02:10:52.546Z"
 }
