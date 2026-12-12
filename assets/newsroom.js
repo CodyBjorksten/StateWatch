@@ -2,10 +2,18 @@
   'use strict';
   var NR = window.NR, SW = window.SW, esc = NR.esc;
   var $ = function (s) { return document.querySelector(s); };
-  var S = { stories: [], section: (new URLSearchParams(location.search).get('section') || 'all'), shown: 9, live: null };
+  var PG = window.SW_PAGE && SW_PAGE.name ? SW_PAGE : null;
+  var S = { stories: [], section: PG ? PG.name : 'all', shown: 9, live: null };
   var params = new URLSearchParams(location.search);
   if (params.get('live')) { location.replace('live.html?id=' + encodeURIComponent(params.get('live'))); return; }
+  var legacy = params.get('section'); if (legacy && !PG) { var nv = SW.secBy(legacy); if (nv) { location.replace('/' + nv.slug); return; } }
   NR.mountBar($('#nr-bar'));
+  if (window.SW_PAGE && !PG) { $('.mast h1').textContent = 'Just In'; $('.mast .row > div:last-child p').textContent = 'The latest reports and live coverage from the StateWatch Media Team.'; }
+  if (PG) {
+    var lb = SW.secLabel(PG.name); $('.mast h1').textContent = lb; $('.mast .eyebrow').textContent = 'StateWatch Victoria · Section';
+    $('.mast .row > div:last-child p').textContent = 'Independent reporting in ' + lb + ' from the StateWatch Media Team.';
+    $('#live').hidden = true; $('#secnav').hidden = true; $('#latest-h').textContent = 'Latest in ' + lb; $('#corrections').hidden = true; $('#tips').style.paddingBottom = '64px';
+  }
   $('#today').textContent = NR.date(new Date().toISOString());
 
   /* ---------------- live module ---------------- */
@@ -39,7 +47,7 @@
   /* ---------------- stories ---------------- */
   function sCard(s, big) {
     var img = NR.safeUrl(s.image) ? '<img src="' + esc(s.image) + '" alt="" loading="lazy">' : '';
-    return '<a class="scard' + (big ? ' big' : '') + '" href="story.html?id=' + encodeURIComponent(s.id) + '">' + img + '<div class="t"><span class="kick">' + esc(s.section || 'News') + '</span><b>' + esc(s.title) + '</b>' +
+    return '<a class="scard' + (big ? ' big' : '') + '" href="story.html?id=' + encodeURIComponent(s.id) + '">' + img + '<div class="t"><span class="kick">' + esc(SW.secLabel(s.section)) + '</span><b>' + esc(s.title) + '</b>' +
       (s.standfirst ? '<p>' + esc(NR.plain(s.standfirst, big ? 200 : 130)) + '</p>' : '') + '<small>' + esc(NR.ago(s.published)) + (s.author ? ' · ' + esc(s.author) : '') + '</small></div></a>';
   }
   function renderStories() {
@@ -50,20 +58,19 @@
     }
     var ordered = all.filter(function (s) { return s.featured; }).concat(all.filter(function (s) { return !s.featured; }));
     var feat = ordered.slice(0, 3), more = ordered.slice(3, 7);
-    top.hidden = false; $('#corrections').hidden = false;
+    top.hidden = !!PG; $('#corrections').hidden = !!PG;
     $('#top-root').innerHTML = sCard(feat[0], true) + (feat.length > 1 ? '<div class="stack">' + feat.slice(1).map(function (s) { return sCard(s); }).join('') + '</div>' : '');
-    $('#more-root').innerHTML = more.map(function (s) { return '<li><a href="story.html?id=' + encodeURIComponent(s.id) + '">' + esc(s.title) + '</a><small>' + esc(s.section || 'News') + ' · ' + esc(NR.ago(s.published)) + '</small></li>'; }).join('');
+    $('#more-root').innerHTML = more.map(function (s) { return '<li><a href="story.html?id=' + encodeURIComponent(s.id) + '">' + esc(s.title) + '</a><small>' + esc(SW.secLabel(s.section)) + ' · ' + esc(NR.ago(s.published)) + '</small></li>'; }).join('');
     var secs = []; all.forEach(function (s) { if (s.section && secs.indexOf(s.section) < 0) secs.push(s.section); });
-    $('#filters').innerHTML = ['all'].concat(secs).map(function (s) { return '<button class="pillbtn" data-sec="' + esc(s) + '" aria-pressed="' + (S.section === s) + '">' + (s === 'all' ? 'All' : esc(s)) + '</button>'; }).join('');
+    $('#filters').innerHTML = ['all'].concat(secs).map(function (s) { return '<a class="pillbtn" href="' + (s === 'all' ? '/latest' : SW.secUrl(s)) + '" aria-pressed="' + (S.section === s) + '">' + (s === 'all' ? 'All' : esc(SW.secLabel(s))) + '</a>'; }).join('');
     var list = all.filter(function (s) { return S.section === 'all' || s.section === S.section; });
-    $('#latest-root').innerHTML = list.length ? '<div class="grid3">' + list.slice(0, S.shown).map(function (s) { return sCard(s); }).join('') + '</div>' : '<div class="empty">No reports in this section yet.</div>';
+    $('#latest-root').innerHTML = list.length ? '<div class="grid3">' + list.slice(0, S.shown).map(function (s) { return sCard(s); }).join('') + '</div>' : '<div class="empty">No reports in ' + esc(PG ? SW.secLabel(PG.name) : 'this section') + ' yet.</div>';
     $('#more-btn').hidden = list.length <= S.shown;
     var corr = []; all.forEach(function (s) { (s.corrections || []).forEach(function (c) { corr.push({ s: s, c: c }); }); });
     corr.sort(function (a, b) { return new Date(b.c.time) - new Date(a.c.time); });
     $('#corr-root').innerHTML = corr.slice(0, 10).map(function (x) { return '<div><small>' + esc(NR.date(x.c.time)) + ' · <a href="story.html?id=' + encodeURIComponent(x.s.id) + '">' + esc(x.s.title) + '</a></small>' + esc(x.c.text) + '</div>'; }).join('');
     $('#corr-sub').textContent = corr.length ? 'When we change something that was published, we say so here and on the story.' : 'No corrections have been published. When we change something that was published, we will say so here and on the story.';
   }
-  $('#filters').addEventListener('click', function (e) { var b = e.target.closest('[data-sec]'); if (b) { S.section = b.dataset.sec; S.shown = 9; renderStories(); } });
   $('#more-btn').addEventListener('click', function () { S.shown += 9; renderStories(); });
 
   /* section nav highlight */

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<link rel="canonical" href="https://statewatchvictoria.com/analysis">
+<script src="assets/maint.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Analysis news from StateWatch Victoria: independent reporting on Melbourne and Victoria.">
+<title>Analysis | StateWatch Victoria</title>
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0b1626">
+<meta property="og:site_name" content="StateWatch Victoria">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://statewatchvictoria.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&family=Source+Serif+4:wght@600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/nav.css">
+<link rel="stylesheet" href="assets/newsroom.css">
+<link rel="stylesheet" href="assets/modern.css">
+<link rel="stylesheet" href="assets/pulse.css">
+<script src="assets/modern.js"></script>
+</head>
+<body>
+<div id="nr-bar" hidden></div>
+<header class="dock" id="swnav">
+  <a class="dk-brand" href="/" aria-label="StateWatch Victoria home"><img src="assets/icon-192.png" alt="" width="34" height="34"><span>State<b>Watch</b></span></a>
+  <nav class="dk-links" id="swtabs" aria-label="Main"><a data-k="home" href="/">Home</a><a data-k="latest" href="/latest">Just In</a><a data-k="live" href="/live">Live</a><a data-k="cyber" href="/cyber">Cyber</a><a data-k="about" href="/about">About</a></nav>
+  <button type="button" class="dk-btn dk-find" id="dk-find" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><kbd>⌘K</kbd></button>
+  <button type="button" class="swtheme dk-btn" id="dk-theme" aria-label="Toggle dark mode"></button>
+  <button type="button" class="dk-menu" id="dk-menu" aria-expanded="false" aria-controls="pmenu"><span>Menu</span><i></i></button>
+</header>
+<div class="pmenu" id="pmenu" role="dialog" aria-label="Menu" hidden>
+  <div class="pm-in">
+    <p class="pm-l">Sections</p>
+    <ol class="pm-s"><li style="--i:0"><a data-k="latest" href="/latest"><em>01</em><span>Just In</span></a></li><li style="--i:1"><a data-k="melbourne" href="/melbourne"><em>02</em><span>Melbourne</span></a></li><li style="--i:2"><a data-k="victoria" href="/victoria"><em>03</em><span>Victoria</span></a></li><li style="--i:3"><a data-k="politics" href="/politics"><em>04</em><span>Politics</span></a></li><li style="--i:4"><a data-k="business" href="/business"><em>05</em><span>Business</span></a></li><li style="--i:5"><a data-k="transport" href="/transport"><em>06</em><span>Transport</span></a></li><li style="--i:6"><a data-k="justice" href="/justice"><em>07</em><span>Crime &amp; Justice</span></a></li><li style="--i:7"><a data-k="emergencies" href="/emergencies"><em>08</em><span>Emergencies</span></a></li><li style="--i:8"><a data-k="cyber-security" href="/cyber-security"><em>09</em><span>Cyber Security</span></a></li><li style="--i:9"><a data-k="community" href="/community"><em>10</em><span>Community</span></a></li><li style="--i:10"><a data-k="analysis" href="/analysis"><em>11</em><span>Analysis</span></a></li></ol>
+    <div class="pm-r"><p class="pm-l">More</p><a href="/live">Live coverage</a><a href="/cyber">Cyber tracker</a><a href="/about">About and standards</a><a href="/contact?to=media">Send a tip</a><a href="/contact">Contact</a></div>
+  </div>
+</div>
+
+<section class="mast">
+  <div class="inner row">
+    <div><p class="eyebrow">StateWatch Victoria</p><h1>Melbourne news</h1></div>
+    <div><time id="today"></time><p>Live coverage and reports from the Media Team on Melbourne, Victoria and Australia-wide issues.</p></div>
+  </div>
+</section>
+<nav class="secnav" id="secnav" aria-label="Newsroom sections"><div class="inner" id="secnav-in"><a href="#live">Live coverage</a><a href="#top">Top stories</a><a href="#latest">Latest</a><a href="#corrections">Corrections</a><a href="#tips">Send a tip</a></div></nav>
+
+<main class="inner">
+  <section class="nr-sec" id="live" aria-label="Live coverage" style="padding-top:34px">
+    <div id="live-root"><div class="empty">Loading live coverage…</div></div>
+  </section>
+
+  <section class="nr-sec" id="top" aria-labelledby="top-h" hidden>
+    <h2 id="top-h">Top stories</h2>
+    <div class="lead-grid" id="top-root"></div>
+    <ul class="morelist" id="more-root"></ul>
+  </section>
+
+  <section class="nr-sec" id="latest" aria-labelledby="latest-h">
+    <h2 id="latest-h">Latest reports</h2>
+    <div class="filters" id="filters" role="group" aria-label="Filter by section"></div>
+    <div id="latest-root"><div class="empty">Loading stories…</div></div>
+    <div class="moreb"><button class="btn ghost-dark" id="more-btn" type="button" hidden>Show more reports</button></div>
+  </section>
+
+  <section class="nr-sec" id="corrections" aria-labelledby="corr-h">
+    <h2 id="corr-h">Corrections and clarifications</h2>
+    <p class="sec-sub" id="corr-sub">When we change something that was published, we say so here and on the story.</p>
+    <div class="corr" id="corr-root"></div>
+  </section>
+
+  <section class="nr-sec" id="tips" style="padding-bottom:64px">
+    <div class="tipbox">
+      <div><h2>Got a tip or a correction?</h2><p>For news tips, story submissions, corrections and media enquiries. Supporting documents, photos and links are welcome.</p></div>
+      <a class="btn primary" href="mailto:media@statewatchvictoria.com?subject=News%20tip">Email the Media Team</a>
+    </div>
+  </section>
+</main>
+
+<footer class="sfoot">
+  <div class="inner">
+    <div class="fcols"><div><h4>News</h4><a href="/latest">Just In</a><a href="/melbourne">Melbourne</a><a href="/victoria">Victoria</a><a href="/politics">Politics</a><a href="/business">Business</a></div><div><h4>Sections</h4><a href="/transport">Transport</a><a href="/justice">Crime &amp; Justice</a><a href="/emergencies">Emergencies</a><a href="/cyber-security">Cyber Security</a><a href="/community">Community</a><a href="/analysis">Analysis</a><a href="/live">Live coverage</a></div><div><h4>StateWatch</h4><a href="/about">About and standards</a><a href="/about#corrections">Corrections</a><a href="/cyber">Cyber tracker</a><a href="/contact?to=media">Send a tip</a><a href="/contact">Contact</a></div><div class="fbrand"><img src="/assets/logo.png" alt="StateWatch Victoria" width="189" height="48"><p>Independent. Informed. Accountable.</p><p>Melbourne, Victoria</p></div></div>
+    <p class="fine">StateWatch Victoria is an independent Melbourne news outlet. Our reporting standards and how to make a complaint are on our <a href="about.html">About page</a>. In an emergency call 000.</p>
+  </div>
+</footer>
+
+<script>window.SW_PAGE={slug:"analysis",name:"Explainers"};</script>
+<script src="assets/config.js"></script>
+<script src="assets/nr.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/motion.js" defer></script>
+<script src="assets/newsroom.js"></script>
+</body>
+</html>

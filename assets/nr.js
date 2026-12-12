@@ -169,7 +169,7 @@
       var host = sec.querySelector('[data-teaser]');
       host.innerHTML = list.slice(0, 3).map(function (s) {
         var img = NR.safeUrl(s.image) ? '<img src="' + esc(s.image) + '" alt="" loading="lazy">' : '';
-        return '<a class="tcard" href="story.html?id=' + encodeURIComponent(s.id) + '">' + img + '<div><span class="kick">' + esc(s.section || 'News') + '</span><b>' + esc(s.title) + '</b><small>' + esc(NR.ago(s.published)) + '</small></div></a>';
+        return '<a class="tcard" href="story.html?id=' + encodeURIComponent(s.id) + '">' + img + '<div><span class="kick">' + esc((SW.secLabel ? SW.secLabel(s.section) : s.section) || 'News') + '</span><b>' + esc(s.title) + '</b><small>' + esc(NR.ago(s.published)) + '</small></div></a>';
       }).join('');
       sec.hidden = false;
     });

@@ -1,39 +1,33 @@
-/* StateWatch motion: scroll reveals, hero entrance, floating nav. Everything is progressive: without JS the page is fully visible. */
+/* StateWatch motion: scroll reveals and magnetic buttons. Without JS (or with reduced motion) everything is simply visible. */
 (function () {
   'use strict';
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var root = document.documentElement;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce || !('IntersectionObserver' in window)) return;
-  root.classList.add('mo');
-
-  /* reveal on scroll (elements already on screen show immediately) */
-  var SEL = '.sg-card, .sg-ol li, .sg-tip, .sg-h, .card, .person, .scard, .tcard, .alert, .sec-head, #live h2, #coverage h2, #contact h2, .tipbox, .corr > div, .quiet, .lhero, .nr-sec > h2, .daycard, .eyebrow, .lede, .hours, .portal, .contact-strip';
-  var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+  var root = document.documentElement; root.classList.add('mo');
+  var SEL = '.px-lead, .pi-head, .px-tip, .card, .person, .scard, .tcard, .alert, .sec-head, .nr-sec > h2, .tipbox, .corr > div, .quiet, .lhero, .daycard, .mast .row > div, .lede, .portal, .contact-strip, .ct-card, .inc, .cform, .art > *, .sfoot .fcols > div';
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .06, rootMargin: '0px 0px -5% 0px' });
   var n = 0;
   function scan(scope) {
     Array.prototype.forEach.call((scope || document).querySelectorAll(SEL), function (el) {
       if (el.dataset.mo) return; el.dataset.mo = '1';
       var r = el.getBoundingClientRect();
-      if (r.top < window.innerHeight * 0.92 && r.bottom > 0) return;           // already visible: no animation, no flash
-      el.classList.add('rv'); el.style.setProperty('--d', (n++ % 4) * 70 + 'ms'); io.observe(el);
+      el.classList.add('rv'); el.style.setProperty('--d', (n++ % 5) * 70 + 'ms');
+      if (r.top < window.innerHeight * .95 && r.bottom > 0) requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('in'); }); });
+      else io.observe(el);
     });
   }
   scan();
-  /* content that arrives later (stories, live hero) */
-  var mo = new MutationObserver(function () { clearTimeout(mo.t); mo.t = setTimeout(function () { n = 0; scan(); }, 120); });
+  var mo = new MutationObserver(function () { clearTimeout(mo.t); mo.t = setTimeout(function () { n = 0; scan(); }, 100); });
   mo.observe(document.body, { childList: true, subtree: true });
+  /* safety: never leave content hidden */
+  setTimeout(function () { Array.prototype.forEach.call(document.querySelectorAll('.rv:not(.in)'), function (el) { var r = el.getBoundingClientRect(); if (r.top < window.innerHeight) el.classList.add('in'); }); }, 2500);
 
-  /* floating nav on the homepage once the hero has scrolled away */
-  var top = document.querySelector('#site .hero .topbar'), topNav = top && top.querySelector('nav');
-  if (topNav) {
-    var f = document.createElement('div'); f.className = 'floatnav'; f.setAttribute('aria-hidden', 'true');
-    f.innerHTML = '<div class="inner"><a href="#" tabindex="-1"><img src="assets/logo.png" alt="" width="120" height="28"></a><nav>' + topNav.innerHTML + '</nav></div>';
-    document.body.appendChild(f);
-    f.querySelector('a').addEventListener('click', function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
-    var hero = document.querySelector('#site .hero'), on = false, tick = false;
-    function check() { tick = false; var s = window.scrollY > hero.offsetHeight * 0.7; if (s !== on) { on = s; f.classList.toggle('on', s); f.removeAttribute('aria-hidden'); if (!s) f.setAttribute('aria-hidden', 'true'); Array.prototype.forEach.call(f.querySelectorAll('a'), function (a) { a.tabIndex = s ? 0 : -1; }); } }
-    window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(check); } }, { passive: true });
+  /* magnetic primary buttons */
+  if (window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    document.addEventListener('pointermove', function (e) {
+      var b = e.target.closest && e.target.closest('.px-chip, .btn.primary, .dk-menu'); if (!b) return;
+      var r = b.getBoundingClientRect(); b.style.transform = 'translate(' + ((e.clientX - r.left - r.width / 2) * .12) + 'px,' + ((e.clientY - r.top - r.height / 2) * .2) + 'px)';
+    }, { passive: true });
+    document.addEventListener('pointerout', function (e) { var b = e.target.closest && e.target.closest('.px-chip, .btn.primary, .dk-menu'); if (b) b.style.transform = ''; });
   }
 })();
