@@ -64,11 +64,15 @@
   <div id="app" hidden>
     <!-- OVERVIEW -->
     <div id="t-overview">
+      <section class="onair" id="onair" aria-label="On air"></section>
       <div class="kpis" id="kpis"></div>
       <div class="ovgrid">
-        <section class="dcard"><h2>Quick actions</h2><p class="sub">Jump straight into the most common jobs.</p>
-          <div class="qa"><button type="button" class="qb" data-go="live"><b>Run live coverage</b><small>Start, update or end coverage</small></button><button type="button" class="qb" data-go="stories"><b>Write a story</b><small>Publish to the front page</small></button><button type="button" class="qb" data-go="comments"><b>Reader comments</b><small>Reply from the inbox</small></button><button type="button" class="qb" data-go="breaking"><b>Breaking banner</b><small>Alert every page</small></button></div></section>
-        <section class="dcard"><h2>Latest stories</h2><p class="sub">Most recently published.</p><div id="ov-stories"></div></section>
+        <section class="dcard"><h2>Newsroom activity</h2><p class="sub">The latest from every desk, newest first.</p><ol class="feed" id="feed"></ol></section>
+        <div>
+          <section class="dcard"><h2>Quick actions</h2><p class="sub">Jump straight into the most common jobs. Tip: press Ctrl or Cmd + K to search.</p>
+            <div class="qa"><button type="button" class="qb" data-go="live"><b>Run live coverage</b><small>Start, update or end</small></button><button type="button" class="qb" data-go="stories"><b>Write a story</b><small>Publish to the front page</small></button><button type="button" class="qb" data-go="comments"><b>Reader comments</b><small>Reply from the inbox</small></button><button type="button" class="qb" data-go="cyber"><b>Cyber tracker</b><small>Add or update incidents</small></button></div></section>
+          <section class="dcard"><h2>Latest stories</h2><p class="sub">Most recently published.</p><div id="ov-stories"></div></section>
+        </div>
       </div>
     </div>
 
@@ -185,6 +189,7 @@
     </div>
   </div>
 </main>
+<div class="toasts" id="toasts" aria-live="polite"></div>
 </div>
 
 <dialog class="pal" id="pal" aria-label="Search the Desk"><input id="pal-q" class="pal-q" type="search" placeholder="Jump to a section or action…" autocomplete="off"><ul id="pal-l" class="pal-l" role="listbox"></ul><p class="pal-h"><kbd>↑</kbd><kbd>↓</kbd> to move <kbd>Enter</kbd> to open <kbd>Esc</kbd> to close</p></dialog>

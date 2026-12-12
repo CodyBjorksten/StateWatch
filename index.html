@@ -21,6 +21,7 @@
 <link rel="stylesheet" href="assets/newsroom.css">
 <link rel="stylesheet" href="assets/home.css">
 <link rel="stylesheet" href="assets/modern.css">
+<link rel="stylesheet" href="assets/signal.css">
 <script src="assets/modern.js"></script>
 </head>
 <body>
@@ -30,26 +31,38 @@
   <div class="brandbar"><div class="inner"><a class="brand" href="index.html" aria-label="StateWatch Victoria home"><img src="assets/logo.png" alt="StateWatch Victoria" width="213" height="54"></a><p class="tag">Independent. Informed. Accountable.</p></div></div>
   <nav id="swtabs" aria-label="Sections"><div class="inner"><a data-k="home" href="index.html">Home</a><a data-k="latest" href="newsroom.html">Latest</a><a data-k="Melbourne" href="newsroom.html?section=Melbourne">Melbourne</a><a data-k="Victoria" href="newsroom.html?section=Victoria">Victoria</a><a data-k="Crime &amp; Courts" href="newsroom.html?section=Crime%20%26%20Courts">Crime &amp; Courts</a><a data-k="Politics &amp; Government" href="newsroom.html?section=Politics%20%26%20Government">Politics</a><a data-k="Transport" href="newsroom.html?section=Transport">Transport</a><a data-k="Business &amp; Cost of Living" href="newsroom.html?section=Business%20%26%20Cost%20of%20Living">Business</a><a data-k="Community" href="newsroom.html?section=Community">Community</a><a data-k="live" href="live.html">Live</a></div></nav>
 </header>
-<main class="hm" id="main">
+<main class="sg" id="main">
+  <div class="sg-tick" aria-label="Latest headlines"><span class="sg-tl"><i></i>Latest</span><div class="sg-tw"><div class="sg-tt" id="sg-tt"><span>Independent news from Melbourne and across Victoria</span><span>Know something? Send a tip to the Media Team</span></div></div></div>
   <div class="inner">
-    <section class="hm-top" aria-label="Top stories">
-      <a class="hm-lead" id="hm-lead" href="newsroom.html">
-        <div class="hm-img" id="hm-img"><img src="assets/hero.jpg" alt="" width="1600" height="700" fetchpriority="high"></div>
-        <div class="hm-lb">
-          <span class="hm-kick" id="hm-kick">StateWatch Victoria</span>
-          <h1 id="hm-title">Our first reports are on the way</h1>
-          <p id="hm-dek">Independent news from Melbourne and across Victoria will appear here as the StateWatch Media Team publishes it.</p>
-          <small id="hm-time"></small>
+    <section class="sg-bento" aria-label="Front page">
+      <a class="sg-lead sg-spot" id="sg-lead" href="newsroom.html">
+        <img id="sg-img" src="assets/hero.jpg" alt="" width="1600" height="900" fetchpriority="high">
+        <div class="sg-lb">
+          <span class="sg-kick" id="sg-kick">StateWatch Victoria</span>
+          <h1 id="sg-title">Our first reports are on the way</h1>
+          <p id="sg-dek">Independent news from Melbourne and across Victoria will appear here as the StateWatch Media Team publishes it.</p>
+          <small id="sg-time"></small>
         </div>
       </a>
-      <aside class="hm-side" aria-label="More top stories">
-        <h2 class="hm-h">Top stories</h2>
-        <ul class="hm-list hm-skel" id="hm-top"><li><div class="sk"></div><div class="sk"></div><div class="sk"></div></li><li><div class="sk"></div><div class="sk"></div><div class="sk"></div></li><li><div class="sk"></div><div class="sk"></div><div class="sk"></div></li></ul>
-        <div id="hm-live"></div>
-      </aside>
+      <a class="sg-live sg-spot" id="sg-live" href="live.html">
+        <span class="sg-chip"><i></i><em id="sg-lst">Off air</em></span>
+        <b id="sg-lt">Live coverage</b>
+        <p id="sg-ld">When something major is developing, our Live News team covers it here as it happens.</p>
+        <div class="sg-wave" aria-hidden="true"><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s></div>
+      </a>
+      <a class="sg-cy sg-spot" id="sg-cy" href="cyber.html">
+        <span class="sg-chip alt">Cyber tracker</span>
+        <div class="sg-num"><b id="sg-cn">0</b><span>incidents under watch</span></div>
+        <ul id="sg-cl"></ul>
+        <span class="sg-more">Open the tracker <i>→</i></span>
+      </a>
     </section>
-    <div id="hm-secs"></div>
-    <section class="hm-tip" aria-label="Send a tip">
+    <section class="sg-top" aria-label="Top stories" id="sg-topw" hidden>
+      <h2 class="sg-h"><span>Top stories</span></h2>
+      <ol class="sg-ol" id="sg-ol"></ol>
+    </section>
+    <div id="sg-secs"></div>
+    <section class="sg-tip sg-spot" aria-label="Send a tip">
       <div><h2>Know something we should cover?</h2><p>Send tips, photos, documents and corrections straight to the Media Team.</p></div>
       <a class="btn primary" href="contact.html?to=media">Send a tip</a>
     </section>

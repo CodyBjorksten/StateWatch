@@ -1,39 +1,58 @@
-/* StateWatch front page: lead story, top stories, section blocks, live coverage. */
+/* StateWatch front page ("Signal"): ticker, lead, live tile, cyber tile, top stories, sections. */
 (function () {
   'use strict';
-  var $ = function (s) { return document.querySelector(s); }, esc = window.NR.esc, SW = window.SW;
+  var $ = function (s) { return document.querySelector(s); }, esc = window.NR.esc, SW = window.SW, first = true;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   function url(s) { return 'story.html?id=' + encodeURIComponent(s.id); }
-  function img(s, cls) { return NR.safeUrl(s.image) ? '<div class="' + cls + '"><img src="' + esc(s.image) + '" alt="" loading="lazy"></div>' : ''; }
   function t(v) { return v ? NR.ago(v) : ''; }
-  function card(s) { return '<a class="hm-card' + (NR.safeUrl(s.image) ? '' : ' noimg') + '" href="' + url(s) + '">' + img(s, 'hm-ci') + '<div><b>' + esc(s.title) + '</b>' + (s.standfirst ? '<p>' + esc(NR.plain(s.standfirst, 110)) + '</p>' : '') + '<small>' + esc(t(s.published)) + '</small></div></a>'; }
-  function render(stories, evs) {
+  function card(s) { return '<a class="sg-card" href="' + url(s) + '">' + (NR.safeUrl(s.image) ? '<div class="sg-ci"><img src="' + esc(s.image) + '" alt="" loading="lazy"></div>' : '') + '<div class="sg-cb"><b>' + esc(s.title) + '</b>' + (s.standfirst ? '<p>' + esc(NR.plain(s.standfirst, 110)) + '</p>' : '') + '<small>' + esc(t(s.published)) + '</small></div></a>'; }
+  function words(el, text) { el.innerHTML = String(text).split(/\s+/).map(function (w, i) { return '<span class="w" style="--i:' + i + '">' + esc(w) + '</span>'; }).join(' '); }
+  function countUp(el, to) { var from = +el.textContent || 0; if (reduce || from === to) { el.textContent = to; return; } var t0 = performance.now(); (function f(n) { var p = Math.min(1, (n - t0) / 900); el.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(f); })(t0); }
+  function ticker(stories, inc) {
+    var items = stories.slice(0, 8).map(function (s) { return '<a href="' + url(s) + '"><b>' + esc(s.section || 'News') + '</b>' + esc(s.title) + '</a>'; })
+      .concat(inc.filter(function (i) { return NR.incStatus(i) !== 'resolved'; }).slice(0, 6).map(function (i) { return '<a href="cyber.html#i-' + esc(i.id) + '"><b>Cyber</b>' + esc(i.name) + ' · ' + NR.INC[NR.incStatus(i)].label + '</a>'; }));
+    if (!items.length) return;
+    var h = items.join(''); var tt = $('#sg-tt'); tt.innerHTML = h + h; tt.style.setProperty('--dur', Math.max(40, items.length * 7) + 's');
+  }
+  function render(stories, g, c, cy) {
     var all = stories.slice().sort(function (a, b) { return new Date(b.published || 0) - new Date(a.published || 0); });
     var lead = all.filter(function (s) { return s.featured; })[0] || all[0];
     if (lead) {
-      $('#hm-lead').setAttribute('href', url(lead));
-      $('#hm-kick').textContent = lead.section || 'News'; $('#hm-title').textContent = lead.title; $('#hm-dek').textContent = lead.standfirst ? NR.plain(lead.standfirst, 220) : ''; $('#hm-time').textContent = t(lead.published);
-      var im = $('#hm-img'); if (NR.safeUrl(lead.image)) im.innerHTML = '<img src="' + esc(lead.image) + '" alt="" width="1600" height="900">';
+      $('#sg-lead').setAttribute('href', url(lead)); $('#sg-kick').textContent = lead.section || 'News';
+      $('#sg-dek').textContent = lead.standfirst ? NR.plain(lead.standfirst, 220) : ''; $('#sg-time').textContent = t(lead.published);
+      if (first || $('#sg-title').dataset.k !== lead.id) { words($('#sg-title'), lead.title); $('#sg-title').dataset.k = lead.id; }
+      if (NR.safeUrl(lead.image)) $('#sg-img').src = lead.image;
     }
     var rest = all.filter(function (s) { return s !== lead; }), top = rest.slice(0, 4);
-    if (top.length) $('#hm-top').innerHTML = top.map(function (s) { return '<li><a href="' + url(s) + '"><b>' + esc(s.title) + '</b></a><small>' + esc(s.section || 'News') + ' · ' + esc(t(s.published)) + '</small></li>'; }).join('');
-    else if (!lead) $('#hm-top').innerHTML = '<li class="hm-empty"><b>Nothing published yet</b>Have a tip? <a href="contact.html?to=media">Send it to the Media Team</a>.</li>';
-    else if (lead) $('#hm-top').innerHTML = '<li class="hm-empty"><b>More reports soon</b>New stories appear here as they are published.</li>';
-    $('#hm-live').innerHTML = evs.map(function (x) { var ev = x[0].event, p = ev.status === 'paused'; return '<a class="hm-live' + (p ? ' paused' : '') + '" href="live.html' + x[1] + '"><em><i></i>' + (p ? 'Paused' : 'Live') + '</em><b>' + esc(ev.title) + '</b>' + (ev.summary ? '<span>' + esc(NR.plain(ev.summary, 110)) + '</span>' : '') + '</a>'; }).join('');
+    $('#sg-topw').hidden = !top.length;
+    $('#sg-ol').innerHTML = top.map(function (s) { return '<li><a href="' + url(s) + '"><b>' + esc(s.title) + '</b><small>' + esc(s.section || 'News') + ' · ' + esc(t(s.published)) + '</small></a></li>'; }).join('');
+    /* live tile */
+    var ev = (g && g.event && g.event.status !== 'ended') ? g.event : null, ch = '';
+    if (!ev && c && c.event && c.event.status !== 'ended') { ev = c.event; ch = '?ch=cyber'; }
+    var tile = $('#sg-live'); tile.className = 'sg-live sg-spot' + (ev ? (ev.status === 'live' ? ' on' : ' paused') : ''); tile.setAttribute('href', 'live.html' + ch);
+    $('#sg-lst').textContent = ev ? (ev.status === 'live' ? 'On air' : 'Paused') : 'Off air';
+    if (ev) { $('#sg-lt').textContent = ev.title; $('#sg-ld').textContent = ev.summary ? NR.plain(ev.summary, 140) : 'Follow every update as it happens.'; }
+    else { $('#sg-lt').textContent = 'Live coverage'; $('#sg-ld').textContent = 'When something major is developing, our Live News team covers it here as it happens.'; }
+    /* cyber tile */
+    var inc = (cy.incidents || []).slice().sort(function (a, b) { return new Date(b.updated || b.date || 0) - new Date(a.updated || a.date || 0); });
+    var open = inc.filter(function (i) { return NR.incStatus(i) !== 'resolved'; });
+    countUp($('#sg-cn'), open.length);
+    $('#sg-cl').innerHTML = inc.slice(0, 3).map(function (i) { var s = NR.incStatus(i); return '<li class="' + s + '"><span>' + esc(i.name) + '</span><small>' + NR.INC[s].label + '</small></li>'; }).join('');
+    ticker(all, inc);
+    /* sections */
     var used = {}; top.concat(lead ? [lead] : []).forEach(function (s) { used[s.id] = 1; });
     var html = '';
     (SW.sections || []).forEach(function (name) {
-      var l = all.filter(function (s) { return s.section === name && !used[s.id]; }).slice(0, 4);
-      if (!l.length) return;
-      html += '<section class="hm-sec" aria-label="' + esc(name) + '"><div class="hm-sh"><h2>' + esc(name) + '</h2><a href="newsroom.html?section=' + encodeURIComponent(name) + '">More ' + esc(name) + ' →</a></div><div class="hm-cards">' + l.map(card).join('') + '</div></section>';
+      var l = all.filter(function (s) { return s.section === name && !used[s.id]; }).slice(0, 4); if (!l.length) return;
+      html += '<section aria-label="' + esc(name) + '"><h2 class="sg-h"><span>' + esc(name) + '</span><a href="newsroom.html?section=' + encodeURIComponent(name) + '">More ' + esc(name) + ' →</a></h2><div class="sg-cards">' + l.map(card).join('') + '</div></section>';
     });
-    $('#hm-secs').innerHTML = html;
+    $('#sg-secs').innerHTML = html; first = false;
   }
   function go() {
     if (document.hidden) return;
-    Promise.all([NR.live('general'), NR.live('cyber'), NR.stories()]).then(function (r) {
-      var evs = [[r[0], ''], [r[1], '?ch=cyber']].filter(function (x) { return x[0] && x[0].event && x[0].event.status !== 'ended'; });
-      render(r[2], evs);
-    });
+    Promise.all([NR.live('general'), NR.live('cyber'), NR.stories(), NR.cyber()]).then(function (r) { render(r[2], r[0], r[1], r[3]); });
   }
-  go(); setInterval(go, 60000); document.addEventListener('visibilitychange', go);
+  /* cursor spotlight */
+  document.addEventListener('pointermove', function (e) { var el = e.target.closest && e.target.closest('.sg-spot'); if (!el) return; var b = el.getBoundingClientRect(); el.style.setProperty('--mx', (e.clientX - b.left) + 'px'); el.style.setProperty('--my', (e.clientY - b.top) + 'px'); }, { passive: true });
+  go(); setInterval(go, 30000); document.addEventListener('visibilitychange', go);
 })();

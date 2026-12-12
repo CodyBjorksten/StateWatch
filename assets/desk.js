@@ -109,17 +109,47 @@
     window.scrollTo({ top: 0 });
   }
   function renderOverview() {
-    var g = (S.by.general || {}).event, c = (S.by.cyber || {}).event, bk = (S.by.general || {}).breaking || {};
-    function lv(ev, name) { var st = ev && ev.status !== 'ended' ? ev.status : ''; return '<button type="button" class="kpi' + (st === 'live' ? ' hot' : '') + '" data-go="live"><span>' + name + '</span><b>' + (st === 'live' ? 'Live' : st === 'paused' ? 'Paused' : 'Off air') + '</b><small>' + (st ? esc(ev.title) : 'No coverage running') + '</small></button>'; }
+    var g = (S.by.general || {}), c = (S.by.cyber || {}), bk = g.breaking || {};
+    function air(ev, name, ch) {
+      var st = ev && ev.status !== 'ended' ? ev.status : '';
+      return '<button type="button" class="chn' + (st === 'live' ? ' on' : '') + (st === 'paused' ? ' pz' : '') + '" data-go="live" data-chn="' + ch + '"><span class="cn">' + name + '</span><span class="cs"><i></i>' + (st === 'live' ? 'On air' : st === 'paused' ? 'Paused' : 'Off air') + '</span><b>' + (st ? esc(ev.title) : 'No coverage running') + '</b><span class="wv" aria-hidden="true"><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s></span></button>';
+    }
+    var gl = g.event && g.event.status === 'live', cl = c.event && c.event.status === 'live';
+    $('#onair').className = 'onair' + (gl || cl ? ' hot' : '');
+    $('#onair').innerHTML = '<div class="oa-h"><p>' + (gl || cl ? 'You are on air' : 'Newsroom status') + '</p><h2>' + (gl || cl ? 'Live coverage is running' : 'All quiet. Nothing is live.') + '</h2></div><div class="oa-c">' + air(g.event, 'Main coverage', 'general') + air(c.event, 'Cyber coverage', 'cyber') + '</div>';
     var newc = (S.cmts || []).filter(function (x) { return x.status === 'new'; }).length, inc = (S.cyber.incidents || []).filter(function (i) { return i.status !== 'resolved'; }).length;
-    $('#kpis').innerHTML = lv(g, 'Main coverage') + lv(c, 'Cyber coverage') +
+    $('#kpis').innerHTML =
       '<button type="button" class="kpi" data-go="stories"><span>Stories</span><b>' + S.stories.length + '</b><small>published</small></button>' +
       '<button type="button" class="kpi' + (newc ? ' hot' : '') + '" data-go="comments"><span>Comments</span><b>' + newc + '</b><small>awaiting a reply</small></button>' +
-      '<button type="button" class="kpi" data-go="cyber"><span>Cyber tracker</span><b>' + inc + '</b><small>active incidents</small></button>' +
+      '<button type="button" class="kpi" data-go="cyber"><span>Cyber tracker</span><b>' + inc + '</b><small>incidents not resolved</small></button>' +
       '<button type="button" class="kpi' + (bk.active ? ' hot' : '') + '" data-go="breaking"><span>Breaking banner</span><b>' + (bk.active ? 'On' : 'Off') + '</b><small>' + (bk.active ? esc(bk.text) : 'Not showing') + '</small></button>';
-    var l = S.stories.slice().sort(function (a, b) { return new Date(b.published || 0) - new Date(a.published || 0); }).slice(0, 5);
-    $('#ov-stories').innerHTML = l.length ? l.map(function (s) { return '<div class="dpost"><div><b>' + esc(s.title) + '</b><small>' + esc(s.section || 'News') + ' · ' + esc(NR.ago(s.published)) + '</small></div></div>'; }).join('') : '<p class="hint">No stories published yet.</p>';
+    var l = S.stories.slice().sort(function (a, b) { return new Date(b.published || 0) - new Date(a.published || 0); });
+    $('#ov-stories').innerHTML = l.length ? l.slice(0, 4).map(function (s) { return '<div class="dpost"><div><b>' + esc(s.title) + '</b><small>' + esc(s.section || 'News') + ' · ' + esc(NR.ago(s.published)) + '</small></div></div>'; }).join('') : '<p class="hint">No stories published yet.</p>';
+    var f = [];
+    [['general', 'Live'], ['cyber', 'Cyber live']].forEach(function (p) { var d = S.by[p[0]]; ((d && d.posts) || []).slice(-6).forEach(function (x) { f.push({ t: x.time, k: p[1], a: (x.headline || NR.plain(x.body || '', 80)), w: x.author }); }); });
+    S.stories.forEach(function (s) { f.push({ t: s.published, k: 'Story', a: s.title, w: s.author }); });
+    (S.cyber.incidents || []).forEach(function (i) { f.push({ t: i.updated || i.date, k: 'Cyber', a: i.name + ' · ' + (NR.INC[NR.incStatus(i)] || { label: '' }).label }); });
+    (S.cmts || []).slice(0, 8).forEach(function (x) { f.push({ t: x.time, k: 'Comment', a: x.name + ': ' + NR.plain(x.message || '', 70) }); });
+    f = f.filter(function (x) { return x.t; }).sort(function (a, b) { return new Date(b.t) - new Date(a.t); }).slice(0, 10);
+    $('#feed').innerHTML = f.length ? f.map(function (x) { return '<li class="k-' + x.k.toLowerCase().replace(/\s+/g, '') + '"><span class="fk">' + esc(x.k) + '</span><span class="fa">' + esc(x.a) + (x.w ? ' <em>' + esc(x.w) + '</em>' : '') + '</span><time>' + esc(NR.ago(x.t)) + '</time></li>'; }).join('') : '<li class="none">Nothing yet. Activity shows here as your team publishes.</li>';
   }
+  /* toasts */
+  function toast(msg) { var box = $('#toasts'); if (!box) return; var d = document.createElement('div'); d.className = 'toast'; d.textContent = msg; box.appendChild(d); setTimeout(function () { d.classList.add('out'); setTimeout(function () { d.remove(); }, 400); }, 3600); }
+  /* draft autosave: fields are saved while you type and restored if the page is reloaded */
+  var DRAFTS = ['#s-head', '#s-stand', '#s-body', '#p-head', '#p-body', '#ci-name', '#ci-sum'];
+  function draftKey(sel) { return 'sw_draft_' + sel.slice(1); }
+  function drafts(restore) {
+    var n = 0;
+    DRAFTS.forEach(function (sel) {
+      var el = $(sel); if (!el) return;
+      try {
+        if (restore) { var v = localStorage.getItem(draftKey(sel)); if (v && !el.value) { el.value = v; n++; } }
+        else if (el.value) localStorage.setItem(draftKey(sel), el.value); else localStorage.removeItem(draftKey(sel));
+      } catch (e) { }
+    });
+    if (restore && n) toast('Draft restored. Nothing was lost.');
+  }
+  setInterval(function () { if (document.body.classList.contains('dk-on')) drafts(false); }, 1500);
   try { var dd = new Date().toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Australia/Melbourne' }); $('#dk-date').textContent = dd; } catch (e) { }
   setInterval(function () { if (!$('#t-overview').hidden && !document.hidden) renderOverview(); }, 5000);
 
@@ -169,7 +199,7 @@
       S.by.general = liveDefault(r[0].data); S.by.cyber = liveDefault(r[2].data); S.live = S.by[S.ch]; S.stories = (r[1].data && r[1].data.stories) || []; S.cyber = r[3].data && r[3].data.incidents ? r[3].data : { incidents: [] };
       $('#app').hidden = false; $('#connect').hidden = true; $('#out-btn').hidden = false; $('#dk-in').hidden = true; $('#dk-head').hidden = false; $('#dk-nav').hidden = false; $('#dk-search').hidden = false; document.body.classList.add('dk-on');
       $('#me').classList.add('on'); $('#me-name').textContent = who() + (role() ? ' · ' + role() : ''); $('#me-av').textContent = (who().split(/\s+/).map(function (w) { return w[0]; }).join('').slice(0, 2) || '?').toUpperCase();
-      renderLive(); renderStories(); fillBreaking(); renderCyber(); startComments(); openTab('overview');
+      renderLive(); renderStories(); fillBreaking(); renderCyber(); startComments(); drafts(true); openTab('overview');
     }).catch(function (e) { tok = ''; say('#connect-status', e.message === 'Bad credentials' ? 'That token was not accepted.' : e.message, 'err'); });
   }
 
@@ -504,7 +534,7 @@
     if (t.closest('#connect-btn')) { var b0 = t.closest('button'); b0.disabled = true; connect().then(function () { b0.disabled = false; }); return; }
     var tab = t.closest('[data-t]');
     if (tab) { openTab(tab.dataset.t); return; }
-    var go = t.closest('[data-go]'); if (go) { openTab(go.dataset.go); return; }
+    var go = t.closest('[data-go]'); if (go) { openTab(go.dataset.go); if (go.dataset.chn) { var cb = document.querySelector('#t-live [data-ch="' + go.dataset.chn + '"]'); if (cb) cb.click(); } return; }
     var chb = t.closest('[data-ch]'); if (chb) { switchChannel(chb.dataset.ch); return; }
     var st = t.closest('[data-st]');
     if (st) { setStatus(st); return; }
