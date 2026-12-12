@@ -101,12 +101,14 @@
   {
    "name": "Endeavour Group (Dan Murphy's and BWS)",
    "sector": "Retail",
-   "status": "active",
+   "status": "resolved",
    "summary": "Endeavour Group (Dan Murphy's and BWS) has been linked to the current wave of reported cyber incidents affecting Australian organisations.\n\nWhat, if anything, was accessed has not been confirmed. StateWatch will update this entry when Endeavour Group (Dan Murphy's and BWS) or the authorities confirm details.",
    "advice": "- Be cautious of unexpected emails, text messages and calls claiming to be from Endeavour Group (Dan Murphy's and BWS).\n- Do not click links or share passwords, banking details or one-time codes.\n- Use unique passwords and turn on two-factor authentication where you can.\n- Contact Endeavour Group (Dan Murphy's and BWS) directly through its official website or app if you are unsure.",
    "id": "endeavour-group-dan-murphy-s-a-mpsa",
-   "updated": "2026-12-12T02:02:30.000Z",
-   "links": []
+   "updated": "2026-12-12T02:09:56.029Z",
+   "links": [],
+   "date": "2026-12-12T02:09:55.477Z",
+   "affected": ""
   },
   {
    "name": "Chemist Warehouse",
@@ -285,5 +287,5 @@
    ]
   }
  ],
- "updated": "2026-12-12T02:05:30.000Z"
+ "updated": "2026-12-12T02:09:56.029Z"
 }
