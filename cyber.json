@@ -113,12 +113,14 @@
   {
    "name": "Chemist Warehouse",
    "sector": "Retail",
-   "status": "active",
+   "status": "resolved",
    "summary": "Chemist Warehouse has been linked to the current wave of reported cyber incidents affecting Australian organisations.\n\nWhat, if anything, was accessed has not been confirmed. StateWatch will update this entry when Chemist Warehouse or the authorities confirm details.",
    "advice": "- Be cautious of unexpected emails, text messages and calls claiming to be from Chemist Warehouse.\n- Do not click links or share passwords, banking details or one-time codes.\n- Use unique passwords and turn on two-factor authentication where you can.\n- Contact Chemist Warehouse directly through its official website or app if you are unsure.",
    "id": "chemist-warehouse-2sbh",
-   "updated": "2026-12-12T02:02:10.000Z",
-   "links": []
+   "updated": "2026-12-12T02:10:33.038Z",
+   "links": [],
+   "date": "2026-12-12T02:10:18.348Z",
+   "affected": ""
   },
   {
    "name": "David Jones",
@@ -287,5 +289,5 @@
    ]
   }
  ],
- "updated": "2026-12-12T02:09:56.029Z"
+ "updated": "2026-12-12T02:10:33.038Z"
 }
