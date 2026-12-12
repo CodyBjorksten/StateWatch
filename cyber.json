@@ -183,12 +183,14 @@
   {
    "name": "Regis",
    "sector": "Health",
-   "status": "active",
+   "status": "resolved",
    "summary": "Regis has been linked to the current wave of reported cyber incidents affecting Australian organisations.\n\nWhat, if anything, was accessed has not been confirmed. StateWatch will update this entry when Regis or the authorities confirm details.",
    "advice": "- Be cautious of unexpected emails, text messages and calls claiming to be from Regis.\n- Do not click links or share passwords, banking details or one-time codes.\n- Use unique passwords and turn on two-factor authentication where you can.\n- Contact Regis directly through its official website or app if you are unsure.",
    "id": "regis-b8fd",
-   "updated": "2026-12-12T02:00:10.000Z",
-   "links": []
+   "updated": "2026-12-12T02:12:59.402Z",
+   "links": [],
+   "date": "2026-12-12T02:12:58.927Z",
+   "affected": ""
   },
   {
    "name": "Estia",
@@ -305,5 +307,5 @@
    ]
   }
  ],
- "updated": "2026-12-12T02:12:49.785Z"
+ "updated": "2026-12-12T02:12:59.402Z"
 }
