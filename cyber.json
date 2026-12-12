@@ -1,6 +1,244 @@
 {
  "incidents": [
   {
+   "name": "Bunnings",
+   "sector": "Retail",
+   "status": "contained",
+   "affected": "About 70,000 customer and supplier records",
+   "summary": "Wesfarmers, the parent company of Bunnings, reported unauthorised access to about 70,000 customer and supplier records.\n\nThe information involved includes names, email addresses and, in some cases, phone numbers.\n\nThe company has reported the incident as contained.",
+   "advice": "- Be cautious of unexpected emails, text messages and calls claiming to be from Bunnings.\n- Do not click links or share passwords, banking details or one-time codes.\n- Use unique passwords and turn on two-factor authentication where you can.\n- Contact Bunnings directly through its official website or app if you are unsure.",
+   "id": "bunnings-vt82",
+   "updated": "2026-12-12T02:05:30.000Z",
+   "links": []
+  },
+  {
+   "name": "NAB",
+   "sector": "Finance and banking",
+   "status": "resolved",
+   "affected": "Online banking services were disrupted; the bank reports no customer data was compromised",
+   "summary": "NAB was hit by a distributed denial-of-service (DDoS) attack that disrupted its online banking services.\n\nThe bank reported that no customer data was compromised.",
+   "advice": "- Online banking has been restored. If you notice anything unusual on your account, contact NAB directly.\n- NAB will not ask for your password or one-time codes by phone, email or text.\n- Be wary of messages that mention the outage and ask you to click a link.",
+   "id": "nab-3pe4",
+   "updated": "2026-12-12T02:05:10.000Z",
+   "links": []
+  },
+  {
+   "name": "4WD Supacentre",
+   "sector": "Retail",
+   "status": "resolved",
+   "date": "2026-11-30T00:00:00+11:00",
+   "affected": "Customers who paid on the website between 30 November and 9 December",
+   "summary": "4WD Supacentre reported that customer payment details may have been captured between 30 November and 9 December.\n\nThe retailer responded by replacing its website.",
+   "advice": "- If you paid on the 4WD Supacentre website in that period, check your card statements for transactions you do not recognise.\n- Contact your bank or card provider if you are concerned. They can monitor or replace your card.\n- Be alert to scam messages that mention your recent purchase.",
+   "id": "4wd-supacentre-623r",
+   "updated": "2026-12-12T02:04:50.000Z",
+   "links": []
+  },
+  {
+   "name": "Boost Juice",
+   "sector": "Retail",
+   "status": "contained",
+   "affected": "About 15,000 Vibe loyalty program records",
+   "summary": "About 15,000 records from the Boost Juice Vibe loyalty program were accessed through a third-party provider.\n\nThe information includes names, birth dates, contact details, gender and postcodes.\n\nThe incident has been reported as contained, and the situation may still develop.",
+   "advice": "- Be cautious of unexpected emails, text messages and calls claiming to be from Boost Juice.\n- Do not click links or share passwords, banking details or one-time codes.\n- Use unique passwords and turn on two-factor authentication where you can.\n- Contact Boost Juice directly through its official website or app if you are unsure.",
+   "id": "boost-juice-pwvx",
+   "updated": "2026-12-12T02:04:30.000Z",
+   "links": []
+  },
+  {
+   "name": "Queensland Department of Justice",
+   "sector": "Government",
+   "status": "active",
+   "date": "2026-12-09T00:00:00+11:00",
+   "affected": "About 11,700 documents under review across several justice agencies",
+   "summary": "A malicious actor accessed document management sites on Wednesday 9 December 2026, following a voice-phishing scam on Microsoft Teams in which a staff member shared their screen and login details.\n\nQueensland Open Data Minister Steve Minnikin said the incident stemmed from human error rather than a broader system breach.\n\nAbout 11,700 documents are being reviewed across Courts and Tribunals Services (including Beenleigh Magistrates Court), the Office of the Director of Public Prosecutions, the Office of the Public Guardian, Forensic Science Queensland, the Office of Liquor and Gaming Regulation and Corporate Services.\n\nEarly checks have found verdicts and judgments, including from closed and children's courts, as well as at least three victims' names.",
+   "advice": "- Anyone who has had dealings with these agencies should watch for unexpected contact and be cautious about unsolicited calls, emails and messages.\n- Staff and organisations: never share your screen or login details with someone who contacts you unexpectedly, even on a platform like Microsoft Teams. Verify the caller through a known number.",
+   "id": "queensland-department-of-justi-hkmt",
+   "updated": "2026-12-12T02:04:10.000Z",
+   "links": []
+  },
+  {
+   "name": "Queensland Parliament website",
+   "sector": "Government",
+   "status": "contained",
+   "affected": "No data compromised",
+   "summary": "The Queensland Parliament temporarily took its website offline as a precaution after identifying attempted attacks.\n\nThe Parliament reported that the attempts were unsuccessful and that no data was compromised.",
+   "id": "queensland-parliament-website-ye45",
+   "updated": "2026-12-12T02:03:50.000Z",
+   "links": []
+  },
+  {
+   "name": "Queensland Department of Education website",
+   "sector": "Education",
+   "status": "contained",
+   "date": "2026-12-10T00:00:00+11:00",
+   "summary": "The Queensland Department of Education took its website down for maintenance on Thursday 10 December to reduce risk.",
+   "id": "queensland-department-of-educa-jwct",
+   "updated": "2026-12-12T02:03:30.000Z",
+   "links": []
+  },
+  {
+   "name": "Attorney-General's Department",
+   "sector": "Government",
+   "status": "contained",
+   "affected": "A small number of practitioners on the family dispute resolution register (about 2,500 practitioners listed)",
+   "summary": "The Attorney-General's Department confirmed a cyber incident involving unauthorised access to personal information for a small number of practitioners on the family dispute resolution register, which covers about 2,500 practitioners.\n\nThe information includes names, email addresses, phone numbers, addresses and gender.\n\nThe department said the breach has been contained and affected practitioners are being contacted.",
+   "advice": "- Affected practitioners will be contacted by the department.\n- Be cautious about unexpected messages that mention the register or the incident.",
+   "id": "attorney-general-s-department-dg9m",
+   "updated": "2026-12-12T02:03:10.000Z",
+   "links": []
+  },
+  {
+   "name": "Big W",
+   "sector": "Retail",
+   "status": "active",
+   "summary": "Big W has been linked to the current wave of reported cyber incidents affecting Australian organisations.\n\nWhat, if anything, was accessed has not been confirmed. StateWatch will update this entry when Big W or the authorities confirm details.",
+   "advice": "- Be cautious of unexpected emails, text messages and calls claiming to be from Big W.\n- Do not click links or share passwords, banking details or one-time codes.\n- Use unique passwords and turn on two-factor authentication where you can.\n- Contact Big W directly through its official website or app if you are unsure.",
+   "id": "big-w-er87",
+   "updated": "2026-12-12T02:02:50.000Z",
+   "links": []
+  },
+  {
+   "name": "Endeavour Group (Dan Murphy's and BWS)",
+   "sector": "Retail",
+   "status": "active",
+   "summary": "Endeavour Group (Dan Murphy's and BWS) has been linked to the current wave of reported cyber incidents affecting Australian organisations.\n\nWhat, if anything, was accessed has not been confirmed. StateWatch will update this entry when Endeavour Group (Dan Murphy's and BWS) or the authorities confirm details.",
+   "advice": "- Be cautious of unexpected emails, text messages and calls claiming to be from Endeavour Group (Dan Murphy's and BWS).\n- Do not click links or share passwords, banking details or one-time codes.\n- Use unique passwords and turn on two-factor authentication where you can.\n- Contact Endeavour Group (Dan Murphy's and BWS) directly through its official website or app if you are unsure.",
+   "id": "endeavour-group-dan-murphy-s-a-mpsa",
+   "updated": "2026-12-12T02:02:30.000Z",
+   "links": []
+  },
+  {
+   "name": "Chemist Warehouse",
+   "sector": "Retail",
+   "status": "active",
+   "summary": "Chemist Warehouse has been linked to the current wave of reported cyber incidents affecting Australian organisations.\n\nWhat, if anything, was accessed has not been confirmed. StateWatch will update this entry when Chemist Warehouse or the authorities confirm details.",
+   "advice": "- Be cautious of unexpected emails, text messages and calls claiming to be from Chemist Warehouse.\n- Do not click links or share passwords, banking details or one-time codes.\n- Use unique passwords and turn on two-factor authentication where you can.\n- Contact Chemist Warehouse directly through its official website or app if you are unsure.",
+   "id": "chemist-warehouse-2sbh",
+   "updated": "2026-12-12T02:02:10.000Z",
+   "links": []
+  },
+  {
+   "name": "David Jones",
+   "sector": "Retail",
+   "status": "active",
+   "summary": "David Jones has been linked to the current wave of reported cyber incidents affecting Australian organisations.\n\nWhat, if anything, was accessed has not been confirmed. StateWatch will update this entry when David Jones or the authorities confirm details.",
+   "advice": "- Be cautious of unexpected emails, text messages and calls claiming to be from David Jones.\n- Do not click links or share passwords, banking details or one-time codes.\n- Use unique passwords and turn on two-factor authentication where you can.\n- Contact David Jones directly through its official website or app if you are unsure.",
+   "id": "david-jones-23sx",
+   "updated": "2026-12-12T02:01:50.000Z",
+   "links": []
+  },
+  {
+   "name": "DoorDash",
+   "sector": "Technology",
+   "status": "active",
+   "summary": "DoorDash has been linked to the current wave of reported cyber incidents affecting Australian organisations.\n\nWhat, if anything, was accessed has not been confirmed. StateWatch will update this entry when DoorDash or the authorities confirm details.",
+   "advice": "- Be cautious of unexpected emails, text messages and calls claiming to be from DoorDash.\n- Do not click links or share passwords, banking details or one-time codes.\n- Use unique passwords and turn on two-factor authentication where you can.\n- Contact DoorDash directly through its official website or app if you are unsure.",
+   "id": "doordash-7pck",
+   "updated": "2026-12-12T02:01:30.000Z",
+   "links": []
+  },
+  {
+   "name": "Regional Australia Bank",
+   "sector": "Finance and banking",
+   "status": "active",
+   "summary": "Regional Australia Bank has been linked to the current wave of reported cyber incidents affecting Australian organisations.\n\nWhat, if anything, was accessed has not been confirmed. StateWatch will update this entry when Regional Australia Bank or the authorities confirm details.",
+   "advice": "- Be cautious of unexpected emails, text messages and calls claiming to be from Regional Australia Bank.\n- Do not click links or share passwords, banking details or one-time codes.\n- Use unique passwords and turn on two-factor authentication where you can.\n- Contact Regional Australia Bank directly through its official website or app if you are unsure.",
+   "id": "regional-australia-bank-yt4t",
+   "updated": "2026-12-12T02:01:10.000Z",
+   "links": []
+  },
+  {
+   "name": "PetSure",
+   "sector": "Finance and banking",
+   "status": "active",
+   "summary": "PetSure has been linked to the current wave of reported cyber incidents affecting Australian organisations.\n\nWhat, if anything, was accessed has not been confirmed. StateWatch will update this entry when PetSure or the authorities confirm details.",
+   "advice": "- Be cautious of unexpected emails, text messages and calls claiming to be from PetSure.\n- Do not click links or share passwords, banking details or one-time codes.\n- Use unique passwords and turn on two-factor authentication where you can.\n- Contact PetSure directly through its official website or app if you are unsure.",
+   "id": "petsure-afpd",
+   "updated": "2026-12-12T02:00:50.000Z",
+   "links": []
+  },
+  {
+   "name": "Monash IVF",
+   "sector": "Health",
+   "status": "active",
+   "summary": "Monash IVF has been linked to the current wave of reported cyber incidents affecting Australian organisations.\n\nWhat, if anything, was accessed has not been confirmed. StateWatch will update this entry when Monash IVF or the authorities confirm details.",
+   "advice": "- Be cautious of unexpected emails, text messages and calls claiming to be from Monash IVF.\n- Do not click links or share passwords, banking details or one-time codes.\n- Use unique passwords and turn on two-factor authentication where you can.\n- Contact Monash IVF directly through its official website or app if you are unsure.",
+   "id": "monash-ivf-3zqw",
+   "updated": "2026-12-12T02:00:30.000Z",
+   "links": []
+  },
+  {
+   "name": "Regis",
+   "sector": "Health",
+   "status": "active",
+   "summary": "Regis has been linked to the current wave of reported cyber incidents affecting Australian organisations.\n\nWhat, if anything, was accessed has not been confirmed. StateWatch will update this entry when Regis or the authorities confirm details.",
+   "advice": "- Be cautious of unexpected emails, text messages and calls claiming to be from Regis.\n- Do not click links or share passwords, banking details or one-time codes.\n- Use unique passwords and turn on two-factor authentication where you can.\n- Contact Regis directly through its official website or app if you are unsure.",
+   "id": "regis-b8fd",
+   "updated": "2026-12-12T02:00:10.000Z",
+   "links": []
+  },
+  {
+   "name": "Estia",
+   "sector": "Health",
+   "status": "active",
+   "summary": "Estia has been linked to the current wave of reported cyber incidents affecting Australian organisations.\n\nWhat, if anything, was accessed has not been confirmed. StateWatch will update this entry when Estia or the authorities confirm details.",
+   "advice": "- Be cautious of unexpected emails, text messages and calls claiming to be from Estia.\n- Do not click links or share passwords, banking details or one-time codes.\n- Use unique passwords and turn on two-factor authentication where you can.\n- Contact Estia directly through its official website or app if you are unsure.",
+   "id": "estia-ywh9",
+   "updated": "2026-12-12T01:59:50.000Z",
+   "links": []
+  },
+  {
+   "name": "Cabrini",
+   "sector": "Health",
+   "status": "active",
+   "summary": "Cabrini has been linked to the current wave of reported cyber incidents affecting Australian organisations.\n\nWhat, if anything, was accessed has not been confirmed. StateWatch will update this entry when Cabrini or the authorities confirm details.",
+   "advice": "- Be cautious of unexpected emails, text messages and calls claiming to be from Cabrini.\n- Do not click links or share passwords, banking details or one-time codes.\n- Use unique passwords and turn on two-factor authentication where you can.\n- Contact Cabrini directly through its official website or app if you are unsure.",
+   "id": "cabrini-hmyf",
+   "updated": "2026-12-12T01:59:30.000Z",
+   "links": []
+  },
+  {
+   "name": "TFE Hotels (Adina and Hotel Kurrajong)",
+   "sector": "Other",
+   "status": "active",
+   "summary": "TFE Hotels (Adina and Hotel Kurrajong) has been linked to the current wave of reported cyber incidents affecting Australian organisations.\n\nWhat, if anything, was accessed has not been confirmed. StateWatch will update this entry when TFE Hotels (Adina and Hotel Kurrajong) or the authorities confirm details.",
+   "advice": "- Be cautious of unexpected emails, text messages and calls claiming to be from TFE Hotels (Adina and Hotel Kurrajong).\n- Do not click links or share passwords, banking details or one-time codes.\n- Use unique passwords and turn on two-factor authentication where you can.\n- Contact TFE Hotels (Adina and Hotel Kurrajong) directly through its official website or app if you are unsure.",
+   "id": "tfe-hotels-adina-and-hotel-kur-qsba",
+   "updated": "2026-12-12T01:59:10.000Z",
+   "links": []
+  },
+  {
+   "name": "Crown Resorts",
+   "sector": "Other",
+   "status": "active",
+   "summary": "Crown Resorts has been linked to the current wave of reported cyber incidents affecting Australian organisations.\n\nWhat, if anything, was accessed has not been confirmed. StateWatch will update this entry when Crown Resorts or the authorities confirm details.",
+   "advice": "- Be cautious of unexpected emails, text messages and calls claiming to be from Crown Resorts.\n- Do not click links or share passwords, banking details or one-time codes.\n- Use unique passwords and turn on two-factor authentication where you can.\n- Contact Crown Resorts directly through its official website or app if you are unsure.",
+   "id": "crown-resorts-uzq6",
+   "updated": "2026-12-12T01:58:50.000Z",
+   "links": []
+  },
+  {
+   "name": "McPherson's (Manicare and Swisspers)",
+   "sector": "Other",
+   "status": "active",
+   "summary": "McPherson's (Manicare and Swisspers) has been linked to the current wave of reported cyber incidents affecting Australian organisations.\n\nWhat, if anything, was accessed has not been confirmed. StateWatch will update this entry when McPherson's (Manicare and Swisspers) or the authorities confirm details.",
+   "advice": "- Be cautious of unexpected emails, text messages and calls claiming to be from McPherson's (Manicare and Swisspers).\n- Do not click links or share passwords, banking details or one-time codes.\n- Use unique passwords and turn on two-factor authentication where you can.\n- Contact McPherson's (Manicare and Swisspers) directly through its official website or app if you are unsure.",
+   "id": "mcpherson-s-manicare-and-swiss-yga9",
+   "updated": "2026-12-12T01:58:30.000Z",
+   "links": []
+  },
+  {
+   "name": "Megaport",
+   "sector": "Technology",
+   "status": "active",
+   "summary": "Megaport has been linked to the current wave of reported cyber incidents affecting Australian organisations.\n\nWhat, if anything, was accessed has not been confirmed. StateWatch will update this entry when Megaport or the authorities confirm details.",
+   "advice": "- Be cautious of unexpected emails, text messages and calls claiming to be from Megaport.\n- Do not click links or share passwords, banking details or one-time codes.\n- Use unique passwords and turn on two-factor authentication where you can.\n- Contact Megaport directly through its official website or app if you are unsure.",
+   "id": "megaport-ae62",
+   "updated": "2026-12-12T01:58:10.000Z",
+   "links": []
+  },
+  {
    "id": "australia-post-5hg7",
    "updated": "2026-12-10T08:31:37.206Z",
    "name": "Australia Post",
@@ -47,5 +285,5 @@
    ]
   }
  ],
- "updated": "2026-12-10T08:32:38.731Z"
+ "updated": "2026-12-12T02:05:30.000Z"
 }
