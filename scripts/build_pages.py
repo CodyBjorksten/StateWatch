@@ -9,15 +9,15 @@ SECTIONS = [  # slug, stored name, label  (keep in sync with SW.nav in assets/co
  ('emergencies','Emergencies','Emergencies'),('cyber-security','Cyber Security','Cyber Security'),('community','Community','Community'),('analysis','Explainers','Analysis')]
 E = html.escape
 PAGES = ['index','newsroom','story','live','cyber','about','contact']
-items = [('latest','Just In')] + [(s,l) for s,_,l in SECTIONS]
-menu = '<ol class="pm-s">' + ''.join(f'<li style="--i:{i}"><a data-k="{s}" href="{s}"><em>{i+1:02d}</em><span>{E(l)}</span></a></li>' for i,(s,l) in enumerate(items)) + '</ol>'
-more = '<div class="pm-r"><p class="pm-l">More</p><a href="live">Live coverage</a><a href="cyber">Cyber tracker</a><a href="about">About and standards</a><a href="contact?to=media">Send a tip</a><a href="contact">Contact</a></div>'
-dock = '<nav class="dk-links" id="swtabs" aria-label="Main"><a data-k="home" href="./">Home</a><a data-k="latest" href="latest">Just In</a><a data-k="live" href="live">Live</a><a data-k="cyber" href="cyber">Cyber</a><a data-k="about" href="about">About</a></nav>'
-def fl(s, l): return f'<a href="{s}">{E(l)}</a>'
+items = [('newsroom.html','Just In')] + [(s+'/',l) for s,_,l in SECTIONS]
+menu = '<ol class="pm-s">' + ''.join(f'<li style="--i:{i}"><a data-k="{s.rstrip('/').replace('newsroom.html','latest')}" href="{s}"><em>{i+1:02d}</em><span>{E(l)}</span></a></li>' for i,(s,l) in enumerate(items)) + '</ol>'
+more = '<div class="pm-r"><p class="pm-l">More</p><a href="live.html">Live coverage</a><a href="cyber.html">Cyber tracker</a><a href="about.html">About and standards</a><a href="contact.html?to=media">Send a tip</a><a href="contact.html">Contact</a></div>'
+dock = '<nav class="dk-links" id="swtabs" aria-label="Main"><a data-k="home" href="./">Home</a><a data-k="latest" href="newsroom.html">Just In</a><a data-k="live" href="live.html">Live</a><a data-k="cyber" href="cyber.html">Cyber</a><a data-k="about" href="about.html">About</a></nav>'
+def fl(s, l): return f'<a href="{s}/">{E(l)}</a>'
 foot = ('<div class="fcols">'
- '<div><h4>News</h4>' + fl('latest','Just In') + ''.join(fl(s,l) for s,_,l in SECTIONS[:4]) + '</div>'
- '<div><h4>Sections</h4>' + ''.join(fl(s,l) for s,_,l in SECTIONS[4:]) + '<a href="live">Live coverage</a></div>'
- '<div><h4>StateWatch</h4><a href="about">About and standards</a><a href="about#corrections">Corrections</a><a href="cyber">Cyber tracker</a><a href="contact?to=media">Send a tip</a><a href="contact">Contact</a></div>'
+ '<div><h4>News</h4>' + '<a href="newsroom.html">Just In</a>' + ''.join(fl(s,l) for s,_,l in SECTIONS[:4]) + '</div>'
+ '<div><h4>Sections</h4>' + ''.join(fl(s,l) for s,_,l in SECTIONS[4:]) + '<a href="live.html">Live coverage</a></div>'
+ '<div><h4>StateWatch</h4><a href="about.html">About and standards</a><a href="about.html#corrections">Corrections</a><a href="cyber.html">Cyber tracker</a><a href="contact.html?to=media">Send a tip</a><a href="contact.html">Contact</a></div>'
  '<div class="fbrand"><img src="assets/logo.png" alt="StateWatch Victoria" width="189" height="48"><p>Independent. Informed. Accountable.</p><p>Melbourne, Victoria</p></div></div>')
 def fix(t):
     t = re.sub(r'<ol class="pm-s">.*?</ol>', lambda m: menu, t, flags=re.S)
@@ -33,9 +33,13 @@ def make(slug, name, label):
     t = base
     t = t.replace('<title>Newsroom | StateWatch Victoria</title>', f'<title>{E(label)} | StateWatch Victoria</title>')
     t = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{E(label)} news from StateWatch Victoria: independent reporting on Melbourne and Victoria.">', t, count=1)
-    t = t.replace('<script src="assets/config.js"></script>', f'<script>window.SW_PAGE={{slug:"{slug}",name:{name!r}}};</script>\n<script src="assets/config.js"></script>'.replace("'",'"'), 1)
-    t = t.replace('<head>', f'<head>\n<link rel="canonical" href="https://statewatchvictoria.com/{slug}">', 1)
+    t = t.replace('<script src="assets/config.js"></script>', '<script>window.SW_PAGE={slug:"%s",name:"%s"};</script>\n<script src="assets/config.js"></script>' % (slug, name.replace('"','')), 1)
+    t = t.replace('<head>', f'<head>\n<base href="../">\n<link rel="canonical" href="https://statewatchvictoria.com/{slug}/">', 1)
     return t
-for s,n,l in SECTIONS + [('latest','','Just In')]:
-    (ROOT / f'{s}.html').write_text(make(s,n,l))
-print('ok', len(SECTIONS)+1, 'section pages')
+import shutil
+for s,n,l in SECTIONS:
+    d = ROOT / s; d.mkdir(exist_ok=True); (d / 'index.html').write_text(make(s,n,l))
+    old = ROOT / f'{s}.html'
+    if old.exists(): old.unlink()
+if (ROOT/'latest.html').exists(): (ROOT/'latest.html').unlink()
+print('ok', len(SECTIONS), 'section pages')

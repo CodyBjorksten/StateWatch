@@ -8,8 +8,8 @@
   /* ---- current page ---- */
   function slug() { var f = (location.pathname.split('/').pop() || 'index').replace(/\.html$/, '') || 'index'; return f; }
   var f = slug(), page = (window.SW_PAGE && SW_PAGE.slug) || f;
-  var dockKey = ({ index: 'home', latest: 'latest', story: 'latest', newsroom: 'latest', live: 'live', cyber: 'cyber', about: 'about' })[page] || (window.SW_PAGE ? 'latest' : '');
-  Array.prototype.forEach.call(bar.querySelectorAll('.dk-links a'), function (a) { if (a.dataset.k === dockKey && dockKey && !(window.SW_PAGE && page !== 'latest')) a.setAttribute('aria-current', 'page'); });
+  var dockKey = ({ index: 'home', latest: 'latest', story: 'latest', newsroom: 'latest', live: 'live', cyber: 'cyber', about: 'about' })[page] || '';
+  Array.prototype.forEach.call(bar.querySelectorAll('.dk-links a'), function (a) { if (a.dataset.k === dockKey && dockKey && !(window.SW_PAGE)) a.setAttribute('aria-current', 'page'); });
   Array.prototype.forEach.call(document.querySelectorAll('.pm-s a'), function (a) { if (a.dataset.k === page) a.setAttribute('aria-current', 'page'); });
 
   /* ---- menu ---- */
@@ -42,7 +42,7 @@
   }
   function pages() {
     var nav = (window.SW && SW.nav) || [];
-    return [{ t: 'Home', k: 'Page', href: './' }, { t: 'Just In', k: 'Page', href: 'latest' }, { t: 'Live coverage', k: 'Page', href: 'live' }, { t: 'Cyber tracker', k: 'Page', href: 'cyber' }, { t: 'About and standards', k: 'Page', href: 'about' }, { t: 'Send a tip', k: 'Page', href: 'contact?to=media' }, { t: 'Contact', k: 'Page', href: 'contact' }]
+    return [{ t: 'Home', k: 'Page', href: './' }, { t: 'Just In', k: 'Page', href: 'newsroom.html' }, { t: 'Live coverage', k: 'Page', href: 'live.html' }, { t: 'Cyber tracker', k: 'Page', href: 'cyber.html' }, { t: 'About and standards', k: 'Page', href: 'about.html' }, { t: 'Send a tip', k: 'Page', href: 'contact.html?to=media' }, { t: 'Contact', k: 'Page', href: 'contact.html' }]
       .concat(nav.map(function (n) { return { t: n.label, k: 'Section', href: './' + n.slug }; }));
   }
   function draw() {
@@ -78,7 +78,7 @@
       var a = bar.querySelector('.dk-links a[data-k="live"]'); if (!a) return;
       var d = a.querySelector('.dot');
       if (!st) { if (d) d.remove(); } else { if (!d) { d = document.createElement('i'); a.insertBefore(d, a.firstChild); } d.className = 'dot' + (st === 'paused' ? ' paused' : ''); d.title = st === 'paused' ? 'Live coverage paused' : 'Live coverage now'; }
-      a.setAttribute('href', !g && c ? 'live?ch=cyber' : 'live');
+      a.setAttribute('href', !g && c ? 'live.html?ch=cyber' : 'live.html');
     });
   }
   poll(); setInterval(poll, 20000); document.addEventListener('visibilitychange', poll);
