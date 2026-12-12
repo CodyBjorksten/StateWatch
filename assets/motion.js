@@ -7,7 +7,7 @@
   root.classList.add('mo');
 
   /* reveal on scroll (elements already on screen show immediately) */
-  var SEL = '.card, .person, .scard, .tcard, .alert, .sec-head, #live h2, #coverage h2, #contact h2, .tipbox, .corr > div, .quiet, .lhero, .nr-sec > h2, .daycard, .eyebrow, .lede, .hours, .portal, .contact-strip';
+  var SEL = '.hm-card, .hm-sec, .hm-tip, .card, .person, .scard, .tcard, .alert, .sec-head, #live h2, #coverage h2, #contact h2, .tipbox, .corr > div, .quiet, .lhero, .nr-sec > h2, .daycard, .eyebrow, .lede, .hours, .portal, .contact-strip';
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
   }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });

@@ -12,12 +12,15 @@
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/newsroom.css">
 <link rel="stylesheet" href="assets/desk.css">
+<link rel="stylesheet" href="assets/modern.css">
+<script src="assets/modern.js"></script>
 </head>
 <body>
 <div class="dk" id="dk">
 <aside class="dk-side" id="dk-side">
-  <a class="dk-logo" href="index.html" aria-label="StateWatch Victoria home"><img src="assets/logo.png" alt="StateWatch Victoria" width="170" height="50"></a>
+  <a class="dk-logo" href="index.html" aria-label="StateWatch Victoria home"><img src="assets/logo.png" alt="StateWatch Victoria" width="197" height="50"></a>
   <p class="dk-label">Newsroom Desk</p>
+  <button type="button" class="dk-search" id="dk-search" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search the Desk</span><kbd>⌘K</kbd></button>
   <nav class="dk-nav" id="dk-nav" aria-label="Desk sections" hidden>
     <button type="button" data-t="overview" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Overview</span></button>
     <button type="button" data-t="live" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.5"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.5 4.5a10.6 10.6 0 0 0 0 15M19.5 4.5a10.6 10.6 0 0 1 0 15"/></svg><span>Live coverage</span></button>
@@ -29,6 +32,7 @@
   </nav>
   <div class="dk-foot">
     <span class="me" id="me"><span class="av" id="me-av"></span><span id="me-name"></span></span>
+    <button type="button" class="swtheme dk-theme" id="dk-theme" aria-label="Toggle dark mode"></button>
     <a class="dk-link" href="newsroom.html" target="_blank" rel="noopener">View public site ↗</a>
     <button class="dk-link lk" id="out-btn" type="button" hidden>Disconnect</button>
   </div>
@@ -182,6 +186,8 @@
   </div>
 </main>
 </div>
+
+<dialog class="pal" id="pal" aria-label="Search the Desk"><input id="pal-q" class="pal-q" type="search" placeholder="Jump to a section or action…" autocomplete="off"><ul id="pal-l" class="pal-l" role="listbox"></ul><p class="pal-h"><kbd>↑</kbd><kbd>↓</kbd> to move <kbd>Enter</kbd> to open <kbd>Esc</kbd> to close</p></dialog>
 
 <dialog class="guide" id="guide" aria-labelledby="guide-h">
   <div class="gh"><h2 id="guide-h">Formatting guide</h2><button class="btn line sm" id="guide-x" type="button">Close</button></div>

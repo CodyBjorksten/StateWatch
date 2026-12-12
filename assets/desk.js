@@ -123,6 +123,36 @@
   try { var dd = new Date().toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Australia/Melbourne' }); $('#dk-date').textContent = dd; } catch (e) { }
   setInterval(function () { if (!$('#t-overview').hidden && !document.hidden) renderOverview(); }, 5000);
 
+  /* ---------------- command palette (Ctrl/Cmd + K) ---------------- */
+  var pal = $('#pal'), palQ = $('#pal-q'), palL = $('#pal-l'), palSel = 0, palItems = [];
+  function palActions() {
+    var a = Object.keys(TABS).map(function (k) { return { t: TABS[k][0], s: 'Go to section', f: function () { openTab(k); } }; });
+    a.push({ t: 'Write a new story', s: 'Stories', f: function () { openTab('stories'); setTimeout(function () { $('#s-head').focus(); }, 60); } });
+    a.push({ t: 'Post a live update', s: 'Live coverage', f: function () { openTab('live'); setTimeout(function () { var c = $('#p-body'); if (c && !$('#composer').hidden) c.focus(); }, 60); } });
+    a.push({ t: 'Open the formatting guide', s: 'Help', f: function () { $('#open-guide').click(); } });
+    a.push({ t: 'Toggle dark mode', s: 'Appearance', f: function () { $('#dk-theme').click(); } });
+    a.push({ t: 'View the public site', s: 'Opens in a new tab', f: function () { window.open('index.html', '_blank'); } });
+    return a;
+  }
+  function palRender() {
+    var q = palQ.value.trim().toLowerCase();
+    palItems = palActions().filter(function (x) { return !q || (x.t + ' ' + x.s).toLowerCase().indexOf(q) > -1; });
+    palSel = Math.min(palSel, Math.max(0, palItems.length - 1));
+    palL.innerHTML = palItems.length ? palItems.map(function (x, i) { return '<li role="option" data-i="' + i + '" aria-selected="' + (i === palSel) + '"><b>' + esc(x.t) + '</b><small>' + esc(x.s) + '</small></li>'; }).join('') : '<li class="none">Nothing matches.</li>';
+  }
+  function palOpen() { if (!document.body.classList.contains('dk-on')) return; palQ.value = ''; palSel = 0; palRender(); if (!pal.open) pal.showModal(); palQ.focus(); }
+  function palRun(i) { var x = palItems[i]; if (!x) return; pal.close(); x.f(); }
+  document.addEventListener('keydown', function (e) { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); pal.open ? pal.close() : palOpen(); } });
+  palQ.addEventListener('input', function () { palSel = 0; palRender(); });
+  palQ.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown') { e.preventDefault(); palSel = Math.min(palItems.length - 1, palSel + 1); palRender(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); palSel = Math.max(0, palSel - 1); palRender(); }
+    else if (e.key === 'Enter') { e.preventDefault(); palRun(palSel); }
+  });
+  palL.addEventListener('click', function (e) { var li = e.target.closest('[data-i]'); if (li) palRun(+li.dataset.i); });
+  pal.addEventListener('click', function (e) { if (e.target === pal) pal.close(); });
+  $('#dk-search').addEventListener('click', palOpen);
+
   /* ---------------- connect ---------------- */
   function connect() {
     tok = ($('#token').value || '').trim();
@@ -137,7 +167,7 @@
       return Promise.all([readFile('live.json'), readFile('stories.json'), readFile('live-cyber.json'), readFile('cyber.json')]);
     }).then(function (r) {
       S.by.general = liveDefault(r[0].data); S.by.cyber = liveDefault(r[2].data); S.live = S.by[S.ch]; S.stories = (r[1].data && r[1].data.stories) || []; S.cyber = r[3].data && r[3].data.incidents ? r[3].data : { incidents: [] };
-      $('#app').hidden = false; $('#connect').hidden = true; $('#out-btn').hidden = false; $('#dk-in').hidden = true; $('#dk-head').hidden = false; $('#dk-nav').hidden = false; document.body.classList.add('dk-on');
+      $('#app').hidden = false; $('#connect').hidden = true; $('#out-btn').hidden = false; $('#dk-in').hidden = true; $('#dk-head').hidden = false; $('#dk-nav').hidden = false; $('#dk-search').hidden = false; document.body.classList.add('dk-on');
       $('#me').classList.add('on'); $('#me-name').textContent = who() + (role() ? ' · ' + role() : ''); $('#me-av').textContent = (who().split(/\s+/).map(function (w) { return w[0]; }).join('').slice(0, 2) || '?').toUpperCase();
       renderLive(); renderStories(); fillBreaking(); renderCyber(); startComments(); openTab('overview');
     }).catch(function (e) { tok = ''; say('#connect-status', e.message === 'Bad credentials' ? 'That token was not accepted.' : e.message, 'err'); });

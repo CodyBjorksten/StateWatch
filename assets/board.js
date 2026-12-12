@@ -16,6 +16,7 @@
     }
     var rest = all.filter(function (s) { return s !== lead; }), top = rest.slice(0, 4);
     if (top.length) $('#hm-top').innerHTML = top.map(function (s) { return '<li><a href="' + url(s) + '"><b>' + esc(s.title) + '</b></a><small>' + esc(s.section || 'News') + ' · ' + esc(t(s.published)) + '</small></li>'; }).join('');
+    else if (!lead) $('#hm-top').innerHTML = '<li class="hm-empty"><b>Nothing published yet</b>Have a tip? <a href="contact.html?to=media">Send it to the Media Team</a>.</li>';
     else if (lead) $('#hm-top').innerHTML = '<li class="hm-empty"><b>More reports soon</b>New stories appear here as they are published.</li>';
     $('#hm-live').innerHTML = evs.map(function (x) { var ev = x[0].event, p = ev.status === 'paused'; return '<a class="hm-live' + (p ? ' paused' : '') + '" href="live.html' + x[1] + '"><em><i></i>' + (p ? 'Paused' : 'Live') + '</em><b>' + esc(ev.title) + '</b>' + (ev.summary ? '<span>' + esc(NR.plain(ev.summary, 110)) + '</span>' : '') + '</a>'; }).join('');
     var used = {}; top.concat(lead ? [lead] : []).forEach(function (s) { used[s.id] = 1; });
