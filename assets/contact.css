@@ -42,3 +42,6 @@
 .cdone svg { width:56px; height:56px; color:#0f8a6a; } .cdone h2 { margin:10px 0 8px; } .cdone p { color:var(--muted); max-width:30em; margin:0 auto 22px; }
 @media (max-width:860px) { .ct-card { grid-template-columns:minmax(0,1fr); } .ct-side { padding:26px 22px; } .ct-main { padding:26px 22px; } .ct-hours { margin-top:0; } }
 @media (max-width:560px) { .ct { padding-block:26px 56px; } .row2c { grid-template-columns:minmax(0,1fr); gap:0; } }
+
+.ct-note { display:flex; gap:12px; align-items:flex-start; margin:0 0 20px; padding:14px 16px; border-radius:12px; background:rgba(255,106,31,.1); border:1px solid rgba(255,106,31,.35); color:var(--ink); font-size:.92rem; line-height:1.5; }
+.ct-note svg { width:20px; height:20px; flex:none; margin-top:2px; color:#e0560e; }

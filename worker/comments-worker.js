@@ -64,6 +64,8 @@ export default {
         const dept = TEAMS[b.dept]; if (!dept) return json({ error: 'Choose which team your message is for.' }, 400, h);
         const name = clean(b.name, 80), email = clean(b.email, 120), subject = clean(b.subject, 120), message = clean(b.message, 3000);
         if (!name || !subject || message.length < 10 || !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/.test(email)) return json({ error: 'Please fill in every field with valid details.' }, 400, h);
+        // Solicitations are dropped silently (the sender sees success, nobody is emailed).
+        if (/\b(seo|backlinks?|guest post|link building|rank(ing)? (#?1|first)|web design (services|quote)|lead generation|grow your (business|traffic)|marketing services|crypto|casino|forex|buy followers|cheap (traffic|leads))\b/i.test(subject + ' ' + message) || (message.match(/https?:\/\//g) || []).length > 3) return json({ ok: true }, 200, h);
         const ip = req.headers.get('CF-Connecting-IP') || 'x', rl = 'cl:' + ip;
         if (await env.COMMENTS.get(rl)) return json({ error: 'Please wait a minute before sending another message.' }, 429, h);
         await env.COMMENTS.put(rl, '1', { expirationTtl: 60 });
