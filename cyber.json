@@ -149,12 +149,14 @@
   {
    "name": "Regional Australia Bank",
    "sector": "Finance and banking",
-   "status": "active",
+   "status": "contained",
    "summary": "Regional Australia Bank has been linked to the current wave of reported cyber incidents affecting Australian organisations.\n\nWhat, if anything, was accessed has not been confirmed. StateWatch will update this entry when Regional Australia Bank or the authorities confirm details.",
    "advice": "- Be cautious of unexpected emails, text messages and calls claiming to be from Regional Australia Bank.\n- Do not click links or share passwords, banking details or one-time codes.\n- Use unique passwords and turn on two-factor authentication where you can.\n- Contact Regional Australia Bank directly through its official website or app if you are unsure.",
    "id": "regional-australia-bank-yt4t",
-   "updated": "2026-12-12T02:01:10.000Z",
-   "links": []
+   "updated": "2026-12-12T02:11:59.929Z",
+   "links": [],
+   "date": "2026-12-12T02:11:59.420Z",
+   "affected": ""
   },
   {
    "name": "PetSure",
@@ -297,5 +299,5 @@
    ]
   }
  ],
- "updated": "2026-12-12T02:11:32.427Z"
+ "updated": "2026-12-12T02:11:59.929Z"
 }
