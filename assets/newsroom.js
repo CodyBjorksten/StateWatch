@@ -6,7 +6,7 @@
   var S = { stories: [], section: PG ? PG.name : 'all', shown: 9, live: null };
   var params = new URLSearchParams(location.search);
   if (params.get('live')) { location.replace('live.html?id=' + encodeURIComponent(params.get('live'))); return; }
-  var legacy = params.get('section'); if (legacy && !PG) { var nv = SW.secBy(legacy); if (nv) { location.replace('/' + nv.slug); return; } }
+  var legacy = params.get('section'); if (legacy && !PG) { var nv = SW.secBy(legacy); if (nv) { location.replace(nv.slug); return; } }
   NR.mountBar($('#nr-bar'));
   if (window.SW_PAGE && !PG) { $('.mast h1').textContent = 'Just In'; $('.mast .row > div:last-child p').textContent = 'The latest reports and live coverage from the StateWatch Media Team.'; }
   if (PG) {
@@ -62,7 +62,7 @@
     $('#top-root').innerHTML = sCard(feat[0], true) + (feat.length > 1 ? '<div class="stack">' + feat.slice(1).map(function (s) { return sCard(s); }).join('') + '</div>' : '');
     $('#more-root').innerHTML = more.map(function (s) { return '<li><a href="story.html?id=' + encodeURIComponent(s.id) + '">' + esc(s.title) + '</a><small>' + esc(SW.secLabel(s.section)) + ' · ' + esc(NR.ago(s.published)) + '</small></li>'; }).join('');
     var secs = []; all.forEach(function (s) { if (s.section && secs.indexOf(s.section) < 0) secs.push(s.section); });
-    $('#filters').innerHTML = ['all'].concat(secs).map(function (s) { return '<a class="pillbtn" href="' + (s === 'all' ? '/latest' : SW.secUrl(s)) + '" aria-pressed="' + (S.section === s) + '">' + (s === 'all' ? 'All' : esc(SW.secLabel(s))) + '</a>'; }).join('');
+    $('#filters').innerHTML = ['all'].concat(secs).map(function (s) { return '<a class="pillbtn" href="' + (s === 'all' ? 'latest' : SW.secUrl(s)) + '" aria-pressed="' + (S.section === s) + '">' + (s === 'all' ? 'All' : esc(SW.secLabel(s))) + '</a>'; }).join('');
     var list = all.filter(function (s) { return S.section === 'all' || s.section === S.section; });
     $('#latest-root').innerHTML = list.length ? '<div class="grid3">' + list.slice(0, S.shown).map(function (s) { return sCard(s); }).join('') + '</div>' : '<div class="empty">No reports in ' + esc(PG ? SW.secLabel(PG.name) : 'this section') + ' yet.</div>';
     $('#more-btn').hidden = list.length <= S.shown;

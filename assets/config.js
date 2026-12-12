@@ -32,4 +32,4 @@ SW.nav = [
 ];
 SW.secBy = function (v) { var k = String(v || '').toLowerCase(); for (var i = 0; i < SW.nav.length; i++) { var n = SW.nav[i]; if (n.slug === k || n.name.toLowerCase() === k || n.label.toLowerCase() === k) return n; } return null; };
 SW.secLabel = function (name) { var n = SW.secBy(name); return n ? n.label : (name || 'News'); };
-SW.secUrl = function (name) { var n = SW.secBy(name); return n ? '/' + n.slug : '/latest'; };
+SW.secUrl = function (name) { var n = SW.secBy(name); return n ? n.slug : 'latest'; };

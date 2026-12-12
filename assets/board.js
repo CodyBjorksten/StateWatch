@@ -16,8 +16,8 @@
 
   /* signals */
   function signals(g, c, cy) {
-    var ev = g && g.event && g.event.status !== 'ended' ? g.event : null, href = '/live';
-    if (!ev && c && c.event && c.event.status !== 'ended') { ev = c.event; href = '/live?ch=cyber'; }
+    var ev = g && g.event && g.event.status !== 'ended' ? g.event : null, href = 'live';
+    if (!ev && c && c.event && c.event.status !== 'ended') { ev = c.event; href = 'live?ch=cyber'; }
     var chip = $('#px-live'); chip.href = href; chip.classList.toggle('on', !!ev && ev.status === 'live');
     chip.querySelector('b').textContent = ev ? (ev.status === 'live' ? 'On air' : 'Paused') : 'Off air';
     var open = (cy.incidents || []).filter(function (i) { return NR.incStatus(i) !== 'resolved'; }).length;

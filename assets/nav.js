@@ -42,8 +42,8 @@
   }
   function pages() {
     var nav = (window.SW && SW.nav) || [];
-    return [{ t: 'Home', k: 'Page', href: '/' }, { t: 'Just In', k: 'Page', href: '/latest' }, { t: 'Live coverage', k: 'Page', href: '/live' }, { t: 'Cyber tracker', k: 'Page', href: '/cyber' }, { t: 'About and standards', k: 'Page', href: '/about' }, { t: 'Send a tip', k: 'Page', href: '/contact?to=media' }, { t: 'Contact', k: 'Page', href: '/contact' }]
-      .concat(nav.map(function (n) { return { t: n.label, k: 'Section', href: '/' + n.slug }; }));
+    return [{ t: 'Home', k: 'Page', href: './' }, { t: 'Just In', k: 'Page', href: 'latest' }, { t: 'Live coverage', k: 'Page', href: 'live' }, { t: 'Cyber tracker', k: 'Page', href: 'cyber' }, { t: 'About and standards', k: 'Page', href: 'about' }, { t: 'Send a tip', k: 'Page', href: 'contact?to=media' }, { t: 'Contact', k: 'Page', href: 'contact' }]
+      .concat(nav.map(function (n) { return { t: n.label, k: 'Section', href: './' + n.slug }; }));
   }
   function draw() {
     var s = q.value.trim().toLowerCase(), all = pages();
@@ -78,7 +78,7 @@
       var a = bar.querySelector('.dk-links a[data-k="live"]'); if (!a) return;
       var d = a.querySelector('.dot');
       if (!st) { if (d) d.remove(); } else { if (!d) { d = document.createElement('i'); a.insertBefore(d, a.firstChild); } d.className = 'dot' + (st === 'paused' ? ' paused' : ''); d.title = st === 'paused' ? 'Live coverage paused' : 'Live coverage now'; }
-      a.setAttribute('href', !g && c ? '/live?ch=cyber' : '/live');
+      a.setAttribute('href', !g && c ? 'live?ch=cyber' : 'live');
     });
   }
   poll(); setInterval(poll, 20000); document.addEventListener('visibilitychange', poll);
