@@ -63,6 +63,17 @@
          .replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<em>$2</em>');
     return t.replace(/\u0001(\d+)\u0002/g, function (m, i) { return keep[+i]; });
   }
+  /* inline photos and videos:  ![Caption](https://...jpg)   and   !video[Caption](https://youtube/vimeo/or .mp4 link) */
+  function mediaHtml(kind, cap, url) {
+    var c = cap ? '<figcaption>' + inline(cap) + '</figcaption>' : '', u = esc(url), m;
+    if (kind === 'img') return '<figure class="media"><img src="' + u + '" alt="' + esc(cap || '') + '" loading="lazy">' + c + '</figure>';
+    if ((m = /^https:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:[^#\s]*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/i.exec(url)))
+      return '<figure class="media"><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/' + m[1] + '" title="' + esc(cap || 'Video') + '" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' + c + '</figure>';
+    if ((m = /^https:\/\/(?:www\.)?vimeo\.com\/(?:video\/)?(\d+)/i.exec(url)))
+      return '<figure class="media"><div class="vid"><iframe src="https://player.vimeo.com/video/' + m[1] + '" title="' + esc(cap || 'Video') + '" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div>' + c + '</figure>';
+    if (/\.(mp4|webm|mov|m4v|ogv)(\?[^\s]*)?$/i.test(url)) return '<figure class="media"><video controls preload="metadata" playsinline src="' + u + '"></video>' + c + '</figure>';
+    return '<p><a href="' + u + '" target="_blank" rel="noopener nofollow">' + esc(cap || 'Watch the video') + '</a></p>';
+  }
   var CALLOUT = { info: 'Info', warning: 'Warning', alert: 'Alert', success: 'Confirmed' };
   NR.md = function (text) {
     var lines = String(text || '').replace(/\r/g, '').split('\n'), out = [], i = 0, para = [];
@@ -75,6 +86,8 @@
         i++; flush(); out.push('<pre><code>' + esc(code.join('\n')) + '</code></pre>'); continue;
       }
       if (/^\s*$/.test(l)) { flush(); i++; continue; }
+      if ((m = /^!\[([^\]\n]*)\]\((https:\/\/[^\s)]+)\)\s*$/.exec(l))) { flush(); out.push(mediaHtml('img', m[1], m[2])); i++; continue; }
+      if ((m = /^!video(?:\[([^\]\n]*)\])?\((https:\/\/[^\s)]+)\)\s*$/i.exec(l))) { flush(); out.push(mediaHtml('video', m[1], m[2])); i++; continue; }
       if ((m = /^>>>\s?(.*)$/.exec(l))) {                        // quote to the end of the post
         flush(); var rest = [m[1]]; i++; while (i < lines.length && !/^\s*<<<\s*$/.test(lines[i])) rest.push(lines[i++]);
         if (i < lines.length) i++;                                // skip the closing <<<
@@ -110,7 +123,7 @@
     }
   };
   NR.plain = function (text, n) {
-    var t = String(text || '').replace(/```[\s\S]*?```/g, ' ').replace(/\[([^\]]+)\]\(https:[^)]*\)/g, '$1')
+    var t = String(text || '').replace(/```[\s\S]*?```/g, ' ').replace(/^\s*!(?:video)?(?:\[[^\]\n]*\])?\(https:[^)]*\)\s*$/gim, ' ').replace(/\[([^\]]+)\]\(https:[^)]*\)/g, '$1')
       .replace(/^\s*(?:>>>|>|#{1,3}|-#|!(?:info|warning|alert|success)|[-*]\s+(?:\[[ xX]\]\s+)?|\d+[.)])\s*/gm, '')
       .replace(/\*\*|__|~~|==|\|\||`/g, '').replace(/(^|[^*])\*([^*]+)\*/g, '$1$2').replace(/^\s*(-{3,}|\*{3,})\s*$/gm, ' ').replace(/\s+/g, ' ').trim();
     return t.length > n ? t.slice(0, n - 1).trim() + '…' : t;

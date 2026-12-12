@@ -96,6 +96,27 @@
       });
     });
   }
+  function uploadVideo(file) {
+    return new Promise(function (res, rej) {
+      if (file.size > 25 * 1024 * 1024) return rej(new Error('That video is over 25 MB. Upload it to YouTube or Vimeo and paste the link instead.'));
+      var ext = (/\.(mp4|webm|mov|m4v)$/i.exec(file.name) || [0, 'mp4'])[1].toLowerCase(), fr = new FileReader();
+      fr.onload = function () { var name = 'media/' + uid() + '.' + ext; api('PUT', '/repos/' + SW.repo + '/contents/' + name, { message: 'Add video', content: fr.result.split(',')[1], branch: SW.newsBranch }).then(function () { res('https://raw.githubusercontent.com/' + SW.repo + '/' + SW.newsBranch + '/' + name); }, rej); };
+      fr.onerror = function () { rej(new Error('Could not read that video file.')); }; fr.readAsDataURL(file);
+    });
+  }
+  function pickFile(accept) { return new Promise(function (res) { var i = document.createElement('input'); i.type = 'file'; i.accept = accept; i.onchange = function () { res(i.files[0] || null); }; i.click(); }); }
+  function putMedia(t, kind) {
+    var a = t.selectionStart, b = t.selectionEnd;
+    function ins(url, cap) { var line = (kind === 'video' ? '!video[' : '![') + (cap || '').replace(/[\[\]\n]/g, ' ') + '](' + url + ')'; t.focus(); t.setSelectionRange(a, b); insertBlock(t, line); t.dispatchEvent(new Event('input', { bubbles: true })); }
+    function ask(url) { var cap = window.prompt('Caption (optional). For photos you can add the credit, e.g. "Crowds at Flinders Street. Photo: Jane Smith"', ''); ins(url, cap || ''); }
+    var link = kind === 'video' ? window.prompt('Paste a YouTube, Vimeo or direct video link (https://).\nLeave blank to upload a video file (max 25 MB).', '') : '';
+    if (link === null) return;
+    if (link) { if (!/^https:\/\//i.test(link.trim())) { alert('Links must start with https://'); return; } ask(link.trim()); return; }
+    pickFile(kind === 'video' ? 'video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov,.m4v' : 'image/*').then(function (f) {
+      if (!f) return; toast('Uploading ' + (kind === 'video' ? 'video' : 'photo') + '…');
+      return (kind === 'video' ? uploadVideo(f) : upload(f)).then(function (url) { toast('Uploaded'); ask(url); });
+    }).catch(function (e) { alert(e.message || 'Upload failed.'); });
+  }
   function showImg(sel, url) { $(sel).innerHTML = url ? '<img src="' + esc(url) + '" alt=""><button class="btn line sm" type="button" data-rmimg="' + sel + '">Remove photo</button>' : ''; }
 
   /* ---------------- tabs and overview ---------------- */
@@ -442,6 +463,8 @@
 
   /* ---------------- formatting editor ---------------- */
   var GUIDE = [
+    ['Photos and videos', [
+      ['![Crowds at Flinders Street. Photo: Jane Smith](https://example.com/photo.jpg)', 'A photo with a caption. Use the Photo button in the toolbar to upload one.'], ['!video[Press conference](https://www.youtube.com/watch?v=dQw4w9WgXcQ)', 'A YouTube or Vimeo link shows a video player. Direct .mp4 links and uploaded clips work too.']]],
     ['Text style', [
       ['**bold**', ''], ['*italic*', ''], ['__underline__', ''], ['~~strikethrough~~', ''], ['==highlight==', 'Marks a key phrase.'], ['`code`', 'For names, codes or file paths.'], ['||spoiler||', 'Hidden until the reader clicks it.']]],
     ['Quotes', [
@@ -491,6 +514,7 @@
     heading: function (t) { togglePrefix(t, '## '); }, bullets: function (t) { togglePrefix(t, '- '); },
     numbers: function (t) { prefixLines(t, function (ls) { var all = ls.every(function (l) { return /^\d+\.\s/.test(l); }); return ls.map(function (l, i) { return all ? l.replace(/^\d+\.\s/, '') : (i + 1) + '. ' + l; }); }); },
     check: function (t) { togglePrefix(t, '- [ ] '); }, rule: function (t) { insertBlock(t, '---'); },
+    image: function (t) { putMedia(t, 'image'); }, video: function (t) { putMedia(t, 'video'); },
     link: function (t) {
       var a = t.selectionStart, b = t.selectionEnd, sel = t.value.slice(a, b), url = window.prompt('Link address (must start with https://)', 'https://');
       if (!url) return; if (!/^https:\/\//i.test(url)) { alert('Links must start with https://'); return; }
@@ -499,7 +523,7 @@
   };
   var BAR = [['bold', '<b>B</b>', 'Bold (Ctrl+B)'], ['italic', '<i>I</i>', 'Italic (Ctrl+I)'], ['underline', '<u>U</u>', 'Underline (Ctrl+U)'], ['strike', '<s>S</s>', 'Strikethrough'], ['mark', 'Hl', 'Highlight'], 0,
     ['quote', '❝', 'Quote: > text'], ['bquote', '❞❞', 'Multi-line quote: >>>'], ['heading', 'H', 'Heading'], ['bullets', '•', 'Bullet list'], ['numbers', '1.', 'Numbered list'], ['check', '☑', 'Checklist'], 0,
-    ['link', 'Link', 'Insert link (Ctrl+K)'], ['code', '&lt;/&gt;', 'Code'], ['spoiler', '▒', 'Spoiler'], ['rule', '—', 'Divider']];
+    ['link', 'Link', 'Insert link (Ctrl+K)'], ['image', 'Photo', 'Insert a photo in the story'], ['video', 'Video', 'Insert a video (YouTube, Vimeo or upload)'], ['code', '&lt;/&gt;', 'Code'], ['spoiler', '▒', 'Spoiler'], ['rule', '—', 'Divider']];
   function mountEditor(ta) {
     if (ta.dataset.ed) return; ta.dataset.ed = '1';
     var box = document.createElement('div'); box.className = 'ed';
