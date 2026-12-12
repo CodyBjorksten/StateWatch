@@ -199,12 +199,14 @@
   {
    "name": "Cabrini",
    "sector": "Health",
-   "status": "active",
+   "status": "resolved",
    "summary": "Cabrini has been linked to the current wave of reported cyber incidents affecting Australian organisations.\n\nWhat, if anything, was accessed has not been confirmed. StateWatch will update this entry when Cabrini or the authorities confirm details.",
    "advice": "- Be cautious of unexpected emails, text messages and calls claiming to be from Cabrini.\n- Do not click links or share passwords, banking details or one-time codes.\n- Use unique passwords and turn on two-factor authentication where you can.\n- Contact Cabrini directly through its official website or app if you are unsure.",
    "id": "cabrini-hmyf",
-   "updated": "2026-12-12T01:59:30.000Z",
-   "links": []
+   "updated": "2026-12-12T02:11:18.275Z",
+   "links": [],
+   "date": "2026-12-12T02:11:17.762Z",
+   "affected": ""
   },
   {
    "name": "TFE Hotels (Adina and Hotel Kurrajong)",
@@ -293,5 +295,5 @@
    ]
   }
  ],
- "updated": "2026-12-12T02:11:06.674Z"
+ "updated": "2026-12-12T02:11:18.275Z"
 }
