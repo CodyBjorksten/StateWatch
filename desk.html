@@ -160,6 +160,14 @@
           <label class="f">Featured<select class="in" id="s-feat"><option value="0">No</option><option value="1">Yes, show in Top stories</option></select></label>
         </div>
         <label class="f">Story<textarea class="in" id="s-body" data-editor style="min-height:280px"></textarea></label>
+        <div class="mediabox" id="s-media">
+          <div class="mb-head"><b>Photos and videos in the story</b><span>Add them here, then press <em>Insert</em> to place each one where your cursor is in the story.</span></div>
+          <div class="two">
+            <label class="f">Upload photos or videos<input class="in" id="m-file" type="file" multiple accept="image/*,video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov"></label>
+            <label class="f">Or add a video link (YouTube, Vimeo or .mp4)<span class="mb-link"><input class="in" id="m-link" placeholder="https://"><button class="btn line sm" id="m-addlink" type="button">Add</button></span></label>
+          </div>
+          <div class="mlist" id="m-list"></div>
+        </div>
         <div class="two">
           <label class="f">Main photo or video (optional)<input class="in" id="s-file" type="file" accept="image/*,video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov"></label>
           <label class="f">Photo credit and source<input class="in" id="s-credit"></label>

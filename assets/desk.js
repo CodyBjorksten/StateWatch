@@ -117,6 +117,34 @@
       return (kind === 'video' ? uploadVideo(f) : upload(f)).then(function (url) { toast('Uploaded'); ask(url); });
     }).catch(function (e) { alert(e.message || 'Upload failed.'); });
   }
+
+  /* ---------------- story media panel (upload, caption, insert) ---------------- */
+  S.media = [];
+  function ytId(u) { var m = /^https:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:[^#\s]*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/i.exec(u || ''); return m ? m[1] : ''; }
+  function renderMedia() {
+    var box = $('#m-list'); if (!box) return;
+    box.innerHTML = S.media.map(function (m, i) {
+      var th = m.busy ? '<div class="mth ph">Uploading…</div>' : m.kind === 'image' ? '<div class="mth"><img src="' + esc(m.url) + '" alt=""></div>' : (ytId(m.url) ? '<div class="mth"><img src="https://i.ytimg.com/vi/' + ytId(m.url) + '/mqdefault.jpg" alt=""><i>▶</i></div>' : '<div class="mth ph">▶ Video</div>');
+      return '<div class="mitem' + (m.busy ? ' busy' : '') + '">' + th + '<div class="mbody"><input class="in" data-mcap="' + i + '" value="' + esc(m.cap || '') + '" placeholder="Caption (optional). For photos add the credit, e.g. Photo: Jane Smith"' + (m.busy ? ' disabled' : '') + '><div class="mbtn"><button type="button" class="btn primary sm" data-minsert="' + i + '"' + (m.busy ? ' disabled' : '') + '>' + (m.used ? 'Insert again' : 'Insert in story') + '</button><button type="button" class="btn line sm" data-mrm="' + i + '">Remove</button>' + (m.used ? '<span class="mdone">Inserted ✓</span>' : '') + '</div></div></div>';
+    }).join('');
+  }
+  function addMedia(files) {
+    Array.prototype.forEach.call(files, function (f) {
+      var vid = /^video\//.test(f.type) || /\.(mp4|webm|mov|m4v)$/i.test(f.name), m = { kind: vid ? 'video' : 'image', url: '', cap: '', busy: true };
+      S.media.push(m); renderMedia();
+      (vid ? uploadVideo(f) : upload(f)).then(function (u) { m.url = u; m.busy = false; renderMedia(); toast('Uploaded'); }, function (e) { S.media.splice(S.media.indexOf(m), 1); renderMedia(); alert(e.message || 'Upload failed.'); });
+    });
+  }
+  document.addEventListener('change', function (e) { if (e.target.id === 'm-file') { addMedia(e.target.files); e.target.value = ''; } });
+  document.addEventListener('input', function (e) { var c = e.target.dataset && e.target.dataset.mcap; if (c != null && S.media[+c]) S.media[+c].cap = e.target.value; });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('#m-addlink, [data-minsert], [data-mrm]'); if (!b) return;
+    if (b.id === 'm-addlink') { var u = $('#m-link').value.trim(); if (!/^https:\/\//i.test(u)) { alert('Links must start with https://'); return; } S.media.push({ kind: 'video', url: u, cap: '' }); $('#m-link').value = ''; renderMedia(); return; }
+    if (b.dataset.mrm != null) { S.media.splice(+b.dataset.mrm, 1); renderMedia(); return; }
+    var m = S.media[+b.dataset.minsert]; if (!m || !m.url) return; var ta = $('#s-body');
+    var line = (m.kind === 'video' ? '!video[' : '![') + (m.cap || '').replace(/[\[\]\n]/g, ' ') + '](' + m.url + ')';
+    insertBlock(ta, line + '\n'); m.used = true; fire('#s-body'); renderMedia(); toast('Inserted in the story at your cursor');
+  });
   function showImg(sel, url) { $(sel).innerHTML = url ? '<img src="' + esc(url) + '" alt=""><button class="btn line sm" type="button" data-rmimg="' + sel + '">Remove photo</button>' : ''; }
 
   /* ---------------- tabs and overview ---------------- */
@@ -307,7 +335,7 @@
     return { title: $('#s-head').value.trim(), standfirst: $('#s-stand').value.trim(), section: $('#s-sec').value, tags: $('#s-tags').value.split(',').map(function (t) { return t.trim(); }).filter(Boolean).slice(0, 8), body: $('#s-body').value.trim(), featured: $('#s-feat').value === '1', credit: $('#s-own').checked ? '' : $('#s-credit').value.trim(), ownPhoto: $('#s-own').checked };
   }
   function resetStory() {
-    S.editStory = null; S.sImg = ''; ['#s-head', '#s-stand', '#s-tags', '#s-body', '#s-credit', '#s-corrtext'].forEach(function (s) { $(s).value = ''; }); $('#s-file').value = ''; $('#s-vlink').value = ''; $('#s-feat').value = '0'; $('#s-own').checked = false; $('#s-credit').disabled = false;
+    S.editStory = null; S.sImg = ''; ['#s-head', '#s-stand', '#s-tags', '#s-body', '#s-credit', '#s-corrtext'].forEach(function (s) { $(s).value = ''; }); $('#s-file').value = ''; $('#s-vlink').value = ''; S.media = []; renderMedia(); $('#s-feat').value = '0'; $('#s-own').checked = false; $('#s-credit').disabled = false;
     showImg('#s-imgprev', ''); fire('#s-body'); $('#s-title').textContent = 'New story'; $('#s-pub').textContent = 'Publish story'; $('#s-new').hidden = true; $('#s-corr').hidden = true; $('#s-preview').hidden = true; ls('sw_draft_story', '');
   }
   function publishStory() {
@@ -466,7 +494,7 @@
   /* ---------------- formatting editor ---------------- */
   var GUIDE = [
     ['Photos and videos', [
-      ['![Crowds at Flinders Street. Photo: Jane Smith](https://example.com/photo.jpg)', 'A photo with a caption. Use the Photo button in the toolbar to upload one.'], ['!video[Press conference](https://www.youtube.com/watch?v=dQw4w9WgXcQ)', 'A YouTube or Vimeo link shows a video player. Direct .mp4 links and uploaded clips work too.']]],
+      ['No typing needed', 'Use the "Photos and videos in the story" box under the editor: upload a photo or video, add a caption, then press Insert. The toolbar Photo and Video buttons do the same at your cursor.']]],
     ['Text style', [
       ['**bold**', ''], ['*italic*', ''], ['__underline__', ''], ['~~strikethrough~~', ''], ['==highlight==', 'Marks a key phrase.'], ['`code`', 'For names, codes or file paths.'], ['||spoiler||', 'Hidden until the reader clicks it.']]],
     ['Quotes', [
