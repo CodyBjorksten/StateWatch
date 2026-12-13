@@ -209,3 +209,16 @@ dialog.pal::backdrop { background:rgba(6,12,22,.55); backdrop-filter:blur(4px); 
 .mitem.busy { opacity:.7; } .mth { position:relative; width:120px; aspect-ratio:16/10; border-radius:10px; overflow:hidden; background:#000; display:grid; place-items:center; color:#fff; font-size:.8rem; } .mth img { width:100%; height:100%; object-fit:cover; } .mth i { position:absolute; font-style:normal; font-size:1.4rem; text-shadow:0 2px 8px rgba(0,0,0,.6); } .mth.ph { background:rgba(127,127,127,.25); color:inherit; }
 .mbody { display:grid; gap:8px; min-width:0; } .mbtn { display:flex; gap:8px; align-items:center; flex-wrap:wrap; } .mdone { color:#1f9d55; font-size:.85rem; font-weight:600; }
 @media (max-width:640px) { .mitem { grid-template-columns:1fr; } .mth { width:100%; } }
+/* story editor: numbered steps */
+.sthead { margin-bottom:18px; } .sthead h2 { margin-bottom:4px; } .sthead .sub { margin:0; }
+.sgrid { display:grid; grid-template-columns:minmax(0,1.7fr) minmax(300px,1fr); gap:20px; align-items:start; }
+.scol { display:grid; gap:20px; min-width:0; } .scol.side { position:sticky; top:84px; }
+.step { border:1px solid var(--line); border-radius:18px; padding:20px; background:rgba(127,127,127,.04); min-width:0; }
+.step > h3 { display:flex; align-items:center; gap:10px; margin:0 0 16px; font:700 1.02rem/1.2 var(--font-display); color:var(--ink); }
+.step > h3 i { flex:none; width:26px; height:26px; border-radius:50%; display:grid; place-items:center; background:var(--ember,#ff6a1f); color:#14100a; font:700 .8rem/1 var(--font-display); font-style:normal; }
+.step > h3 small { margin-left:auto; font:500 .76rem/1 var(--font-body); color:var(--muted); text-transform:uppercase; letter-spacing:.08em; }
+.step label.f:last-child, .step .two:last-child, .step .three:last-child { margin-bottom:0; }
+.step .two, .step .three { grid-template-columns:1fr; gap:0; } .step .three { grid-template-columns:1fr 1fr; gap:0 14px; } .step .three label:first-child { grid-column:1 / -1; }
+.step .mediabox { border:0; padding:0; margin:0; background:none; } .step .mb-head { margin-bottom:12px; }
+.pubstep .row-btn { display:grid; gap:10px; } .pubstep .row-btn .btn { width:100%; justify-content:center; } .pubstep .row-btn .status { min-height:1.2em; }
+@media (max-width:1100px) { .sgrid { grid-template-columns:1fr; } .scol.side { position:static; } .step .three { grid-template-columns:1fr; } }
