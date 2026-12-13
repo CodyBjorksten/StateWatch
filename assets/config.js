@@ -14,13 +14,14 @@ window.SW = {
      Paste its address here, e.g. 'https://statewatch-comments.yourname.workers.dev'. Leave empty until then:
      the "Ask a question" box falls back to an email to the Media Team. */
   commentsApi: 'https://statewatch-comments.codycontact2.workers.dev',
-  sections: ['Melbourne', 'Victoria', 'Crime & Courts', 'Politics & Government', 'Transport', 'Business & Cost of Living', 'Emergencies', 'Cyber Security', 'Community', 'Explainers']
+  sections: ['Melbourne', 'Victoria', 'Australia Wide', 'Crime & Courts', 'Politics & Government', 'Transport', 'Business & Cost of Living', 'Emergencies', 'Cyber Security', 'Community', 'Explainers']
 };
 
 /* Public section pages. `name` is the value stored on stories (the Desk uses it); `label` is what readers see; `slug` is the clean address (/community, /business, ...). */
 SW.nav = [
   { slug: 'melbourne',      name: 'Melbourne',                 label: 'Melbourne' },
   { slug: 'victoria',       name: 'Victoria',                  label: 'Victoria' },
+  { slug: 'australia',      name: 'Australia Wide',            label: 'Australia' },
   { slug: 'politics',       name: 'Politics & Government',     label: 'Politics' },
   { slug: 'business',       name: 'Business & Cost of Living', label: 'Business' },
   { slug: 'transport',      name: 'Transport',                 label: 'Transport' },

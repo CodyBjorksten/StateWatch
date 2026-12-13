@@ -4,7 +4,7 @@ Run from the repo root:  python3 scripts/build_pages.py   (then commit the resul
 import re, html, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SECTIONS = [  # slug, stored name, label  (keep in sync with SW.nav in assets/config.js)
- ('melbourne','Melbourne','Melbourne'),('victoria','Victoria','Victoria'),('politics','Politics & Government','Politics'),
+ ('melbourne','Melbourne','Melbourne'),('victoria','Victoria','Victoria'),('australia','Australia Wide','Australia'),('politics','Politics & Government','Politics'),
  ('business','Business & Cost of Living','Business'),('transport','Transport','Transport'),('justice','Crime & Courts','Crime & Justice'),
  ('emergencies','Emergencies','Emergencies'),('cyber-security','Cyber Security','Cyber Security'),('community','Community','Community'),('analysis','Explainers','Analysis')]
 E = html.escape
