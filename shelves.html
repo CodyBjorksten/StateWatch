@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<script src="assets/maint.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Seen empty or low shelves at Woolworths? Tell StateWatch Victoria what you saw. Takes about two minutes. Contact details are optional.">
+<title>Empty shelves survey | StateWatch Victoria</title>
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b1626">
+<meta property="og:site_name" content="StateWatch Victoria">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Seen empty shelves at Woolworths? Tell us what you saw">
+<meta property="og:description" content="A two-minute reader survey from StateWatch Victoria. Contact details are optional.">
+<meta property="og:image" content="https://statewatchvictoria.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&family=Source+Serif+4:wght@600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/nav.css">
+<link rel="stylesheet" href="assets/newsroom.css">
+<link rel="stylesheet" href="assets/survey.css">
+<link rel="stylesheet" href="assets/modern.css">
+<link rel="stylesheet" href="assets/pulse.css">
+<script src="assets/modern.js"></script>
+</head>
+<body>
+<div id="nr-bar" hidden></div>
+<header class="dock" id="swnav">
+  <a class="dk-brand" href="./" aria-label="StateWatch Victoria home"><img src="assets/icon-192.png" alt="" width="34" height="34"><span>State<b>Watch</b></span></a>
+  <nav class="dk-links" id="swtabs" aria-label="Main"><a data-k="home" href="./">Home</a><a data-k="latest" href="newsroom.html">Just In</a><a data-k="live" href="live.html">Live</a><a data-k="cyber" href="cyber.html">Cyber</a><a data-k="about" href="about.html">About</a></nav>
+  <button type="button" class="dk-btn dk-find" id="dk-find" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><kbd>⌘K</kbd></button>
+  <button type="button" class="swtheme dk-btn" id="dk-theme" aria-label="Toggle dark mode"></button>
+  <button type="button" class="dk-menu" id="dk-menu" aria-expanded="false" aria-controls="pmenu"><span>Menu</span><i></i></button>
+</header>
+<div class="pmenu" id="pmenu" role="dialog" aria-label="Menu" hidden>
+  <div class="pm-in">
+    <p class="pm-l">Sections</p>
+    <ol class="pm-s"><li style="--i:0"><a data-k="latest" href="newsroom.html"><em>01</em><span>Just In</span></a></li><li style="--i:1"><a data-k="melbourne" href="melbourne/"><em>02</em><span>Melbourne</span></a></li><li style="--i:2"><a data-k="victoria" href="victoria/"><em>03</em><span>Victoria</span></a></li><li style="--i:3"><a data-k="australia" href="australia/"><em>04</em><span>Australia</span></a></li><li style="--i:4"><a data-k="politics" href="politics/"><em>05</em><span>Politics</span></a></li><li style="--i:5"><a data-k="business" href="business/"><em>06</em><span>Business</span></a></li><li style="--i:6"><a data-k="transport" href="transport/"><em>07</em><span>Transport</span></a></li><li style="--i:7"><a data-k="justice" href="justice/"><em>08</em><span>Crime &amp; Justice</span></a></li><li style="--i:8"><a data-k="emergencies" href="emergencies/"><em>09</em><span>Emergencies</span></a></li><li style="--i:9"><a data-k="cyber-security" href="cyber-security/"><em>10</em><span>Cyber Security</span></a></li><li style="--i:10"><a data-k="community" href="community/"><em>11</em><span>Community</span></a></li><li style="--i:11"><a data-k="analysis" href="analysis/"><em>12</em><span>Analysis</span></a></li></ol>
+    <div class="pm-r"><p class="pm-l">More</p><a href="live.html">Live coverage</a><a href="cyber.html">Cyber tracker</a><a href="about.html">About and standards</a><a href="contact.html?to=media">Send a tip</a><a href="contact.html">Contact</a></div>
+  </div>
+</div>
+<main id="main">
+<div class="inner sv">
+  <header class="sv-head">
+    <p class="eyebrow">Reader survey · About 2 minutes</p>
+    <h1>Seen empty shelves at Woolworths?</h1>
+    <p>Tell us what you saw in store. Your answers help us report what is really happening, and nothing here is published with your name or contact details unless you say so.</p>
+  </header>
+  <div class="sv-card" id="sv-card">
+    <ol class="sv-steps" id="sv-steps" aria-label="Progress"><li class="on"><i>1</i><span>Your visit</span></li><li><i>2</i><span>The shelves</span></li><li><i>3</i><span>What you noticed</span></li><li><i>4</i><span>Stay in touch</span></li></ol>
+    <div class="sv-bar" aria-hidden="true"><i id="sv-fill"></i></div>
+    <form id="sv-form" novalidate autocomplete="off">
+      <div class="hp" aria-hidden="true"><label>Website<input type="text" id="sv-web" tabindex="-1" autocomplete="off"></label></div>
+
+      <section class="sv-step on" data-step="1" aria-labelledby="s1h">
+        <h2 id="s1h">Where and when did you visit?</h2>
+        <label class="f">Which Woolworths store? <em>Required</em>
+          <input class="in" id="sv-store" maxlength="120" placeholder="e.g. Woolworths Epping, or the suburb" required>
+          <small class="err" id="e-store" hidden>Please tell us which store.</small></label>
+        <div class="two">
+          <label class="f">Date of your visit
+            <input class="in" id="sv-when" type="date"></label>
+          <fieldset class="f"><legend>Time of day</legend><div class="chips"><label class="chip"><input type="radio" name="tod" value="morning"><span>Morning</span></label><label class="chip"><input type="radio" name="tod" value="afternoon"><span>Afternoon</span></label><label class="chip"><input type="radio" name="tod" value="evening"><span>Evening</span></label><label class="chip"><input type="radio" name="tod" value="night"><span>Late night</span></label></div></fieldset>
+        </div>
+      </section>
+
+      <section class="sv-step" data-step="2" aria-labelledby="s2h" hidden>
+        <h2 id="s2h">What did the shelves look like?</h2>
+        <fieldset class="f"><legend>Overall <em>Required</em></legend>
+          <div class="levels" id="sv-levels"></div>
+          <small class="err" id="e-level" hidden>Please choose the option closest to what you saw.</small></fieldset>
+        <fieldset class="f"><legend>Which areas were low or empty? <span class="opt">Pick all that apply</span></legend>
+          <div class="chips"><label class="chip"><input type="checkbox" name="items" value="produce"><span>Fruit and veg</span></label><label class="chip"><input type="checkbox" name="items" value="meat"><span>Meat and seafood</span></label><label class="chip"><input type="checkbox" name="items" value="dairy"><span>Dairy and eggs</span></label><label class="chip"><input type="checkbox" name="items" value="bread"><span>Bread and bakery</span></label><label class="chip"><input type="checkbox" name="items" value="paper"><span>Toilet paper and paper goods</span></label><label class="chip"><input type="checkbox" name="items" value="pantry"><span>Pantry and canned</span></label><label class="chip"><input type="checkbox" name="items" value="frozen"><span>Frozen</span></label><label class="chip"><input type="checkbox" name="items" value="health"><span>Health and pharmacy</span></label><label class="chip"><input type="checkbox" name="items" value="baby"><span>Baby</span></label><label class="chip"><input type="checkbox" name="items" value="pet"><span>Pet food</span></label><label class="chip"><input type="checkbox" name="items" value="cleaning"><span>Cleaning</span></label><label class="chip"><input type="checkbox" name="items" value="other"><span>Something else</span></label></div>
+          <input class="in" id="sv-itemsOther" maxlength="100" placeholder="What else?" hidden></fieldset>
+        <fieldset class="f"><legend>Were there limits on how much you could buy?</legend><div class="chips"><label class="chip"><input type="radio" name="limits" value="yes"><span>Yes</span></label><label class="chip"><input type="radio" name="limits" value="no"><span>No</span></label><label class="chip"><input type="radio" name="limits" value="unsure"><span>Not sure</span></label></div></fieldset>
+        <fieldset class="f"><legend>Could you buy what you came for?</legend><div class="chips"><label class="chip"><input type="radio" name="bought" value="yes"><span>Yes, everything</span></label><label class="chip"><input type="radio" name="bought" value="partly"><span>Some of it</span></label><label class="chip"><input type="radio" name="bought" value="no"><span>No</span></label></div></fieldset>
+      </section>
+
+      <section class="sv-step" data-step="3" aria-labelledby="s3h" hidden>
+        <h2 id="s3h">What else did you notice?</h2>
+        <fieldset class="f"><legend>Did you see other shoppers stocking up more than usual?</legend><div class="chips"><label class="chip"><input type="radio" name="panic" value="yes"><span>Yes</span></label><label class="chip"><input type="radio" name="panic" value="no"><span>No</span></label><label class="chip"><input type="radio" name="panic" value="unsure"><span>Not sure</span></label></div></fieldset>
+        <fieldset class="f"><legend>Did you notice the same elsewhere? <span class="opt">Pick all that apply</span></legend><div class="chips"><label class="chip"><input type="checkbox" name="others" value="coles"><span>Coles</span></label><label class="chip"><input type="checkbox" name="others" value="aldi"><span>Aldi</span></label><label class="chip"><input type="checkbox" name="others" value="iga"><span>IGA</span></label><label class="chip"><input type="checkbox" name="others" value="online"><span>Online orders</span></label><label class="chip"><input type="checkbox" name="others" value="other"><span>Another shop</span></label><label class="chip"><input type="checkbox" name="others" value="none"><span>No, only Woolworths</span></label></div></fieldset>
+        <label class="f">Did staff say why? <span class="opt">Optional</span>
+          <textarea class="in" id="sv-staff" rows="2" maxlength="400" placeholder="Only what you were told. Please don't guess."></textarea></label>
+        <label class="f">Anything else you would like us to know? <span class="opt">Optional</span>
+          <textarea class="in" id="sv-comments" rows="4" maxlength="1500" placeholder="Tell us in your own words."></textarea><small class="cnt"><span id="sv-cnt">0</span> / 1500</small></label>
+        <label class="tick"><input type="checkbox" id="sv-quote"><span>We may quote my comments in a story <b>without</b> my name.</span></label>
+      </section>
+
+      <section class="sv-step" data-step="4" aria-labelledby="s4h" hidden>
+        <h2 id="s4h">Want to talk to us? <span class="opt">Optional</span></h2>
+        <p class="lead2">We would like to hear more from some people. If you are happy to be contacted for a short follow-up interview, leave your details. You can skip this and send your answers anonymously.</p>
+        <label class="tick big"><input type="checkbox" id="sv-contact"><span>Yes, you can contact me for a follow-up interview.</span></label>
+        <div class="sv-contact" id="sv-contact-box" hidden>
+          <label class="f">Your name <input class="in" id="sv-name" maxlength="80" autocomplete="name"></label>
+          <div class="two"><label class="f">Email <input class="in" id="sv-email" type="email" maxlength="120" autocomplete="email"></label>
+          <label class="f">Phone <input class="in" id="sv-phone" type="tel" maxlength="30" autocomplete="tel"></label></div>
+          <small class="err" id="e-contact" hidden>Please add an email address or a phone number so we can reach you.</small>
+          <label class="f">Best time to reach you <span class="opt">Optional</span><input class="in" id="sv-best" maxlength="80" placeholder="e.g. weekday evenings"></label>
+        </div>
+        <p class="hint">Your contact details are only seen by StateWatch staff, are used only to arrange an interview, and are never published. Reply to ask us to delete your answers at any time: media@statewatchvictoria.com.</p>
+      </section>
+
+      <p class="status" id="sv-status" role="status"></p>
+      <div class="sv-nav"><button type="button" class="btn line" id="sv-back" hidden>Back</button><span class="sp"></span><button type="button" class="btn primary" id="sv-next">Next</button><button type="submit" class="btn primary" id="sv-send" hidden>Send my answers</button></div>
+    </form>
+  </div>
+  <div class="sv-done" id="sv-done" hidden tabindex="-1">
+    <div class="tick-anim" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l8 8 15-17"/></svg></div>
+    <h2>Thank you.</h2>
+    <p id="sv-done-t">Your answers have been sent to the StateWatch Victoria newsroom.</p>
+    <p class="hint">Responses are reader-submitted and are checked before anything is reported.</p>
+    <div class="sv-cta"><button class="btn primary" id="sv-share" type="button">Copy the survey link</button><a class="btn line" href="newsroom.html">Read the latest news</a></div>
+  </div>
+</div>
+</main>
+<footer class="sfoot">
+  <div class="inner">
+    <div class="fcols"><div><h4>News</h4><a href="newsroom.html">Just In</a><a href="melbourne/">Melbourne</a><a href="victoria/">Victoria</a><a href="australia/">Australia</a><a href="politics/">Politics</a></div><div><h4>Sections</h4><a href="business/">Business</a><a href="transport/">Transport</a><a href="justice/">Crime &amp; Justice</a><a href="emergencies/">Emergencies</a><a href="cyber-security/">Cyber Security</a><a href="community/">Community</a><a href="analysis/">Analysis</a><a href="live.html">Live coverage</a></div><div><h4>StateWatch</h4><a href="about.html">About and standards</a><a href="about.html#corrections">Corrections</a><a href="cyber.html">Cyber tracker</a><a href="contact.html?to=media">Send a tip</a><a href="contact.html">Contact</a></div><div class="fbrand"><img src="assets/logo.png" alt="StateWatch Victoria" width="189" height="48"><p>Independent. Informed. Accountable.</p><p>Melbourne, Victoria</p></div></div>
+    <p class="fine">StateWatch Victoria is an independent Melbourne news outlet. Our reporting standards and how to make a complaint are on our <a href="about.html">About page</a>. In an emergency call 000.</p>
+  </div>
+</footer>
+<script src="assets/config.js"></script>
+<script src="assets/nr.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/motion.js" defer></script>
+<script src="assets/track.js" defer></script>
+<script src="assets/survey.js"></script>
+<script>NR.mountBar(document.getElementById("nr-bar"));</script>
+</body>
+</html>

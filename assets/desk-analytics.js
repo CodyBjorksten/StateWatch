@@ -6,7 +6,7 @@
   var panel = $('#t-analytics'); if (!panel) return;
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var fmt = new Intl.NumberFormat('en-AU'), TOK = 'sw_an_tok', range = 14, timer = null, data = null, busy = false;
-  var EV = { search: 'Opened search', menu_open: 'Opened the menu', copy_link: 'Copied a story link', contact_sent: 'Sent a contact message' };
+  var EV = { search: 'Opened search', menu_open: 'Opened the menu', copy_link: 'Copied a story link', contact_sent: 'Sent a contact message', survey_sent: 'Completed the shelves survey' };
   var names; try { names = new Intl.DisplayNames(['en-AU'], { type: 'region' }); } catch (e) { names = null; }
 
   function token() { try { var j = JSON.parse(sessionStorage.getItem(TOK) || 'null'); return j && j.exp > Date.now() ? j.tok : ''; } catch (e) { return ''; } }

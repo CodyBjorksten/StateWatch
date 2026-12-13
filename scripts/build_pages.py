@@ -8,7 +8,7 @@ SECTIONS = [  # slug, stored name, label  (keep in sync with SW.nav in assets/co
  ('business','Business & Cost of Living','Business'),('transport','Transport','Transport'),('justice','Crime & Courts','Crime & Justice'),
  ('emergencies','Emergencies','Emergencies'),('cyber-security','Cyber Security','Cyber Security'),('community','Community','Community'),('analysis','Explainers','Analysis')]
 E = html.escape
-PAGES = ['index','newsroom','story','live','cyber','about','contact']
+PAGES = ['shelves','index','newsroom','story','live','cyber','about','contact']
 items = [('newsroom.html','Just In')] + [(s+'/',l) for s,_,l in SECTIONS]
 menu = '<ol class="pm-s">' + ''.join(f'<li style="--i:{i}"><a data-k="{s.rstrip('/').replace('newsroom.html','latest')}" href="{s}"><em>{i+1:02d}</em><span>{E(l)}</span></a></li>' for i,(s,l) in enumerate(items)) + '</ol>'
 more = '<div class="pm-r"><p class="pm-l">More</p><a href="live.html">Live coverage</a><a href="cyber.html">Cyber tracker</a><a href="about.html">About and standards</a><a href="contact.html?to=media">Send a tip</a><a href="contact.html">Contact</a></div>'

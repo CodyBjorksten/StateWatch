@@ -121,6 +121,44 @@ async function statsData(url, env, h) {
   return json({ generated: new Date().toISOString(), tz: TZ, comments, days: out.reverse() }, 200, h);
 }
 
+/* ------------------------------------------------------------------------------------------
+   Reader surveys. Responses are stored privately in KV ("s:<id>") for a year and are only readable by staff
+   (STAFF_KEY) in the Desk. Contact details are saved only when the person ticks the box to be contacted.
+   ------------------------------------------------------------------------------------------ */
+const SURVEY = {
+  level: ['full', 'some', 'many', 'bare'], limits: ['yes', 'no', 'unsure'], bought: ['yes', 'partly', 'no'], panic: ['yes', 'no', 'unsure'],
+  items: ['produce', 'meat', 'dairy', 'bread', 'paper', 'pantry', 'frozen', 'health', 'baby', 'pet', 'cleaning', 'other'],
+  others: ['coles', 'aldi', 'iga', 'online', 'other', 'none'],
+};
+const pick = (v, list) => (list.includes(v) ? v : '');
+const pickMany = (v, list) => (Array.isArray(v) ? [...new Set(v.map(String).filter(x => list.includes(x)))] : []);
+async function saveSurvey(req, env, h) {
+  const origin = req.headers.get('Origin') || '', allow = (env.ALLOW_ORIGIN || '').split(',').map(s => s.trim()).filter(Boolean);
+  if (allow.length && !allow.includes(origin)) return json({ error: 'forbidden' }, 403, h);
+  let b; try { b = await req.json(); } catch (e) { return json({ error: 'bad request' }, 400, h); }
+  if (b.website) return json({ ok: true }, 200, h);                                   // honeypot: pretend success
+  const store = clean(b.store, 120), level = pick(b.level, SURVEY.level);
+  if (!store || !level) return json({ error: 'Please tell us the store and what the shelves looked like.' }, 400, h);
+  const ip = req.headers.get('CF-Connecting-IP') || 'x', rk = 'sv:' + (await sha256('sv|' + ip)).slice(0, 16);
+  if (await env.COMMENTS.get(rk)) return json({ error: 'Please wait a minute before sending another response.' }, 429, h);
+  await env.COMMENTS.put(rk, '1', { expirationTtl: 60 });
+  const wantContact = b.contactOk === true, time = new Date().toISOString(), id = time.replace(/\D/g, '') + Math.random().toString(36).slice(2, 6);
+  const rec = {
+    id, time, status: 'new', survey: 'shelves', store, when: clean(b.when, 10), tod: clean(b.tod, 20), level,
+    items: pickMany(b.items, SURVEY.items), itemsOther: clean(b.itemsOther, 100), limits: pick(b.limits, SURVEY.limits), staffSaid: clean(b.staffSaid, 400),
+    bought: pick(b.bought, SURVEY.bought), panic: pick(b.panic, SURVEY.panic), others: pickMany(b.others, SURVEY.others), comments: clean(b.comments, 1500), quote: b.quote === true,
+    contactOk: wantContact, name: wantContact ? clean(b.name, 80) : '', email: wantContact ? clean(b.email, 120) : '', phone: wantContact ? clean(b.phone, 30) : '', best: wantContact ? clean(b.best, 80) : '', note: '',
+  };
+  if (wantContact && !rec.email && !rec.phone) return json({ error: 'To be contacted, add an email address or a phone number.' }, 400, h);
+  await env.COMMENTS.put('s:' + id, JSON.stringify(rec), { expirationTtl: 365 * DAY });
+  return json({ ok: true }, 200, h);
+}
+async function listSurvey(env, h) {
+  const out = []; let cursor;
+  do { const r = await env.COMMENTS.list({ prefix: 's:', cursor }); const vals = await Promise.all(r.keys.map(k => env.COMMENTS.get(k.name))); vals.forEach(v => { try { if (v) out.push(JSON.parse(v)); } catch (e) { } }); cursor = r.list_complete ? null : r.cursor; } while (cursor && out.length < 2000);
+  out.sort((a, b) => (b.time < a.time ? -1 : 1)); return json({ responses: out }, 200, h);
+}
+
 export default {
   async fetch(req, env) {
     const h = cors(env, req), url = new URL(req.url), path = url.pathname.replace(/\/+$/, '') || '/';
@@ -129,6 +167,7 @@ export default {
       if (path === '/hit' && req.method === 'POST') { try { await recordHit(req, env); } catch (e) { } return new Response(null, { status: 204, headers: h }); }
       if (path === '/stats/login' && req.method === 'POST') return statsLogin(req, env, h);
       if (path === '/stats' && req.method === 'GET') { if (!(await statsAuthed(req, env))) return json({ error: 'unauthorised' }, 401, h); return statsData(url, env, h); }
+      if (path === '/survey' && req.method === 'POST') return saveSurvey(req, env, h);
       if (path === '/submit' && req.method === 'POST') {
         const origin = req.headers.get('Origin') || '';
         const allow = (env.ALLOW_ORIGIN || '').split(',').map(s => s.trim()).filter(Boolean);
@@ -175,6 +214,14 @@ export default {
         return json({ ok: true }, 200, h);
       }
       if (!isStaff(req, env)) return json({ error: 'unauthorised' }, 401, h);
+      if (path === '/survey/list' && req.method === 'GET') return listSurvey(env, h);
+      if ((path === '/survey/update' || path === '/survey/delete') && req.method === 'POST') {
+        const b = await req.json(), id = clean(b.id, 60); if (!/^[0-9a-z]+$/.test(id)) return json({ error: 'bad id' }, 400, h);
+        const key = 's:' + id, v = await env.COMMENTS.get(key); if (!v) return json({ error: 'not found' }, 404, h);
+        if (path === '/survey/delete') { await env.COMMENTS.delete(key); return json({ ok: true }, 200, h); }
+        const rec = JSON.parse(v); if (['new', 'contacted', 'interviewed', 'archived'].includes(b.status)) rec.status = b.status; if (typeof b.note === 'string') rec.note = clean(b.note, 500);
+        await env.COMMENTS.put(key, JSON.stringify(rec), { expirationTtl: 365 * DAY }); return json({ ok: true }, 200, h);
+      }
       if (path === '/list' && req.method === 'GET') {
         const out = []; let cursor;
         do {

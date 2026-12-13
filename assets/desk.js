@@ -148,7 +148,7 @@
   function showImg(sel, url) { $(sel).innerHTML = url ? '<img src="' + esc(url) + '" alt=""><button class="btn line sm" type="button" data-rmimg="' + sel + '">Remove photo</button>' : ''; }
 
   /* ---------------- tabs and overview ---------------- */
-  var TABS = { overview: ['Overview', 'Everything happening across the newsroom right now.'], live: ['Live coverage', 'Run live coverage and post updates as they happen.'], stories: ['Stories', 'Write, publish and correct reports.'], cyber: ['Cyber tracker', 'Track confirmed cyber incidents in Australia.'], comments: ['Comments', 'Reader questions. Nothing is public until you reply.'], analytics: ['Analytics', 'Who is reading what, across the whole website.'], breaking: ['Breaking banner', 'A red banner across every page, for urgent confirmed information.'] };
+  var TABS = { overview: ['Overview', 'Everything happening across the newsroom right now.'], live: ['Live coverage', 'Run live coverage and post updates as they happen.'], stories: ['Stories', 'Write, publish and correct reports.'], cyber: ['Cyber tracker', 'Track confirmed cyber incidents in Australia.'], comments: ['Comments', 'Reader questions. Nothing is public until you reply.'], survey: ['Survey responses', 'What readers told us about empty shelves.'], analytics: ['Analytics', 'Who is reading what, across the whole website.'], breaking: ['Breaking banner', 'A red banner across every page, for urgent confirmed information.'] };
   function openTab(n) {
     if (!TABS[n]) n = 'overview';
     $$('[data-t]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.t === n)); });
