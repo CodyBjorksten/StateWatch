@@ -74,6 +74,12 @@
     if (/\.(mp4|webm|mov|m4v|ogv)(\?[^\s]*)?$/i.test(url)) return '<figure class="media"><video controls preload="metadata" playsinline src="' + u + '"></video>' + c + '</figure>';
     return '<p><a href="' + u + '" target="_blank" rel="noopener nofollow">' + esc(cap || 'Watch the video') + '</a></p>';
   }
+  NR.mediaHtml = mediaHtml;
+  /* picture to show for a story in lists: its photo, or a YouTube thumbnail when the main media is a YouTube video */
+  NR.thumb = function (s) {
+    if (!s) return ''; if (NR.safeUrl(s.image)) return s.image;
+    var m = /^https:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:[^#\s]*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/i.exec(s.video || ''); return m ? 'https://i.ytimg.com/vi/' + m[1] + '/hqdefault.jpg' : '';
+  };
   var CALLOUT = { info: 'Info', warning: 'Warning', alert: 'Alert', success: 'Confirmed' };
   NR.md = function (text) {
     var lines = String(text || '').replace(/\r/g, '').split('\n'), out = [], i = 0, para = [];
@@ -181,7 +187,7 @@
       if (!list.length) { sec.hidden = true; return; }
       var host = sec.querySelector('[data-teaser]');
       host.innerHTML = list.slice(0, 3).map(function (s) {
-        var img = NR.safeUrl(s.image) ? '<img src="' + esc(s.image) + '" alt="" loading="lazy">' : '';
+        var img = NR.thumb(s) ? '<img src="' + esc(NR.thumb(s)) + '" alt="" loading="lazy">' : '';
         return '<a class="tcard" href="story.html?id=' + encodeURIComponent(s.id) + '">' + img + '<div><span class="kick">' + esc((SW.secLabel ? SW.secLabel(s.section) : s.section) || 'News') + '</span><b>' + esc(s.title) + '</b><small>' + esc(NR.ago(s.published)) + '</small></div></a>';
       }).join('');
       sec.hidden = false;

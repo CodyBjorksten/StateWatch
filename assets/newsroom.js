@@ -46,7 +46,7 @@
 
   /* ---------------- stories ---------------- */
   function sCard(s, big) {
-    var img = NR.safeUrl(s.image) ? '<img src="' + esc(s.image) + '" alt="" loading="lazy">' : '';
+    var img = NR.thumb(s) ? '<img src="' + esc(NR.thumb(s)) + '" alt="" loading="lazy">' : '';
     return '<a class="scard' + (big ? ' big' : '') + '" href="story.html?id=' + encodeURIComponent(s.id) + '">' + img + '<div class="t"><span class="kick">' + esc(SW.secLabel(s.section)) + '</span><b>' + esc(s.title) + '</b>' +
       (s.standfirst ? '<p>' + esc(NR.plain(s.standfirst, big ? 200 : 130)) + '</p>' : '') + '<small>' + esc(NR.ago(s.published)) + (s.author ? ' · ' + esc(s.author) : '') + '</small></div></a>';
   }

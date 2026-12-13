@@ -98,7 +98,7 @@
           <label class="f">Photo (optional)<input class="in" id="p-file" type="file" accept="image/*"></label>
           <label class="f">Photo credit and source<small>Required for photos that are not ours. Only post photos we have the right to publish.</small><input class="in" id="p-credit" placeholder="e.g. Photo: Jane Citizen"></label>
         </div>
-        <label class="chk"><input type="checkbox" id="p-own"> This photo is ours (StateWatch). No credit is shown.</label>
+        <label class="chk"><input type="checkbox" id="p-own"> This photo or video is ours (StateWatch). No credit is shown.</label>
         <div class="imgrow" id="p-imgprev"></div>
         <div class="row-btn"><button class="btn primary" id="p-send" type="button">Post update</button><button class="btn line" id="p-cancel" type="button" hidden>Cancel edit</button><span class="status" id="p-status" role="status"></span></div>
       </section>
@@ -161,9 +161,10 @@
         </div>
         <label class="f">Story<textarea class="in" id="s-body" data-editor style="min-height:280px"></textarea></label>
         <div class="two">
-          <label class="f">Main photo (optional)<input class="in" id="s-file" type="file" accept="image/*"></label>
+          <label class="f">Main photo or video (optional)<input class="in" id="s-file" type="file" accept="image/*,video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov"></label>
           <label class="f">Photo credit and source<input class="in" id="s-credit"></label>
         </div>
+        <label class="f">Or a main video link (YouTube, Vimeo or .mp4; optional)<input class="in" id="s-vlink" placeholder="https://www.youtube.com/watch?v=..."></label>
         <label class="chk"><input type="checkbox" id="s-own"> This photo is ours (StateWatch). No credit is shown.</label>
         <div class="imgrow" id="s-imgprev"></div>
         <div class="row-btn"><button class="btn line" id="s-prev" type="button">Preview page</button><button class="btn primary" id="s-pub" type="button">Publish story</button><button class="btn line" id="s-new" type="button" hidden>Start a new story</button><span class="status" id="s-status" role="status"></span></div>

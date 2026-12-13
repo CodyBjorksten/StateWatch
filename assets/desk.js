@@ -307,23 +307,25 @@
     return { title: $('#s-head').value.trim(), standfirst: $('#s-stand').value.trim(), section: $('#s-sec').value, tags: $('#s-tags').value.split(',').map(function (t) { return t.trim(); }).filter(Boolean).slice(0, 8), body: $('#s-body').value.trim(), featured: $('#s-feat').value === '1', credit: $('#s-own').checked ? '' : $('#s-credit').value.trim(), ownPhoto: $('#s-own').checked };
   }
   function resetStory() {
-    S.editStory = null; S.sImg = ''; ['#s-head', '#s-stand', '#s-tags', '#s-body', '#s-credit', '#s-corrtext'].forEach(function (s) { $(s).value = ''; }); $('#s-file').value = ''; $('#s-feat').value = '0'; $('#s-own').checked = false; $('#s-credit').disabled = false;
+    S.editStory = null; S.sImg = ''; ['#s-head', '#s-stand', '#s-tags', '#s-body', '#s-credit', '#s-corrtext'].forEach(function (s) { $(s).value = ''; }); $('#s-file').value = ''; $('#s-vlink').value = ''; $('#s-feat').value = '0'; $('#s-own').checked = false; $('#s-credit').disabled = false;
     showImg('#s-imgprev', ''); fire('#s-body'); $('#s-title').textContent = 'New story'; $('#s-pub').textContent = 'Publish story'; $('#s-new').hidden = true; $('#s-corr').hidden = true; $('#s-preview').hidden = true; ls('sw_draft_story', '');
   }
   function publishStory() {
-    var f = storyForm(), file = $('#s-file').files[0], editing = S.editStory;
+    var f = storyForm(), file = $('#s-file').files[0], editing = S.editStory, isVid = !!file && (/^video\//.test(file.type) || /\.(mp4|webm|mov|m4v)$/i.test(file.name)), vlink = $('#s-vlink').value.trim();
+    if (vlink && !/^https:\/\//i.test(vlink)) throw new Error('The video link must start with https://');
     if (!who()) throw new Error('Enter your name at the top (reload and connect again).');
     if (!f.title || !f.body) throw new Error('A headline and story text are required.');
     if ((file || S.sImg) && !f.ownPhoto && !f.credit) throw new Error('Add a photo credit and source, or tick "This photo is ours".');
-    return (file ? upload(file) : Promise.resolve(S.sImg)).then(function (img) {
+    return Promise.all([(file && !isVid) ? upload(file) : Promise.resolve(S.sImg), isVid ? uploadVideo(file) : Promise.resolve(vlink)]).then(function (mm) {
+      var img = mm[0], vid = mm[1], mine = img || (isVid ? vid : '');
       return mutate('stories.json', function (d) {
         d = d || { stories: [] }; d.stories = d.stories || [];
         if (editing) {
           var i = d.stories.findIndex(function (x) { return x.id === editing; });
           if (i < 0) throw new Error('That story no longer exists.');
-          Object.assign(d.stories[i], f, { image: img || '', credit: img ? f.credit : '', ownPhoto: !!(img && f.ownPhoto), updated: now() });
+          Object.assign(d.stories[i], f, { image: img || '', video: vid || '', credit: mine ? f.credit : '', ownPhoto: !!(mine && f.ownPhoto), updated: now() });
         } else {
-          d.stories.unshift(Object.assign({ id: slug(f.title) + '-' + uid().slice(-4), author: who(), role: role(), published: now(), updated: now(), corrections: [] }, f, { image: img || '', credit: img ? f.credit : '', ownPhoto: !!(img && f.ownPhoto) }));
+          d.stories.unshift(Object.assign({ id: slug(f.title) + '-' + uid().slice(-4), author: who(), role: role(), published: now(), updated: now(), corrections: [] }, f, { image: img || '', video: vid || '', credit: mine ? f.credit : '', ownPhoto: !!(mine && f.ownPhoto) }));
         }
         d.updated = now(); return d;
       }, editing ? 'Edit story' : 'Publish story');
@@ -333,7 +335,7 @@
     var s = S.stories.filter(function (x) { return x.id === id; })[0]; if (!s) return;
     S.editStory = id; S.sImg = s.image || '';
     $('#s-head').value = s.title; $('#s-stand').value = s.standfirst || ''; $('#s-sec').value = s.section || SW.sections[0]; $('#s-tags').value = (s.tags || []).join(', ');
-    $('#s-body').value = s.body || ''; fire('#s-body'); $('#s-credit').value = s.credit || ''; $('#s-own').checked = !!s.ownPhoto; $('#s-credit').disabled = !!s.ownPhoto; $('#s-feat').value = s.featured ? '1' : '0'; showImg('#s-imgprev', S.sImg);
+    $('#s-body').value = s.body || ''; fire('#s-body'); $('#s-credit').value = s.credit || ''; $('#s-own').checked = !!s.ownPhoto; $('#s-credit').disabled = !!s.ownPhoto; $('#s-feat').value = s.featured ? '1' : '0'; showImg('#s-imgprev', S.sImg); $('#s-vlink').value = s.video || '';
     $('#s-title').textContent = 'Edit story'; $('#s-pub').textContent = 'Save changes'; $('#s-new').hidden = false; $('#s-corr').hidden = false;
     $('#s-head').scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
@@ -627,7 +629,7 @@
     if (/^s-(head|stand|body|tags|credit)$/.test(e.target.id) && !S.editStory) ls('sw_draft_story', JSON.stringify({ h: $('#s-head').value, st: $('#s-stand').value, b: $('#s-body').value, t: $('#s-tags').value, c: $('#s-credit').value }));
   });
   document.addEventListener('change', function (e) {
-    if (e.target.id === 'p-file' || e.target.id === 's-file') { var f = e.target.files[0], box = e.target.id === 'p-file' ? '#p-imgprev' : '#s-imgprev'; if (f) { showImg(box, URL.createObjectURL(f)); if (box === '#p-imgprev') S.pImg = ''; else S.sImg = ''; } }
+    if (e.target.id === 'p-file' || e.target.id === 's-file') { var f = e.target.files[0], box = e.target.id === 'p-file' ? '#p-imgprev' : '#s-imgprev'; if (f) { if (/^video\//.test(f.type) || /\.(mp4|webm|mov|m4v)$/i.test(f.name)) $(box).innerHTML = '<video src="' + URL.createObjectURL(f) + '" controls muted style="max-width:320px;border-radius:10px"></video>'; else showImg(box, URL.createObjectURL(f)); if (box === '#p-imgprev') S.pImg = ''; else S.sImg = ''; } }
   });
 
   /* boot */

@@ -28,7 +28,7 @@
   function lead(s) {
     var a = $('#px-lead'); if (!s) { a.hidden = true; return; }
     a.hidden = false; a.href = url(s);
-    var im = $('#pl-img'), has = !!NR.safeUrl(s.image); if (has) im.src = s.image; im.parentNode.hidden = !has; a.classList.toggle('noimg', !has);
+    var im = $('#pl-img'), has = !!NR.thumb(s); if (has) im.src = NR.thumb(s); im.parentNode.hidden = !has; a.classList.toggle('noimg', !has);
     $('#pl-k').textContent = SW.secLabel(s.section) + (s.featured ? ' · Top story' : '');
     $('#pl-h').textContent = s.title; $('#pl-d').textContent = s.standfirst ? NR.plain(s.standfirst, 220) : ''; $('#pl-m').textContent = NR.ago(s.published);
   }
@@ -44,7 +44,7 @@
     if (!S.all.length) { $('#px-more').hidden = true; $('#px-f').innerHTML = ''; return; }
     var shown = list.slice(0, S.shown);
     box.innerHTML = shown.map(function (s, i) {
-      return '<li><a class="px-row" href="' + url(s) + '" data-img="' + (NR.safeUrl(s.image) ? esc(s.image) : '') + '"><span class="n">' + String(i + 1).padStart(2, '0') + '</span><span class="s">' + esc(SW.secLabel(s.section)) + '</span><h3>' + esc(s.title) + '</h3><time>' + esc(NR.ago(s.published)) + '</time><span class="ar" aria-hidden="true">→</span></a></li>';
+      return '<li><a class="px-row" href="' + url(s) + '" data-img="' + esc(NR.thumb(s)) + '"><span class="n">' + String(i + 1).padStart(2, '0') + '</span><span class="s">' + esc(SW.secLabel(s.section)) + '</span><h3>' + esc(s.title) + '</h3><time>' + esc(NR.ago(s.published)) + '</time><span class="ar" aria-hidden="true">→</span></a></li>';
     }).join('') || '<li class="pi-empty">No reports in this section yet.</li>';
     $('#px-more').hidden = list.length <= S.shown;
     reveal(box);
