@@ -32,11 +32,103 @@ function isStaff(req, env) {
   return d === 0;
 }
 
+
+/* ------------------------------------------------------------------------------------------
+   Analytics (privacy-friendly, no cookies). One small record per Melbourne day in KV: "st:YYYY-MM-DD".
+   Visitors are counted from a one-way hash of IP + browser + the day, which is never stored with anything
+   else and changes every day, so nobody can be followed from one day to the next.
+   Readable only through /stats, which needs the executive username and password (secrets, set in Cloudflare).
+   ------------------------------------------------------------------------------------------ */
+const TZ = 'Australia/Melbourne';
+const BOT = /bot|crawl|spider|slurp|preview|monitor|lighthouse|headless|curl|wget|python|axios|httpclient|facebookexternalhit|embedly|pingdom|uptime|scrapy/i;
+const enc = new TextEncoder();
+const hex = (buf) => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+const sha256 = async (s) => hex(await crypto.subtle.digest('SHA-256', enc.encode(s)));
+function melb(d) {
+  const p = {}; new Intl.DateTimeFormat('en-AU', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23' }).formatToParts(d).forEach(x => { p[x.type] = x.value; });
+  return { day: p.year + '-' + p.month + '-' + p.day, hour: +p.hour };
+}
+function uaInfo(ua) {
+  const mobile = /Mobi|iPhone|Android.*Mobile/i.test(ua), tablet = /iPad|Tablet|Android(?!.*Mobile)/i.test(ua);
+  const br = /Edg\//.test(ua) ? 'Edge' : /OPR\/|Opera/.test(ua) ? 'Opera' : /SamsungBrowser/.test(ua) ? 'Samsung Internet' : /Firefox\//.test(ua) ? 'Firefox' : /Chrome\/|CriOS/.test(ua) ? 'Chrome' : /Safari\//.test(ua) ? 'Safari' : 'Other';
+  const os = /Windows/.test(ua) ? 'Windows' : /iPhone|iPad|iPod/.test(ua) ? 'iOS' : /Android/.test(ua) ? 'Android' : /Mac OS X|Macintosh/.test(ua) ? 'macOS' : /CrOS/.test(ua) ? 'ChromeOS' : /Linux/.test(ua) ? 'Linux' : 'Other';
+  return { dev: tablet ? 'Tablet' : mobile ? 'Mobile' : 'Desktop', br, os };
+}
+const bump = (o, k, n) => { if (k) o[k] = (o[k] || 0) + (n || 1); };
+const blankDay = (d) => ({ d, views: 0, newv: 0, ret: 0, t: 0, n: 0, sd: 0, uniq: [], pages: {}, titles: {}, refs: {}, ctry: {}, region: {}, city: {}, dev: {}, br: {}, os: {}, lang: {}, hrs: new Array(24).fill(0), ev: {}, recent: [] });
+
+async function recordHit(req, env) {
+  const origin = req.headers.get('Origin') || '', allow = (env.ALLOW_ORIGIN || '').split(',').map(s => s.trim()).filter(Boolean);
+  if (allow.length && !allow.includes(origin)) return;
+  const ua = req.headers.get('User-Agent') || ''; if (!ua || BOT.test(ua)) return;
+  let b; try { b = JSON.parse(await req.text()); } catch (e) { return; }
+  const type = b.t === 'end' ? 'end' : b.t === 'event' ? 'event' : 'view';
+  let pth = clean(b.p, 120); if (!/^\/[\w\-./?=&%~]*$/.test(pth)) pth = '';
+  if (type !== 'event' && !pth) return;
+  const now = new Date(), m = melb(now), key = 'st:' + m.day;
+  let doc; try { doc = JSON.parse(await env.COMMENTS.get(key) || 'null'); } catch (e) { doc = null; } doc = doc || blankDay(m.day);
+  const cf = req.cf || {};
+  if (type === 'view') {
+    const ip = req.headers.get('CF-Connecting-IP') || 'x', vid = (await sha256(m.day + '|' + ip + '|' + ua + '|' + (env.STATS_SALT || ''))).slice(0, 10);
+    doc.views++; if (doc.uniq.indexOf(vid) < 0 && doc.uniq.length < 20000) { doc.uniq.push(vid); b.r === 1 ? doc.ret++ : doc.newv++; }
+    const pg = doc.pages[pth] = doc.pages[pth] || { v: 0, t: 0, n: 0, sd: 0 }; pg.v++;
+    const title = clean(b.ti, 120); if (title && Object.keys(doc.titles).length < 400) doc.titles[pth] = title;
+    let ref = ''; try { const u = new URL(clean(b.rf, 300)); if (u.hostname && u.hostname.replace(/^www\./, '') !== 'statewatchvictoria.com') ref = u.hostname.replace(/^www\./, ''); } catch (e) { }
+    bump(doc.refs, ref || 'Direct / none'); bump(doc.ctry, cf.country || '??'); bump(doc.region, cf.region); bump(doc.city, cf.city);
+    const u = uaInfo(ua); bump(doc.dev, u.dev); bump(doc.br, u.br); bump(doc.os, u.os); bump(doc.lang, clean(b.l, 12).toLowerCase().split('-')[0] || '');
+    doc.hrs[m.hour]++;
+    doc.recent.push({ t: now.toISOString(), p: pth, c: cf.country || '' }); if (doc.recent.length > 40) doc.recent.shift();
+  } else if (type === 'end') {
+    const s = Math.max(0, Math.min(1800, +b.s || 0)), dp = Math.max(0, Math.min(100, +b.d || 0));
+    if (s < 1) return; const pg = doc.pages[pth] = doc.pages[pth] || { v: 0, t: 0, n: 0, sd: 0 };
+    pg.t += s; pg.n++; pg.sd += dp; doc.t += s; doc.n++; doc.sd += dp;
+  } else {
+    const e = clean(b.e, 24); if (!/^[a-z_]{2,24}$/.test(e)) return; bump(doc.ev, e);
+  }
+  await env.COMMENTS.put(key, JSON.stringify(doc), { expirationTtl: 400 * DAY });
+}
+
+/* sign-in for the analytics dashboard: executive username + password (secrets), 8-hour signed token */
+const b64u = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+async function hmac(env, msg) {
+  const key = await crypto.subtle.importKey('raw', enc.encode('sw-analytics|' + (env.ANALYTICS_PASSWORD || '') + '|' + (env.STAFF_KEY || '')), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  return b64u(await crypto.subtle.sign('HMAC', key, enc.encode(msg)));
+}
+function same(a, b) { a = String(a); b = String(b); let d = a.length ^ b.length; for (let i = 0; i < Math.max(a.length, b.length); i++) d |= (a.charCodeAt(i) || 0) ^ (b.charCodeAt(i) || 0); return d === 0; }
+async function statsAuthed(req, env) {
+  if (!env.ANALYTICS_PASSWORD) return false;
+  const tok = (req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, ''), [exp, sig] = tok.split('.');
+  if (!exp || !sig || !(+exp > Date.now())) return false;
+  return same(sig, await hmac(env, 'v1|' + exp));
+}
+async function statsLogin(req, env, h) {
+  if (!env.ANALYTICS_PASSWORD) return json({ error: 'Analytics is not set up yet. Add the ANALYTICS_PASSWORD secret in Cloudflare.' }, 503, h);
+  const ip = req.headers.get('CF-Connecting-IP') || 'x', fk = 'fl:' + (await sha256('fl|' + ip)).slice(0, 16);
+  const fails = +(await env.COMMENTS.get(fk) || 0); if (fails >= 5) return json({ error: 'Too many attempts. Try again in 15 minutes.' }, 429, h);
+  let b; try { b = await req.json(); } catch (e) { return json({ error: 'bad request' }, 400, h); }
+  const user = (env.ANALYTICS_USER || 'cb@statewatchvictoria.com').toLowerCase();
+  const okUser = same(await sha256(String(b.user || '').trim().toLowerCase()), await sha256(user)), okPass = same(await sha256(String(b.password || '')), await sha256(env.ANALYTICS_PASSWORD));
+  if (!(okUser && okPass)) { await new Promise(r => setTimeout(r, 600)); await env.COMMENTS.put(fk, String(fails + 1), { expirationTtl: 900 }); return json({ error: 'Incorrect email or password.' }, 401, h); }
+  if (fails) await env.COMMENTS.delete(fk);
+  const exp = Date.now() + 8 * 3600 * 1000; return json({ token: exp + '.' + await hmac(env, 'v1|' + exp), expires: exp }, 200, h);
+}
+async function statsData(url, env, h) {
+  const days = Math.max(1, Math.min(180, +url.searchParams.get('days') || 14)), out = [], base = Date.now();
+  const keys = []; for (let i = 0; i < days; i++) keys.push('st:' + melb(new Date(base - i * 86400000)).day);
+  const vals = await Promise.all(keys.map(k => env.COMMENTS.get(k)));
+  vals.forEach((v, i) => { let d; try { d = v ? JSON.parse(v) : null; } catch (e) { d = null; } d = d || blankDay(keys[i].slice(3)); d.visitors = d.uniq.length; delete d.uniq; if (i > 0) delete d.recent; out.push(d); });
+  let comments = 0, cursor; do { const r = await env.COMMENTS.list({ prefix: 'c:', cursor }); comments += r.keys.length; cursor = r.list_complete ? null : r.cursor; } while (cursor && comments < 5000);
+  return json({ generated: new Date().toISOString(), tz: TZ, comments, days: out.reverse() }, 200, h);
+}
+
 export default {
   async fetch(req, env) {
     const h = cors(env, req), url = new URL(req.url), path = url.pathname.replace(/\/+$/, '') || '/';
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: h });
     try {
+      if (path === '/hit' && req.method === 'POST') { try { await recordHit(req, env); } catch (e) { } return new Response(null, { status: 204, headers: h }); }
+      if (path === '/stats/login' && req.method === 'POST') return statsLogin(req, env, h);
+      if (path === '/stats' && req.method === 'GET') { if (!(await statsAuthed(req, env))) return json({ error: 'unauthorised' }, 401, h); return statsData(url, env, h); }
       if (path === '/submit' && req.method === 'POST') {
         const origin = req.headers.get('Origin') || '';
         const allow = (env.ALLOW_ORIGIN || '').split(',').map(s => s.trim()).filter(Boolean);

@@ -37,3 +37,20 @@ The Worker sends the email through Resend (free: 3,000 emails a month).
 
 Where messages go is set inside the Worker (`TEAMS`), not on the website, so the addresses are not exposed to bots.
 Every message is also kept for 30 days in the KV store as a backup.
+
+
+# Visitor analytics (Desk > Analytics, executive only)
+
+The website counts visits without cookies and without keeping anyone's IP address. The numbers are stored in the same KV store and are only readable through the Desk's **Analytics** tab, which needs the executive email and password.
+
+1. Paste the new `worker/comments-worker.js` into the Worker (**Edit code**) and **Deploy**.
+2. Worker → **Settings → Variables and Secrets → Add**:
+   - Type **Secret**, name `ANALYTICS_PASSWORD`, value: a long password that only you know (a few random words works well). Do not share it with anyone, including in chat.
+   - Optional, type **Text**, name `ANALYTICS_USER`, value: the login email. It defaults to `cb@statewatchvictoria.com`.
+   - Optional, type **Secret**, name `STATS_SALT`, value: any random text (makes the daily visitor codes harder to guess).
+3. Deploy again. Open the Desk → **Analytics** and sign in. The session lasts 8 hours and is kept only in that browser tab.
+4. To change the password, edit the secret. Everyone is signed out immediately. After 5 wrong attempts a person is locked out for 15 minutes.
+
+What is counted: page views, visitors (a one-way daily code, so nobody can be followed from one day to the next), time on page, how far people scroll, where they came from, country, state and city (from Cloudflare, not stored per person), device, browser, and a few actions (search, menu, copied links, contact messages sent). Bots are ignored, "Do Not Track" is respected, and staff signed in to the Desk are not counted.
+
+Limits on the free Cloudflare plan: KV allows about 1,000 writes a day and each page view uses up to 2. That covers roughly 500 page views a day. If the site gets busier, upgrade the Workers plan (about US$5 a month), which raises this to millions. Numbers are also slightly approximate if several people load pages in the very same instant.

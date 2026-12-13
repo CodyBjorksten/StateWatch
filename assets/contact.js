@@ -43,7 +43,7 @@
       return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.error || 'Something went wrong. Please try again.'); });
     }).then(function () {
       try { sessionStorage.setItem('sw_cl', String(Date.now())); } catch (er) { }
-      form.hidden = true; $('#cdone-t').textContent = 'Thank you, ' + body.name.split(/\s+/)[0] + '. Your message has been sent to ' + NAMES[d] + '. We will reply to ' + body.email + ' when the team is next in.';
+      if (window.SWT) SWT.event('contact_sent'); form.hidden = true; $('#cdone-t').textContent = 'Thank you, ' + body.name.split(/\s+/)[0] + '. Your message has been sent to ' + NAMES[d] + '. We will reply to ' + body.email + ' when the team is next in.';
       var done = $('#cdone'); done.hidden = false; done.focus(); window.scrollTo({ top: 0, behavior: 'smooth' });
     }).catch(function (er) {
       say(er instanceof TypeError ? 'Could not reach StateWatch. Check your connection and try again, or email ' + MAIL[d] + '.' : er.message, true);

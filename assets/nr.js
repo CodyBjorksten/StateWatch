@@ -154,6 +154,7 @@
 
   NR.shareUrl = function (path) { return location.origin + location.pathname.replace(/[^/]*$/, '') + path; };
   NR.copy = function (text, btn) {
+    if (window.SWT) SWT.event('copy_link');
     var done = function () { if (btn) { var o = btn.textContent; btn.textContent = 'Link copied'; setTimeout(function () { btn.textContent = o; }, 1800); } };
     if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () { window.prompt('Copy this link', text); });
     else window.prompt('Copy this link', text);

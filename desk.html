@@ -29,6 +29,7 @@
     <button type="button" data-t="cyber" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.4 3 7.6 7.5 9.5 4.5-1.9 7.5-5.1 7.5-9.5V6z"/><path d="m9.5 12 2 2 3.5-4"/></svg><span>Cyber tracker</span></button>
     <button type="button" data-t="comments" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Comments</span><b class="n" id="cm-badge" hidden>0</b></button>
     <button type="button" data-t="breaking" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v2M5 12H3M21 12h-2M6.3 6.3 5 5M17.7 6.3 19 5"/><path d="M8 17a4 4 0 1 1 8 0v1H8z"/><path d="M6 21h12"/></svg><span>Breaking banner</span></button>
+    <button type="button" data-t="analytics" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Analytics</span></button>
     <button type="button" id="open-guide" class="dk-guide" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M8 8h8M8 12h6"/></svg><span>Formatting guide</span></button>
   </nav>
   <div class="dk-foot">
@@ -202,6 +203,20 @@
       <section class="dcard"><h2>Published stories</h2><div id="s-list"></div></section>
     </div>
 
+    <!-- ANALYTICS (executive only) -->
+    <div id="t-analytics" hidden>
+      <section class="dcard an-login" id="an-login">
+        <h2>Analytics <span class="an-pill">Executive only</span></h2>
+        <p class="sub">Visitor numbers for the whole website. Sign in with the executive account to view them.</p>
+        <form id="an-form" autocomplete="on">
+          <label class="f">Email<input class="in" id="an-user" type="email" autocomplete="username" required></label>
+          <label class="f">Password<input class="in" id="an-pass" type="password" autocomplete="current-password" required></label>
+          <div class="row-btn"><button class="btn primary" id="an-go" type="submit">Sign in</button><span class="status" id="an-status" role="status"></span></div>
+        </form>
+      </section>
+      <div id="an-app" hidden></div>
+    </div>
+
     <!-- BREAKING -->
     <div id="t-breaking" hidden>
       <section class="dcard">
@@ -227,6 +242,7 @@
 
 <script src="assets/config.js"></script>
 <script src="assets/nr.js"></script>
+<script src="assets/desk-analytics.js" defer></script>
 <script src="assets/desk.js"></script>
 </body>
 </html>

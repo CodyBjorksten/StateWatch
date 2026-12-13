@@ -148,7 +148,7 @@
   function showImg(sel, url) { $(sel).innerHTML = url ? '<img src="' + esc(url) + '" alt=""><button class="btn line sm" type="button" data-rmimg="' + sel + '">Remove photo</button>' : ''; }
 
   /* ---------------- tabs and overview ---------------- */
-  var TABS = { overview: ['Overview', 'Everything happening across the newsroom right now.'], live: ['Live coverage', 'Run live coverage and post updates as they happen.'], stories: ['Stories', 'Write, publish and correct reports.'], cyber: ['Cyber tracker', 'Track confirmed cyber incidents in Australia.'], comments: ['Comments', 'Reader questions. Nothing is public until you reply.'], breaking: ['Breaking banner', 'A red banner across every page, for urgent confirmed information.'] };
+  var TABS = { overview: ['Overview', 'Everything happening across the newsroom right now.'], live: ['Live coverage', 'Run live coverage and post updates as they happen.'], stories: ['Stories', 'Write, publish and correct reports.'], cyber: ['Cyber tracker', 'Track confirmed cyber incidents in Australia.'], comments: ['Comments', 'Reader questions. Nothing is public until you reply.'], analytics: ['Analytics', 'Who is reading what, across the whole website.'], breaking: ['Breaking banner', 'A red banner across every page, for urgent confirmed information.'] };
   function openTab(n) {
     if (!TABS[n]) n = 'overview';
     $$('[data-t]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.t === n)); });
@@ -237,7 +237,7 @@
     tok = ($('#token').value || '').trim();
     if (!who()) { say('#connect-status', 'Enter your name first.', 'err'); return Promise.resolve(); }
     if (!tok) { say('#connect-status', 'Paste your GitHub token.', 'err'); return Promise.resolve(); }
-    ls('sw_who', who()); ls('sw_role', role());
+    ls('sw_who', who()); ls('sw_role', role()); try { localStorage.setItem('sw_notrack', '1'); } catch (e) { }
     return api('GET', '/repos/' + SW.repo).then(function (r) {
       if (!r.permissions || !r.permissions.push) throw new Error('This token cannot write to the repository. It needs Contents: Read and write.');
       return api('GET', '/repos/' + SW.repo + '/branches/' + SW.newsBranch).catch(function () { throw new Error('The "' + SW.newsBranch + '" branch was not found.'); });
