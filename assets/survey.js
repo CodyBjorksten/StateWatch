@@ -3,13 +3,16 @@
   'use strict';
   var SW = window.SW || {}, $ = function (s, r) { return (r || document).querySelector(s); }, all = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var form = $('#sv-form'), steps = all('.sv-step'), cur = 1, N = steps.length;
-  var LV = [['full', 'Fully stocked', 'Plenty of choice', [1, 1, 1, 1, 1, 1, 1, 1, 1]], ['some', 'A few gaps', 'Mostly there', [1, 1, 0, 1, 1, 1, 0, 1, 1]], ['many', 'Many empty spots', 'Hard to find things', [1, 0, 0, 1, 0, 0, 0, 1, 0]], ['bare', 'Almost bare', 'Little or nothing left', [0, 0, 0, 0, 1, 0, 0, 0, 0]]];
+  var LV = [['full', 'Fully stocked', 'Plenty of choice', [1, 1, 1, 1, 1, 1, 1, 1, 1]], ['some', 'A few gaps', 'Mostly there', [1, 1, 0, 1, 1, 1, 0, 1, 1]], ['many', 'Many empty spots', 'Hard to find things', [1, 0, 0, 1, 0, 0, 0, 1, 0]], ['bare', 'Almost empty', 'Little or nothing left', [0, 0, 0, 0, 1, 0, 0, 0, 0]]];
   $('#sv-levels').innerHTML = LV.map(function (l) {
     var svg = '<svg viewBox="0 0 96 70" aria-hidden="true"><path class="sh" d="M6 22h84M6 44h84M6 66h84"/>' + l[3].map(function (on, i) { var r = Math.floor(i / 3), c = i % 3; return '<rect class="it' + (on ? '' : ' off') + '" x="' + (10 + c * 28) + '" y="' + (6 + r * 22) + '" width="22" height="14" rx="3"/>'; }).join('') + '</svg>';
     return '<label class="lvl"><input type="radio" name="level" value="' + l[0] + '"><span class="lc">' + svg + '<b>' + l[1] + '</b><small>' + l[2] + '</small></span></label>';
   }).join('');
   var today = new Date(); try { $('#sv-when').max = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10); } catch (e) { }
 
+  all('.qb', form).forEach(function (b) { b.addEventListener('click', function () { var d = new Date(); d.setDate(d.getDate() - +b.dataset.d); $('#sv-when').value = new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); all('.qb', form).forEach(function (x) { x.classList.toggle('on', x === b); }); }); });
+  $('#sv-when').addEventListener('input', function () { all('.qb', form).forEach(function (x) { x.classList.remove('on'); }); });
+  var sz = $('#sv-size'); sz.addEventListener('click', function () { var on = !document.querySelector('.sv').classList.contains('big'); document.querySelector('.sv').classList.toggle('big', on); sz.setAttribute('aria-pressed', String(on)); sz.textContent = on ? 'Make text smaller' : 'Make text larger'; });
   function val(n) { var c = form.querySelector('input[name=' + n + ']:checked'); return c ? c.value : ''; }
   function vals(n) { return all('input[name=' + n + ']:checked', form).map(function (i) { return i.value; }); }
   function say(m, bad) { var s = $('#sv-status'); s.textContent = m || ''; s.className = 'status' + (bad ? ' err' : ''); }
@@ -18,7 +21,7 @@
   function show(n, back) {
     cur = n; steps.forEach(function (s, i) { var on = i + 1 === n; s.hidden = !on; s.classList.toggle('on', on); s.classList.toggle('back', !!back); });
     all('#sv-steps li').forEach(function (li, i) { li.classList.toggle('on', i + 1 === n); li.classList.toggle('done', i + 1 < n); });
-    $('#sv-fill').style.width = (n / N * 100) + '%'; $('#sv-back').hidden = n === 1; $('#sv-next').hidden = n === N; $('#sv-send').hidden = n !== N; say('');
+    var NM=['Your visit','The shelves','What you noticed','Stay in touch']; $('#sv-where').innerHTML='<b>Step '+n+' of '+N+'</b> <span>'+NM[n-1]+'</span>'; $('#sv-fill').style.width = (n / N * 100) + '%'; $('#sv-back').hidden = n === 1; $('#sv-next').hidden = n === N; $('#sv-send').hidden = n !== N; say('');
     var card = $('#sv-card'); if (card.getBoundingClientRect().top < 0) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
     var f = steps[n - 1].querySelector('input:not([type=radio]):not([type=checkbox]),textarea'); if (f && n === 1) setTimeout(function () { f.focus({ preventScroll: true }); }, 350);
   }

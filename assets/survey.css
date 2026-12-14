@@ -31,3 +31,41 @@
 .sv-cta { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:22px; }
 @media (max-width:720px) { .levels { grid-template-columns:1fr 1fr; } .sv .two { grid-template-columns:1fr; } .sv-steps span { display:none; } .sv-steps li { justify-content:center; } .sv-steps li.on span { display:inline; position:absolute; left:20px; margin-top:-0px; } .sv-steps { position:relative; margin-bottom:34px; } .sv-steps li.on span { top:36px; } .sv-nav .sp { display:none; } .sv-nav .btn { min-width:0; flex:1; white-space:nowrap; padding-left:14px; padding-right:14px; } .sv-nav #sv-send, .sv-nav #sv-next { flex:2; } }
 @media (prefers-reduced-motion:reduce) { .sv-step, .sv-contact, .sv-done, .tick-anim circle, .tick-anim path { animation:none; stroke-dashoffset:0; } }
+
+/* Clarity pass: larger type, one clear question per block, big tick-boxes */
+.sv { font-size:1.125rem; } .sv.big { zoom:1.2; }
+.sv-head h1 { font-size:clamp(2.2rem,5.5vw,3.6rem); }
+.sv-head p:first-of-type + p, .sv-head > p { font-size:1.2rem; }
+.sv-how { list-style:none; margin:18px 0 0; padding:0; display:grid; gap:10px; max-width:40em; } .sv-how li { position:relative; padding-left:34px; color:var(--body); font-size:1.08rem; line-height:1.45; } .sv-how li b { color:var(--ink); }
+.sv-how li::before { content:"✓"; position:absolute; left:0; top:1px; width:24px; height:24px; border-radius:50%; display:grid; place-items:center; background:var(--ember); color:var(--on-ember,#06080d); font:700 .85rem/1 var(--font-display); }
+.sv-size { margin-top:16px; padding:11px 18px; border-radius:12px; border:2px solid var(--line); background:transparent; color:var(--ink); font:600 1rem/1 var(--font-display); cursor:pointer; } .sv-size:hover, .sv-size[aria-pressed=true] { border-color:var(--ember); }
+.sv-where { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 14px; margin:0 0 12px; font-size:1.05rem; color:var(--body); } .sv-where b { font:700 1.2rem/1.2 var(--font-display); color:var(--ink); } .sv-where span { color:var(--ember-text); font-weight:600; }
+.sv-bar { height:10px; border-radius:10px; margin-bottom:28px; } .sv-bar i { border-radius:10px; }
+.sv-step h2 { font-size:clamp(1.7rem,4vw,2.2rem); margin-bottom:24px; padding-bottom:14px; border-bottom:2px solid var(--line); }
+.sv .f { margin-bottom:34px; gap:6px; } .sv .f legend, .sv .f .q, .sv .q { display:block; padding:0; font:700 1.2rem/1.3 var(--font-display); color:var(--ink); letter-spacing:-.01em; } .sv .f legend { margin-bottom:4px; }
+.sv .f em, .sv-step h2 em { display:inline-block; margin-left:8px; padding:3px 10px; border-radius:999px; background:var(--ember); color:var(--on-ember,#06080d); font:700 .8rem/1.3 var(--font-display); font-style:normal; letter-spacing:0; text-transform:none; vertical-align:2px; } .sv .f em.o, .sv-step h2 em.o { background:transparent; border:1.5px solid var(--muted); color:var(--muted); }
+.help { display:block; margin:0 0 10px; color:var(--muted); font:500 1.02rem/1.4 var(--font-body); } p.help { margin:12px 0; } .help b { color:var(--ink); }
+.sv .in { padding:17px 18px; font-size:1.15rem; border-width:2px; border-radius:14px; } .sv textarea.in { min-height:120px; }
+.err { font-size:1.02rem; font-weight:600; padding:10px 14px; border-radius:10px; background:rgba(229,72,77,.14); } .err[hidden] { display:none; }
+.quick { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:10px; } .qb { padding:14px 22px; border-radius:12px; border:2px solid var(--line); background:transparent; color:var(--ink); font:600 1.08rem/1 var(--font-display); cursor:pointer; } .qb:hover { border-color:var(--ember); } .qb.on { background:var(--ink); color:var(--bg); border-color:var(--ink); }
+.sv .chips { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; } .sv .chip { display:block; }
+.sv .chip span { display:flex; width:100%; box-sizing:border-box; min-height:58px; padding:14px 16px 14px 56px; border-radius:14px; border-width:2px; font:600 1.1rem/1.25 var(--font-display); position:relative; color:var(--ink); }
+.sv .chip span::before { content:""; position:absolute; left:16px; top:50%; width:24px; height:24px; margin-top:-12px; border:2px solid var(--muted); border-radius:50%; box-sizing:border-box; background:transparent; }
+.sv .chip input[type=checkbox] + span::before { border-radius:7px; }
+.sv .chip input:checked + span { background:var(--ink); color:var(--bg); transform:none; } .sv .chip input:checked + span::before { border-color:var(--ember); background:var(--ember); }
+.sv .chip input:checked + span::after { content:""; position:absolute; left:23px; top:50%; width:6px; height:12px; margin-top:-8px; border:solid var(--on-ember,#06080d); border-width:0 3px 3px 0; transform:rotate(45deg); }
+.sv .chip input[type=radio]:checked + span::after { left:22px; top:50%; width:10px; height:10px; margin-top:-5px; border:0; border-radius:50%; background:var(--on-ember,#06080d); transform:none; }
+.sv .levels { grid-template-columns:1fr 1fr; gap:14px; } .lvl .lc { padding:20px 12px 18px; border-width:2px; } .lvl b { font-size:1.12rem; } .lvl small { font-size:.98rem; } .lvl svg { max-width:120px; }
+.sv .tick { font-size:1.1rem; line-height:1.4; gap:14px; align-items:center; padding:16px; border:2px solid var(--line); border-radius:14px; color:var(--ink); } .sv .tick input { width:28px; height:28px; } .sv .tick.big { font-size:1.2rem; }
+.lead2 { font-size:1.12rem; margin:0 0 20px; } .lead2 b { color:var(--ink); } .hint { font-size:1rem; }
+.sv-nav { margin-top:26px; padding-top:22px; border-top:2px solid var(--line); } .sv-nav .btn { min-height:60px; font-size:1.2rem; padding:16px 30px; } .sv-nav .btn.line { border-width:2px; }
+.status { font-size:1.05rem; }
+@media (max-width:720px) { .sv .chips { grid-template-columns:1fr; } .sv-card { padding:22px 16px 24px; border-radius:22px; } .sv-where b { font-size:1.12rem; } }
+.sv .chip { border:0; background:none; padding:0; border-radius:0; box-shadow:none; min-height:0; } .sv .chip:hover { background:none; }
+.sv .chip span { text-transform:none; letter-spacing:0; font-family:var(--font-display); }
+.sv .eyebrow { letter-spacing:.1em; font-size:.8rem; }
+.sv-step h2, .sv-step { margin-top:0; } .sv-step h2 { padding-top:0; }
+.sv-step > :first-child { margin-top:0; }
+.sv .chips { grid-template-columns:repeat(2,minmax(0,1fr)); } .sv .chip, .sv .chip span { min-width:0; overflow-wrap:anywhere; }
+@media (max-width:720px) { .sv .chips { grid-template-columns:minmax(0,1fr); } }
+.sv .chip span { display:block; white-space:normal; padding:17px 14px 15px 56px; line-height:1.25; }
