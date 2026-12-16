@@ -22,6 +22,7 @@
 <link rel="stylesheet" href="assets/newsroom.css">
 <link rel="stylesheet" href="assets/modern.css">
 <link rel="stylesheet" href="assets/pulse.css">
+<link rel="stylesheet" href="assets/ptv.css">
 <script src="assets/modern.js"></script>
 </head>
 <body>
@@ -50,6 +51,11 @@
 <nav class="secnav" id="secnav" aria-label="Newsroom sections"><div class="inner" id="secnav-in"><a href="#live">Live coverage</a><a href="#top">Top stories</a><a href="#latest">Latest</a><a href="#corrections">Corrections</a><a href="#tips">Send a tip</a></div></nav>
 
 <main class="inner">
+  <section class="nr-sec" id="ptv" aria-labelledby="ptv-h" hidden>
+    <div class="pv-head"><h2 id="ptv-h">Travel status</h2><p>Live departures and current disruptions across Melbourne's train, tram and bus network.</p></div>
+    <div id="ptv-root"></div>
+  </section>
+
   <section class="nr-sec" id="live" aria-label="Live coverage" style="padding-top:34px">
     <div id="live-root"><div class="empty">Loading live coverage…</div></div>
   </section>
@@ -95,5 +101,6 @@
 <script src="assets/motion.js" defer></script>
 <script src="assets/track.js" defer></script>
 <script src="assets/newsroom.js"></script>
+<script src="assets/ptv.js" defer></script>
 </body>
 </html>

@@ -54,3 +54,11 @@ The website counts visits without cookies and without keeping anyone's IP addres
 What is counted: page views, visitors (a one-way daily code, so nobody can be followed from one day to the next), time on page, how far people scroll, where they came from, country, state and city (from Cloudflare, not stored per person), device, browser, and a few actions (search, menu, copied links, contact messages sent). Bots are ignored, "Do Not Track" is respected, and staff signed in to the Desk are not counted.
 
 Limits on the free Cloudflare plan: KV allows about 1,000 writes a day and each page view uses up to 2. That covers roughly 500 page views a day. If the site gets busier, upgrade the Workers plan (about US$5 a month), which raises this to millions. Numbers are also slightly approximate if several people load pages in the very same instant.
+
+## Travel status (PTV Timetable API)
+
+The Transport page shows live departures and current disruptions from Public Transport Victoria's Timetable API (v3).
+Add two **secrets** to the Worker: `PTV_DEVID` (your developer ID) and `PTV_KEY` (your API key), then Deploy.
+Until both exist the endpoints answer 503 and the panel stays hidden on the site. Check: `<worker url>/ptv/disruptions` opened directly says `forbidden` (only the site's own pages are allowed).
+Responses are cached (departures 15s, disruptions 90s) so traffic does not use up the key's quota or KV writes.
+The page carries the required attribution: "Licensed from Public Transport Victoria under a Creative Commons Attribution 4.0 International Licence."

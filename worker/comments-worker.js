@@ -159,11 +159,64 @@ async function listSurvey(env, h) {
   out.sort((a, b) => (b.time < a.time ? -1 : 1)); return json({ responses: out }, 200, h);
 }
 
+/* ---- Public Transport Victoria (PTV Timetable API v3) ----
+   Needs secrets PTV_DEVID and PTV_KEY. Without them /ptv/* answers 503 and the site hides the panel.
+   Data: Licensed from Public Transport Victoria under a Creative Commons Attribution 4.0 International Licence. */
+const PTV_BASE = 'https://timetableapi.ptv.vic.gov.au';
+async function ptvSign(env, pathQuery) {
+  const sep = pathQuery.includes('?') ? '&' : '?', raw = pathQuery + sep + 'devid=' + encodeURIComponent(env.PTV_DEVID);
+  const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(env.PTV_KEY), { name: 'HMAC', hash: 'SHA-1' }, false, ['sign']);
+  const sig = new Uint8Array(await crypto.subtle.sign('HMAC', k, new TextEncoder().encode(raw)));
+  return PTV_BASE + raw + '&signature=' + Array.from(sig).map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+}
+async function ptvGet(env, pathQuery, ttl) {
+  const cache = typeof caches !== 'undefined' ? caches.default : null, key = new Request('https://ptv.cache.invalid' + pathQuery);
+  if (cache) { const hit = await cache.match(key); if (hit) return hit.json(); }
+  const r = await fetch(await ptvSign(env, pathQuery), { headers: { Accept: 'application/json' } });
+  if (!r.ok) throw new Error('ptv ' + r.status);
+  const data = await r.json();
+  if (cache) await cache.put(key, new Response(JSON.stringify(data), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'max-age=' + ttl } }));
+  return data;
+}
+async function ptvRoute(path, url, env, req, h) {
+  const origin = req.headers.get('Origin') || '', allow = (env.ALLOW_ORIGIN || '').split(',').map(s => s.trim()).filter(Boolean);
+  if (!allow.includes(origin)) return json({ error: 'forbidden' }, 403, h);
+  if (!env.PTV_DEVID || !env.PTV_KEY) return json({ error: 'not_configured' }, 503, h);
+  const out = (o, ttl) => json(o, 200, Object.assign({}, h, { 'Cache-Control': 'public, max-age=' + ttl }));
+  try {
+    if (path === '/ptv/search') {
+      const q = (url.searchParams.get('q') || '').replace(/[^\p{L}\p{N} '.&-]/gu, '').trim().slice(0, 40);
+      if (q.length < 2) return json({ stops: [] }, 200, h);
+      const d = await ptvGet(env, '/v3/search/' + encodeURIComponent(q) + '?route_types=0&route_types=1&route_types=2&route_types=3&include_outlets=false&match_stop_by_suburb=true&match_route_by_suburb=false', 3600);
+      const stops = (d.stops || []).slice(0, 12).map(s => ({ id: s.stop_id, name: s.stop_name, suburb: s.stop_suburb || '', type: s.route_type }));
+      return out({ stops }, 300);
+    }
+    if (path === '/ptv/departures') {
+      const stop = url.searchParams.get('stop') || '', rt = url.searchParams.get('type') || '';
+      if (!/^\d{1,8}$/.test(stop) || !/^[0-4]$/.test(rt)) return json({ error: 'bad request' }, 400, h);
+      const d = await ptvGet(env, '/v3/departures/route_type/' + rt + '/stop/' + stop + '?max_results=8&expand=Route&expand=Direction&include_cancelled=true', 20);
+      const deps = (d.departures || []).map(x => {
+        const r = (d.routes || {})[x.route_id] || {}, dir = (d.directions || {})[x.direction_id] || {};
+        return { sched: x.scheduled_departure_utc, est: x.estimated_departure_utc || null, platform: x.platform_number || '', route: r.route_number || r.route_name || '', routeName: r.route_name || '', to: dir.direction_name || '', cancelled: !!(x.flags && /cancel/i.test(x.flags)) };
+      }).slice(0, 8);
+      return out({ departures: deps, now: new Date().toISOString() }, 15);
+    }
+    if (path === '/ptv/disruptions') {
+      const d = await ptvGet(env, '/v3/disruptions?route_types=0&route_types=1&route_types=2&disruption_status=current', 120);
+      const pick = (arr, mode) => (arr || []).slice(0, 25).map(x => ({ id: x.disruption_id, title: x.title || '', url: x.url || '', desc: (x.description || '').slice(0, 400), type: x.disruption_type || '', updated: x.last_updated || x.published_on || '', routes: (x.routes || []).slice(0, 4).map(r => r.route_name).filter(Boolean), mode }));
+      const g = d.disruptions || {};
+      return out({ train: pick(g.metro_train, 'train'), tram: pick(g.metro_tram, 'tram'), bus: pick(g.metro_bus, 'bus') }, 90);
+    }
+  } catch (e) { return json({ error: 'upstream' }, 502, h); }
+  return json({ error: 'not found' }, 404, h);
+}
+
 export default {
   async fetch(req, env) {
     const h = cors(env, req), url = new URL(req.url), path = url.pathname.replace(/\/+$/, '') || '/';
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: h });
     try {
+      if (path.startsWith('/ptv/') && req.method === 'GET') return ptvRoute(path, url, env, req, h);
       if (path === '/hit' && req.method === 'POST') { try { await recordHit(req, env); } catch (e) { } return new Response(null, { status: 204, headers: h }); }
       if (path === '/stats/login' && req.method === 'POST') return statsLogin(req, env, h);
       if (path === '/stats' && req.method === 'GET') { if (!(await statsAuthed(req, env))) return json({ error: 'unauthorised' }, 401, h); return statsData(url, env, h); }
