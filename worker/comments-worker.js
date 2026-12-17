@@ -188,7 +188,14 @@ async function ptvRoute(path, url, env, req, h) {
       const q = (url.searchParams.get('q') || '').replace(/[^\p{L}\p{N} '.&-]/gu, '').trim().slice(0, 40);
       if (q.length < 2) return json({ stops: [] }, 200, h);
       const d = await ptvGet(env, '/v3/search/' + encodeURIComponent(q) + '?route_types=0&route_types=1&route_types=2&route_types=3&include_outlets=false&match_stop_by_suburb=true&match_route_by_suburb=false', 3600);
-      const stops = (d.stops || []).slice(0, 12).map(s => ({ id: s.stop_id, name: s.stop_name, suburb: s.stop_suburb || '', type: s.route_type }));
+      const stops = (d.stops || []).slice(0, 12).map(s => ({ id: s.stop_id, name: s.stop_name, suburb: s.stop_suburb || '', type: s.route_type, lat: s.stop_latitude || 0, lon: s.stop_longitude || 0 }));
+      return out({ stops }, 300);
+    }
+    if (path === '/ptv/nearby') {
+      const lat = parseFloat(url.searchParams.get('lat')), lon = parseFloat(url.searchParams.get('lon'));
+      if (!(lat > -40 && lat < -33 && lon > 140 && lon < 151)) return json({ error: 'outside Victoria' }, 400, h);
+      const d = await ptvGet(env, '/v3/stops/location/' + lat.toFixed(3) + ',' + lon.toFixed(3) + '?route_types=0&route_types=1&route_types=2&max_results=18&max_distance=1500', 600);
+      const stops = (d.stops || []).slice(0, 18).map(x => ({ id: x.stop_id, name: x.stop_name, suburb: x.stop_suburb || '', type: x.route_type, lat: x.stop_latitude, lon: x.stop_longitude, dist: Math.round(x.stop_distance || 0) }));
       return out({ stops }, 300);
     }
     if (path === '/ptv/departures') {
@@ -223,7 +230,9 @@ async function incRoute(url, env, req, h) {
       const r = await fetch(env.INCIDENTS_URL || INC_URL, { headers: { Accept: 'application/json' } }); if (!r.ok) throw new Error('inc ' + r.status);
       const j = await r.json(), arr = Array.isArray(j) ? j : (j.features || j.results || j.incidents || []);
       const str = v => (typeof v === 'string' ? v : v == null ? '' : String(v)).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
-      const items = arr.map(f => { const p = f.properties || f; return { id: str(p.id || p.sourceId || p.incidentNo), title: str(p.title || p.name || p.category2), category: str(p.category1 || p.feedType || p.category2), status: str(p.status), location: str(p.location || p.text), updated: str(p.updated || p.updateDate || p.created), source: str(p.sourceOrg || p.sourceTitle), size: str(p.sizeFmt || p.size) }; }).filter(x => x.title || x.category);
+      const pt = g => { if (!g) return null; if (g.geometries) return pt(g.geometries[0]); let c = g.coordinates; while (Array.isArray(c) && Array.isArray(c[0])) c = c[0]; return Array.isArray(c) && typeof c[0] === 'number' ? { lon: c[0], lat: c[1] } : null; };
+      const lvl = t => { const m = /emergency warning|watch and act|advice|community information|evacuate/i.exec(t); return m ? m[0].replace(/\b\w/g, c => c.toUpperCase()) : ''; };
+      const items = arr.map(f => { const p = f.properties || f, xy = pt(f.geometry) || (isFinite(+p.lat) && isFinite(+p.lon) ? { lat: +p.lat, lon: +p.lon } : null); return { lat: xy && xy.lat > -40 && xy.lat < -33 && xy.lon > 140 && xy.lon < 151 ? xy.lat : null, lon: xy && xy.lat > -40 && xy.lat < -33 && xy.lon > 140 && xy.lon < 151 ? xy.lon : null, level: lvl([p.title, p.status, p.category2, p.webHeadline, p.webBody, p.text].map(str).join(' ')), id: str(p.id || p.sourceId || p.incidentNo), title: str(p.title || p.name || p.category2), category: str(p.category1 || p.feedType || p.category2), status: str(p.status), location: str(p.location || p.text), updated: str(p.updated || p.updateDate || p.created), source: str(p.sourceOrg || p.sourceTitle), size: str(p.sizeFmt || p.size) }; }).filter(x => x.title || x.category);
       if (arr.length && !items.length) throw new Error('unrecognised feed'); // never show "no incidents" when we simply could not read it
       data = { incidents: items.slice(0, 80), total: items.length, fetched: new Date().toISOString() };
       if (cache) await cache.put(key, new Response(JSON.stringify(data), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'max-age=60' } }));
