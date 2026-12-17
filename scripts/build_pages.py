@@ -37,7 +37,7 @@ def make(slug, name, label):
     t = t.replace('<head>', f'<head>\n<base href="../">\n<link rel="canonical" href="https://statewatchvictoria.com/{slug}/">', 1)
     if slug in ('public-transport', 'incidents'):
         pid, h2, sub = ('ptv', 'Travel status', 'Live departures and current disruptions across Melbourne\'s train, tram and bus network.') if slug == 'public-transport' else ('inc', 'Live incidents', 'Current emergency incidents across Victoria, as published by VicEmergency and the emergency services.')
-        t = t.replace('<main class="inner">', '<main class="inner">\n  <section class="nr-sec" id="%s" aria-labelledby="%s-h" hidden>\n    <div class="pv-head"><h2 id="%s-h">%s</h2><p>%s</p></div>\n    <div id="%s-root"></div>\n  </section>\n' % (pid, pid, pid, h2, sub, pid), 1)
+        t = t.replace('<main class="inner">', '<main class="inner">\n  <section class="nr-sec" id="%s" aria-labelledby="%s-h">\n    <div class="pv-head"><h2 id="%s-h">%s</h2><p>%s</p></div>\n    <div id="%s-root"></div>\n  </section>\n' % (pid, pid, pid, h2, sub, pid), 1)
         t = t.replace('<link rel="stylesheet" href="assets/pulse.css">', '<link rel="stylesheet" href="assets/pulse.css">\n<link rel="stylesheet" href="assets/ptv.css">', 1)
         t = t.replace('<script src="assets/newsroom.js"></script>', '<script src="assets/newsroom.js"></script>\n<script src="assets/ptv.js" defer></script>', 1)
     return t

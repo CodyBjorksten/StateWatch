@@ -65,7 +65,10 @@
     if (stop) { board.innerHTML = head() + '<p class="pv-empty">Loading…</p>'; loadBoard(); }
     timer = setInterval(function () { if (document.hidden) return; loadBoard(); }, 30000); setInterval(function () { if (!document.hidden) loadDis(); }, 120000);
     if (window.SWT && SWT.event) SWT.event('ptv_view');
-  }).catch(function () { /* not configured or offline: stay hidden */ });
+  }).catch(function (e) {
+    var why = e && e.off ? 'Live departures and disruptions are being switched on and will appear here shortly.' : 'Live departures and disruptions could not be loaded just now.';
+    root.innerHTML = '<div class="pv-card"><h3>Travel status</h3><p class="pv-empty">' + why + ' In the meantime, check the official <a href="https://www.ptv.vic.gov.au/disruptions/disruptions-information/" target="_blank" rel="noopener">PTV disruptions page</a> before you travel.</p></div>';
+  });
 })();
 
 /* Live incidents panel (Incidents page) */
@@ -91,7 +94,7 @@
   }
   function load(first) {
     fetch(API + '/incidents').then(function (r) { if (!r.ok) throw new Error(); return r.json(); }).then(function (d) { data = d; sec.hidden = false; draw(); })
-      .catch(function () { if (first) sec.hidden = true; else root.querySelector('#inc-meta').textContent = 'Could not refresh just now. Showing the last update.'; });
+      .catch(function () { if (first) root.innerHTML = '<div class="pv-card"><h3>Live incidents</h3><p class="pv-empty">The live incident list could not be loaded just now. For current incidents and warnings go to <a href="https://www.emergency.vic.gov.au/respond/" target="_blank" rel="noopener">VicEmergency</a>. In an emergency call 000.</p></div>'; else root.querySelector('#inc-meta').textContent = 'Could not refresh just now. Showing the last update.'; });
   }
   load(true); setInterval(function () { if (!document.hidden) load(false); }, 60000);
 })();
