@@ -5,8 +5,8 @@ import re, html, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SECTIONS = [  # slug, stored name, label  (keep in sync with SW.nav in assets/config.js)
  ('melbourne','Melbourne','Melbourne'),('victoria','Victoria','Victoria'),('australia','Australia Wide','Australia'),('politics','Politics & Government','Politics'),
- ('business','Business & Cost of Living','Business'),('transport','Transport','Transport'),('justice','Crime & Courts','Crime & Justice'),
- ('emergencies','Emergencies','Emergencies'),('cyber-security','Cyber Security','Cyber Security'),('community','Community','Community'),('analysis','Explainers','Analysis')]
+ ('business','Business & Cost of Living','Business'),('transport','Transport','Transport'),('public-transport','Public Transport','Public Transport'),('justice','Crime & Courts','Crime & Justice'),
+ ('emergencies','Emergencies','Emergencies'),('incidents','Incidents','Incidents'),('cyber-security','Cyber Security','Cyber Security'),('community','Community','Community'),('analysis','Explainers','Analysis')]
 E = html.escape
 PAGES = ['shelves','index','newsroom','story','live','cyber','about','contact']
 items = [('newsroom.html','Just In')] + [(s+'/',l) for s,_,l in SECTIONS]
@@ -35,8 +35,9 @@ def make(slug, name, label):
     t = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{E(label)} news from StateWatch Victoria: independent reporting on Melbourne and Victoria.">', t, count=1)
     t = t.replace('<script src="assets/config.js"></script>', '<script>window.SW_PAGE={slug:"%s",name:"%s"};</script>\n<script src="assets/config.js"></script>' % (slug, name.replace('"','')), 1)
     t = t.replace('<head>', f'<head>\n<base href="../">\n<link rel="canonical" href="https://statewatchvictoria.com/{slug}/">', 1)
-    if slug == 'transport':
-        t = t.replace('<main class="inner">', '<main class="inner">\n  <section class="nr-sec" id="ptv" aria-labelledby="ptv-h" hidden>\n    <div class="pv-head"><h2 id="ptv-h">Travel status</h2><p>Live departures and current disruptions across Melbourne\'s train, tram and bus network.</p></div>\n    <div id="ptv-root"></div>\n  </section>\n', 1)
+    if slug in ('public-transport', 'incidents'):
+        pid, h2, sub = ('ptv', 'Travel status', 'Live departures and current disruptions across Melbourne\'s train, tram and bus network.') if slug == 'public-transport' else ('inc', 'Live incidents', 'Current emergency incidents across Victoria, as published by VicEmergency and the emergency services.')
+        t = t.replace('<main class="inner">', '<main class="inner">\n  <section class="nr-sec" id="%s" aria-labelledby="%s-h" hidden>\n    <div class="pv-head"><h2 id="%s-h">%s</h2><p>%s</p></div>\n    <div id="%s-root"></div>\n  </section>\n' % (pid, pid, pid, h2, sub, pid), 1)
         t = t.replace('<link rel="stylesheet" href="assets/pulse.css">', '<link rel="stylesheet" href="assets/pulse.css">\n<link rel="stylesheet" href="assets/ptv.css">', 1)
         t = t.replace('<script src="assets/newsroom.js"></script>', '<script src="assets/newsroom.js"></script>\n<script src="assets/ptv.js" defer></script>', 1)
     return t

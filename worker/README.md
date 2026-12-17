@@ -62,3 +62,7 @@ Add two **secrets** to the Worker: `PTV_DEVID` (your developer ID) and `PTV_KEY`
 Until both exist the endpoints answer 503 and the panel stays hidden on the site. Check: `<worker url>/ptv/disruptions` opened directly says `forbidden` (only the site's own pages are allowed).
 Responses are cached (departures 15s, disruptions 90s) so traffic does not use up the key's quota or KV writes.
 The page carries the required attribution: "Licensed from Public Transport Victoria under a Creative Commons Attribution 4.0 International Licence."
+
+## Live incidents
+
+`GET /incidents` reads Victoria's public incident feed (`https://data.emergency.vic.gov.au/Show?pageId=getIncidentJSON`, override with the optional text variable `INCIDENTS_URL`), strips markup, caches it for 60 seconds and serves it to the Incidents page. No key is needed. If the feed cannot be read, the panel hides itself rather than claim there are no incidents.

@@ -211,11 +211,33 @@ async function ptvRoute(path, url, env, req, h) {
   return json({ error: 'not found' }, 404, h);
 }
 
+/* ---- Live incidents (VicEmergency developer feed, published by Emergency Management Victoria) ---- */
+const INC_URL = 'https://data.emergency.vic.gov.au/Show?pageId=getIncidentJSON';
+async function incRoute(url, env, req, h) {
+  const origin = req.headers.get('Origin') || '', allow = (env.ALLOW_ORIGIN || '').split(',').map(s => s.trim()).filter(Boolean);
+  if (!allow.includes(origin)) return json({ error: 'forbidden' }, 403, h);
+  try {
+    const cache = typeof caches !== 'undefined' ? caches.default : null, key = new Request('https://inc.cache.invalid/v1');
+    let data = null; const hit = cache && await cache.match(key); if (hit) data = await hit.json();
+    if (!data) {
+      const r = await fetch(env.INCIDENTS_URL || INC_URL, { headers: { Accept: 'application/json' } }); if (!r.ok) throw new Error('inc ' + r.status);
+      const j = await r.json(), arr = Array.isArray(j) ? j : (j.features || j.results || j.incidents || []);
+      const str = v => (typeof v === 'string' ? v : v == null ? '' : String(v)).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+      const items = arr.map(f => { const p = f.properties || f; return { id: str(p.id || p.sourceId || p.incidentNo), title: str(p.title || p.name || p.category2), category: str(p.category1 || p.feedType || p.category2), status: str(p.status), location: str(p.location || p.text), updated: str(p.updated || p.updateDate || p.created), source: str(p.sourceOrg || p.sourceTitle), size: str(p.sizeFmt || p.size) }; }).filter(x => x.title || x.category);
+      if (arr.length && !items.length) throw new Error('unrecognised feed'); // never show "no incidents" when we simply could not read it
+      data = { incidents: items.slice(0, 80), total: items.length, fetched: new Date().toISOString() };
+      if (cache) await cache.put(key, new Response(JSON.stringify(data), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'max-age=60' } }));
+    }
+    return json(data, 200, Object.assign({}, h, { 'Cache-Control': 'public, max-age=45' }));
+  } catch (e) { return json({ error: 'upstream' }, 502, h); }
+}
+
 export default {
   async fetch(req, env) {
     const h = cors(env, req), url = new URL(req.url), path = url.pathname.replace(/\/+$/, '') || '/';
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: h });
     try {
+      if (path === '/incidents' && req.method === 'GET') return incRoute(url, env, req, h);
       if (path.startsWith('/ptv/') && req.method === 'GET') return ptvRoute(path, url, env, req, h);
       if (path === '/hit' && req.method === 'POST') { try { await recordHit(req, env); } catch (e) { } return new Response(null, { status: 204, headers: h }); }
       if (path === '/stats/login' && req.method === 'POST') return statsLogin(req, env, h);

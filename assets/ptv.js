@@ -67,3 +67,31 @@
     if (window.SWT && SWT.event) SWT.event('ptv_view');
   }).catch(function () { /* not configured or offline: stay hidden */ });
 })();
+
+/* Live incidents panel (Incidents page) */
+(function () {
+  'use strict';
+  var API = (window.SW && SW.commentsApi || '').replace(/\/$/, ''), root = document.getElementById('inc-root'), sec = document.getElementById('inc');
+  if (!API || !root || !sec) return;
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var cat = 'All', data = null;
+  root.innerHTML = '<div class="pv-card"><div class="pv-tabs" id="inc-tabs" role="tablist"></div><div id="inc-list"></div><p class="pv-empty" id="inc-meta"></p></div>' +
+    '<p class="pv-src">Incident information is shown as published by VicEmergency and Victoria\'s emergency services and can change quickly. It is not a warning service. In an emergency call <strong>000</strong>. For warnings and advice go to <a href="https://www.emergency.vic.gov.au/respond/" target="_blank" rel="noopener">VicEmergency</a> or the <a href="https://www.cfa.vic.gov.au/" target="_blank" rel="noopener">CFA</a>.</p>';
+  function ago(iso) { var t = new Date(iso); if (isNaN(t)) return iso ? String(iso).slice(0, 40) : ''; var m = Math.round((Date.now() - t) / 60000); return m < 2 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : new Intl.DateTimeFormat('en-AU', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', timeZone: 'Australia/Melbourne' }).format(t); }
+  function draw() {
+    var cats = ['All']; data.incidents.forEach(function (x) { if (x.category && cats.indexOf(x.category) < 0) cats.push(x.category); });
+    if (cats.indexOf(cat) < 0) cat = 'All';
+    var tabs = root.querySelector('#inc-tabs'); tabs.innerHTML = cats.slice(0, 8).map(function (c) { var n = c === 'All' ? data.incidents.length : data.incidents.filter(function (x) { return x.category === c; }).length; return '<button type="button" role="tab" aria-selected="' + (c === cat) + '" data-c="' + esc(c) + '">' + esc(c) + ' <em>' + n + '</em></button>'; }).join('');
+    tabs.onclick = function (e) { var b = e.target.closest('button[data-c]'); if (b) { cat = b.dataset.c; draw(); } };
+    var list = data.incidents.filter(function (x) { return cat === 'All' || x.category === cat; });
+    root.querySelector('#inc-list').innerHTML = list.length ? '<ul class="pv-list inc">' + list.map(function (x) {
+      return '<li><strong>' + esc(x.title || x.category) + '</strong><small class="pv-rt">' + esc([x.category, x.status].filter(Boolean).join(' · ')) + '</small>' + (x.location ? '<p>' + esc(x.location) + '</p>' : '') + '<small>' + esc([x.source, x.size, x.updated ? 'Updated ' + ago(x.updated) : ''].filter(Boolean).join(' · ')) + '</small></li>';
+    }).join('') + '</ul>' : '<p class="pv-empty">Nothing listed in this category in the feed right now.</p>';
+    root.querySelector('#inc-meta').textContent = 'Feed checked ' + ago(data.fetched) + '. Refreshes automatically.';
+  }
+  function load(first) {
+    fetch(API + '/incidents').then(function (r) { if (!r.ok) throw new Error(); return r.json(); }).then(function (d) { data = d; sec.hidden = false; draw(); })
+      .catch(function () { if (first) sec.hidden = true; else root.querySelector('#inc-meta').textContent = 'Could not refresh just now. Showing the last update.'; });
+  }
+  load(true); setInterval(function () { if (!document.hidden) load(false); }, 60000);
+})();

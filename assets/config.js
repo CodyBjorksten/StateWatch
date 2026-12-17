@@ -14,7 +14,7 @@ window.SW = {
      Paste its address here, e.g. 'https://statewatch-comments.yourname.workers.dev'. Leave empty until then:
      the "Ask a question" box falls back to an email to the Media Team. */
   commentsApi: 'https://statewatch-comments.codycontact2.workers.dev',
-  sections: ['Melbourne', 'Victoria', 'Australia Wide', 'Crime & Courts', 'Politics & Government', 'Transport', 'Business & Cost of Living', 'Emergencies', 'Cyber Security', 'Community', 'Explainers']
+  sections: ['Melbourne', 'Victoria', 'Australia Wide', 'Crime & Courts', 'Politics & Government', 'Transport', 'Public Transport', 'Business & Cost of Living', 'Emergencies', 'Incidents', 'Cyber Security', 'Community', 'Explainers']
 };
 
 /* Public section pages. `name` is the value stored on stories (the Desk uses it); `label` is what readers see; `slug` is the clean address (/community, /business, ...). */
@@ -25,8 +25,10 @@ SW.nav = [
   { slug: 'politics',       name: 'Politics & Government',     label: 'Politics' },
   { slug: 'business',       name: 'Business & Cost of Living', label: 'Business' },
   { slug: 'transport',      name: 'Transport',                 label: 'Transport' },
+  { slug: 'public-transport', name: 'Public Transport',        label: 'Public Transport' },
   { slug: 'justice',        name: 'Crime & Courts',            label: 'Crime & Justice' },
   { slug: 'emergencies',    name: 'Emergencies',               label: 'Emergencies' },
+  { slug: 'incidents',      name: 'Incidents',                 label: 'Incidents' },
   { slug: 'cyber-security', name: 'Cyber Security',            label: 'Cyber Security' },
   { slug: 'community',      name: 'Community',                 label: 'Community' },
   { slug: 'analysis',       name: 'Explainers',                label: 'Analysis' }
