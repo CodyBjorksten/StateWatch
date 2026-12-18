@@ -241,11 +241,34 @@ async function incRoute(url, env, req, h) {
   } catch (e) { return json({ error: 'upstream' }, 502, h); }
 }
 
+/* ---- Fire danger ratings and Total Fire Bans (CFA RSS, shown as published) ---- */
+const FD_URL = 'https://www.cfa.vic.gov.au/cfa/rssfeed/tfbfdrforecast_rss.xml';
+async function fdRoute(env, req, h) {
+  const origin = req.headers.get('Origin') || '', allow = (env.ALLOW_ORIGIN || '').split(',').map(s => s.trim()).filter(Boolean);
+  if (!allow.includes(origin)) return json({ error: 'forbidden' }, 403, h);
+  try {
+    const cache = typeof caches !== 'undefined' ? caches.default : null, key = new Request('https://fd.cache.invalid/v1');
+    let data = null; const hit = cache && await cache.match(key); if (hit) data = await hit.json();
+    if (!data) {
+      const r = await fetch(env.FIREDANGER_URL || FD_URL, { headers: { Accept: 'application/rss+xml, application/xml, text/xml' } }); if (!r.ok) throw new Error('fd ' + r.status);
+      const xml = await r.text(), dec = t => t.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&amp;/g, '&');
+      const tag = (b, n) => { const m = new RegExp('<' + n + '[^>]*>([\\s\\S]*?)</' + n + '>', 'i').exec(b); return m ? dec(m[1]) : ''; };
+      const lines = t => t.replace(/<\s*(br|\/p|\/li|\/div|\/tr)\s*\/?>/gi, '\n').replace(/<[^>]*>/g, ' ').split('\n').map(x => x.replace(/\s+/g, ' ').trim()).filter(Boolean).slice(0, 40);
+      const items = (xml.match(/<item[\s\S]*?<\/item>/gi) || []).slice(0, 12).map(b => ({ title: lines(tag(b, 'title')).join(' '), lines: lines(tag(b, 'description')), date: tag(b, 'pubDate').trim(), link: tag(b, 'link').trim() }));
+      if (!items.length) throw new Error('unrecognised feed');
+      data = { items, channel: lines(tag(xml.replace(/<item[\s\S]*<\/item>/gi, ''), 'title')).join(' '), fetched: new Date().toISOString() };
+      if (cache) await cache.put(key, new Response(JSON.stringify(data), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'max-age=300' } }));
+    }
+    return json(data, 200, Object.assign({}, h, { 'Cache-Control': 'public, max-age=120' }));
+  } catch (e) { return json({ error: 'upstream' }, 502, h); }
+}
+
 export default {
   async fetch(req, env) {
     const h = cors(env, req), url = new URL(req.url), path = url.pathname.replace(/\/+$/, '') || '/';
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: h });
     try {
+      if (path === '/firedanger' && req.method === 'GET') return fdRoute(env, req, h);
       if (path === '/incidents' && req.method === 'GET') return incRoute(url, env, req, h);
       if (path.startsWith('/ptv/') && req.method === 'GET') return ptvRoute(path, url, env, req, h);
       if (path === '/hit' && req.method === 'POST') { try { await recordHit(req, env); } catch (e) { } return new Response(null, { status: 204, headers: h }); }

@@ -136,7 +136,7 @@
   /* ============================ INCIDENTS ============================ */
   (function () {
     var root = $('#inc-root'), sec = $('#inc'); if (!API || !root || !sec) return;
-    var cat = 'All', data = null, map = null, layer = null, markers = [], mapOk = false;
+    var cat = 'All', catInit = false, data = null, map = null, layer = null, markers = [], mapOk = false;
     var ICON = function (x) { var t = (x.category + ' ' + x.title).toLowerCase(); return /fire|burn|smoke|blaze/.test(t) ? 'fire' : /flood|storm|rain|wind|tree|weather|hail/.test(t) ? 'wx' : /crash|rescue|road|accident|vehicle|collision/.test(t) ? 'road' : 'other'; };
     var LV = function (l) { return /emergency|evacuate/i.test(l) ? 'em' : /watch/i.test(l) ? 'wa' : 'ad'; };
     root.innerHTML = '<div class="lv-stats" id="inc-stats" aria-live="polite"></div><div class="lv-tools"><div class="pv-tabs" id="inc-tabs" role="tablist"></div></div>' +
@@ -156,6 +156,7 @@
     }
     function draw() {
       var cats = ['All']; data.incidents.forEach(function (x) { if (x.category && cats.indexOf(x.category) < 0) cats.push(x.category); });
+      if (!catInit) { catInit = true; var fc = cats.filter(function (c) { return /fire/i.test(c); })[0]; if (fc) cat = fc; }
       if (cats.indexOf(cat) < 0) cat = 'All';
       var fires = data.incidents.filter(function (x) { return ICON(x) === 'fire'; }).length, warns = data.incidents.filter(function (x) { return x.level; }).length;
       $('#inc-stats').innerHTML = [[data.incidents.length, 'Current incidents', ''], [fires, 'Fires', 'fire'], [warns, 'With a warning level', 'warn'], ['<span class="sm">' + esc(ago(data.fetched)) + '</span>', 'Feed checked', '']].map(function (a) { return '<div class="lv-stat ' + a[2] + '"><b>' + a[0] + '</b><span>' + a[1] + '</span></div>'; }).join('');

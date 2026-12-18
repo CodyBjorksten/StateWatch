@@ -8,8 +8,8 @@
   /* ---- current page ---- */
   function slug() { var f = (location.pathname.split('/').pop() || 'index').replace(/\.html$/, '') || 'index'; return f; }
   var f = slug(), page = (window.SW_PAGE && SW_PAGE.slug) || f;
-  var dockKey = ({ index: 'home', latest: 'latest', story: 'latest', newsroom: 'latest', live: 'live', cyber: 'cyber', about: 'about' })[page] || '';
-  Array.prototype.forEach.call(bar.querySelectorAll('.dk-links a'), function (a) { if (a.dataset.k === dockKey && dockKey && !(window.SW_PAGE)) a.setAttribute('aria-current', 'page'); });
+  var dockKey = ({ index: 'home', story: 'updates', newsroom: 'updates', live: 'live', about: 'about', fires: 'fires', 'fire-danger': 'fire-danger' })[page] || '';
+  Array.prototype.forEach.call(bar.querySelectorAll('.dk-links a'), function (a) { if (a.dataset.k === dockKey && dockKey) a.setAttribute('aria-current', 'page'); });
   Array.prototype.forEach.call(document.querySelectorAll('.pm-s a'), function (a) { if (a.dataset.k === page) a.setAttribute('aria-current', 'page'); });
 
   /* ---- menu ---- */
@@ -42,8 +42,8 @@
   }
   function pages() {
     var nav = (window.SW && SW.nav) || [];
-    return [{ t: 'Home', k: 'Page', href: './' }, { t: 'Just In', k: 'Page', href: 'newsroom.html' }, { t: 'Live coverage', k: 'Page', href: 'live.html' }, { t: 'Cyber tracker', k: 'Page', href: 'cyber.html' }, { t: 'About and standards', k: 'Page', href: 'about.html' }, { t: 'Send a tip', k: 'Page', href: 'contact.html?to=media' }, { t: 'Contact', k: 'Page', href: 'contact.html' }]
-      .concat(nav.map(function (n) { return { t: n.label, k: 'Section', href: './' + n.slug }; }));
+    return [{ t: 'Home', k: 'Page', href: './' }, { t: 'Situation updates', k: 'Page', href: 'newsroom.html' }, { t: 'About and standards', k: 'Page', href: 'about.html' }, { t: 'Send information', k: 'Page', href: 'contact.html?to=media' }, { t: 'Contact', k: 'Page', href: 'contact.html' }]
+      .concat(nav.map(function (n) { return { t: n.label, k: 'Page', href: n.href || './' + n.slug }; }));
   }
   function draw() {
     var s = q.value.trim().toLowerCase(), all = pages();
