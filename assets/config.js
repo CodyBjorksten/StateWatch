@@ -22,7 +22,8 @@ SW.nav = [
   { slug: 'fires',             name: 'Live Fires',          label: 'Live Fires',          href: 'fires/' },
   { slug: 'fire-danger',       name: 'Fire Danger',         label: 'Fire Danger',         href: 'fire-danger/' },
   { slug: 'live',              name: 'Live Coverage',       label: 'Live Coverage',       href: 'live.html' },
-  { slug: 'prepare',           name: 'Prepare and Warnings',label: 'Prepare and Warnings',href: 'prepare/' },
+  { slug: 'warning-levels',   name: 'Warning Levels',     label: 'Warning Levels',     href: 'warning-levels/' },
+  { slug: 'prepare',           name: 'Prepare',            label: 'Prepare',            href: 'prepare/' },
   { slug: 'public-transport',  name: 'Public Transport',    label: 'Public Transport (Coming soon)', href: 'public-transport/' }
 ];
 SW.secBy = function (v) { var k = String(v || '').toLowerCase(); for (var i = 0; i < SW.nav.length; i++) { var n = SW.nav[i]; if (n.slug === k || n.name.toLowerCase() === k || n.label.toLowerCase() === k) return n; } return null; };
