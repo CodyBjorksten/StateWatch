@@ -7,7 +7,7 @@ window.SW = {
   mediaEmail: 'media@statewatchvictoria.com',
   /* Live coverage channels. Each has its own file on the newsroom branch and its own page on the site. */
   channels: {
-    general: { file: 'live.json', label: 'Main newsroom', page: 'live.html' },
+    general: { file: 'live.json', label: 'Bushfire coverage', page: 'live.html' },
     cyber:   { file: 'live-cyber.json', label: 'Cyber attacks', page: 'live.html?ch=cyber' }
   },
   /* Reader comments need the small free Cloudflare Worker in /worker (see worker/README.md).

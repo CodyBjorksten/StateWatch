@@ -258,11 +258,29 @@
     ['paused', 'Paused', 'A short break. Readers see a banner saying when you are back.'],
     ['ended', 'Ended', 'Coverage is finished. The page stays up as a record.']
   ];
+  function fireForm(f) {
+    f = f || {};
+    var lv = ['', 'Advice', 'Watch and Act', 'Emergency Warning'], st = ['', 'Going', 'Being controlled', 'Under control', 'Safe'];
+    function opt(a, v) { return a.map(function (x) { return '<option value="' + esc(x) + '"' + (x === (v || '') ? ' selected' : '') + '>' + esc(x || 'Not set') + '</option>'; }).join(''); }
+    return '<fieldset class="ffire"><legend>Fire details</legend>' +
+      '<label class="f">Fire name<input class="in" id="f-name" maxlength="80" placeholder="e.g. Heathcote fire" value="' + esc(f.name || '') + '"></label>' +
+      '<label class="f">Location<input class="in" id="f-loc" maxlength="120" placeholder="e.g. Heathcote, Greater Bendigo" value="' + esc(f.location || '') + '"></label>' +
+      '<label class="f">Warning level<select class="in" id="f-lvl">' + opt(lv, f.level) + '</select></label>' +
+      '<label class="f">Fire status<select class="in" id="f-st">' + opt(st, f.status) + '</select></label>' +
+      '<label class="f">Size<input class="in" id="f-size" maxlength="40" placeholder="e.g. 1,200 hectares" value="' + esc(f.size || '') + '"></label>' +
+      '<label class="f">Official information link<small>VicEmergency or CFA page. Must start with https://</small><input class="in" id="f-url" maxlength="300" placeholder="https://" value="' + esc(f.url || '') + '"></label></fieldset>';
+  }
+  function readFire() {
+    var u = ($('#f-url').value || '').trim(); if (u && !/^https:\/\//i.test(u)) throw new Error('Official link must start with https://');
+    var f = { name: $('#f-name').value.trim(), location: $('#f-loc').value.trim(), level: $('#f-lvl').value, status: $('#f-st').value, size: $('#f-size').value.trim(), url: u };
+    return (f.name || f.location || f.level || f.status || f.size || f.url) ? f : null;
+  }
   function renderLive() {
     var d = S.live, ev = d.event, el = $('#live-state');
     if (!ev) {
       el.innerHTML = '<h2>Start live coverage: ' + esc(SW.channels[S.ch].label) + '</h2><p class="sub">Only one live event runs at a time on this channel. ' + (S.ch === 'cyber' ? 'Readers see it on the Cyber Attacks page, the Newsroom and the site banner.' : 'Readers see it at the top of the Newsroom and in the site banner.') + '</p>' +
-        '<label class="f">Live coverage title<input class="in" id="l-title" maxlength="140" placeholder="e.g. Bushfire near Heathcote: live updates"></label>' +
+        '<label class="f">Live coverage title<input class="in" id="l-title" maxlength="140" placeholder="e.g. Heathcote bushfire: live updates"></label>' +
+        fireForm() +
         '<label class="f">What we know<small>The summary readers see first. Keep it short and factual.</small><textarea class="in" id="l-sum" data-editor style="min-height:110px"></textarea></label>' +
         '<div class="row-btn"><button class="btn primary" id="l-go" type="button">Go live</button><span class="status" id="l-status" role="status"></span></div>';
       mountEditors(el);
@@ -272,7 +290,7 @@
     el.innerHTML = '<h2><span class="pill-ok ' + st + '">' + esc(NR.STATUS[st].badge) + '</span>Coverage settings · ' + esc(SW.channels[S.ch].label) + '</h2><p class="sub">Choose what readers see. You can change this at any time.</p>' +
       '<div class="stsel" role="group" aria-label="Coverage status">' + STS.map(function (x) { return '<button type="button" class="s-' + x[0] + '" data-st="' + x[0] + '" aria-pressed="' + (x[0] === st) + '"><span><i></i>' + x[1] + '</span><small>' + x[2] + '</small></button>'; }).join('') + '</div>' +
       '<label class="f" id="resume-f"' + (st === 'paused' ? '' : ' hidden') + '>Back-at note <small>Shown to readers while paused, e.g. "Back at 10:00 AM Melbourne time".</small><input class="in" id="l-resume" maxlength="140" value="' + esc(ev.resume || '') + '"></label>' +
-      '<label class="f">Title<input class="in" id="l-title" maxlength="140" value="' + esc(ev.title) + '"></label>' +
+      '<label class="f">Title<input class="in" id="l-title" maxlength="140" value="' + esc(ev.title) + '"></label>' + fireForm(ev.fire) +
       '<label class="f">What we know<small>The summary readers see first.</small><textarea class="in" id="l-sum" data-editor style="min-height:110px">' + esc(ev.summary || '') + '</textarea></label>' +
       '<div class="row-btn"><button class="btn dark" id="l-save" type="button">Save details</button>' +
       '<button class="btn line" id="l-arch" type="button">Archive and start new coverage</button><button class="btn danger" id="l-del" type="button">Delete coverage</button><a class="btn line" href="' + esc(SW.channels[S.ch].page) + '" target="_blank" rel="noopener">Open live page</a><span class="status" id="l-status" role="status"></span></div>';
@@ -397,6 +415,9 @@
   });
   var TPL = {
     warning: '!alert **Official warning:** \n\nSource: ',
+    change: '**Conditions change:** \n\nWind: \nFire behaviour: \nAffected communities: ',
+    relief: '!success **Relief centre:** \n\nLocation: \nOpen: ',
+    road: '**Road closure:** \n\nRoad: \nBetween: ',
     source: '> \n> — ',
     unconfirmed: '!warning **Unconfirmed:** StateWatch has not been able to verify this independently. We will update when it is confirmed.',
     confirmed: '!success **Confirmed:** ',
@@ -596,10 +617,10 @@
     var btn = t.closest('button'); if (!btn) return;
     switch (btn.id) {
       case 'l-go': run(btn, '#l-status', function () {
-        var title = $('#l-title').value.trim(); if (!title) throw new Error('Add a title.');
-        return mutLive(function (d) { if (d.event) throw new Error('Coverage is already running.'); d.event = { id: slug(title) + '-' + uid().slice(-4), title: title, summary: $('#l-sum').value.trim(), status: 'live', started: now(), ended: null }; d.posts = []; }, 'Start live coverage').then(renderLive);
+        var title = $('#l-title').value.trim(); if (!title) throw new Error('Add a title.'); var fire = readFire();
+        return mutLive(function (d) { if (d.event) throw new Error('Coverage is already running.'); d.event = { id: slug(title) + '-' + uid().slice(-4), title: title, summary: $('#l-sum').value.trim(), fire: fire, status: 'live', started: now(), ended: null }; d.posts = []; }, 'Start live coverage').then(renderLive);
       }, 'You are live.'); break;
-      case 'l-save': run(btn, '#l-status', function () { var title = $('#l-title').value.trim(), sum = $('#l-sum').value.trim(), rs = ($('#l-resume') || { value: '' }).value.trim(); return mutLive(function (d) { d.event.title = title || d.event.title; d.event.summary = sum; if (d.event.status === 'paused') d.event.resume = rs; }, 'Edit live details').then(renderLive); }, 'Saved.'); break;
+      case 'l-save': run(btn, '#l-status', function () { var title = $('#l-title').value.trim(), sum = $('#l-sum').value.trim(), rs = ($('#l-resume') || { value: '' }).value.trim(), fire = readFire(); return mutLive(function (d) { d.event.fire = fire; d.event.title = title || d.event.title; d.event.summary = sum; if (d.event.status === 'paused') d.event.resume = rs; }, 'Edit live details').then(renderLive); }, 'Saved.'); break;
       case 'l-del': if (confirm('Permanently delete this live coverage and all ' + S.live.posts.length + ' of its updates? This cannot be undone. Use "Archive" instead if you want to keep a record.') && confirm('Last check: delete "' + S.live.event.title + '" for good?')) run(btn, '#l-status', function () {
         var id = S.live.event.id;
         return mutLive(function (d) { d.event = null; d.posts = []; d.archive = d.archive.filter(function (x) { return x.id !== id; }); }, 'Delete live coverage').then(function () { return delFile('live/' + id + '.json').catch(function () { }); }).then(renderLive);

@@ -93,15 +93,23 @@
     main.innerHTML = '<div class="inner"><div class="empty lempty"><b>' + esc(msg) + '</b>When our Live News team covers a developing story it will appear here, and update automatically.<p style="margin:16px 0 0"><a class="btn primary" href="newsroom.html">Back to the Newsroom</a></p></div>' + pastHtml() + '</div>';
     L.shell = null;
   }
+  function fireHtml(f) {
+    if (!f) return '';
+    var cls = { 'Advice': 'ad', 'Watch and Act': 'wa', 'Emergency Warning': 'em' }[f.level] || '';
+    var u = /^https:\/\//i.test(f.url || '') ? f.url : '';
+    var bits = [['Location', f.location], ['Status', f.status], ['Size', f.size]].filter(function (x) { return x[1]; }).map(function (x) { return '<div><small>' + x[0] + '</small><b>' + esc(x[1]) + '</b></div>'; }).join('');
+    return '<div class="fstrip">' + (f.level ? '<span class="flv ' + cls + '">' + esc(f.level) + '</span>' : '') + (f.name ? '<strong class="fnm">' + esc(f.name) + '</strong>' : '') + '<div class="fbits">' + bits + '</div>' +
+      '<p class="f000">In an emergency call <b>000</b>.' + (u ? ' <a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">Official information</a>' : '') + '</p></div>';
+  }
   function renderShell() {
     var ev = L.data && L.data.event; if (!ev) return renderEmpty(archId ? 'That coverage could not be found' : 'No live coverage right now');
     var s = statusOf(), plainSum = NR.plain(ev.summary, 9999);
-    L.shell = [ev.id, s, ev.title, ev.summary, ev.resume].join('|');
+    L.shell = [ev.id, s, ev.title, ev.summary, ev.resume, JSON.stringify(ev.fire || '')].join('|');
     document.body.dataset.status = s;
     $('#sb-tag').className = 'lv ' + s; $('#sb-tag').innerHTML = '<i></i>' + esc(NR.STATUS[s].badge); $('#sb-title').textContent = ev.title; $('#stickybar').hidden = false;
     setTitle();
     main.innerHTML = '<section class="lhead"><div class="inner"><a class="crumb" href="' + (CH === 'cyber' ? 'cyber.html' : 'newsroom.html') + '">← ' + (CH === 'cyber' ? 'Cyber attacks' : 'Newsroom') + '</a><div class="lrow">' + badgeHtml(true) + '</div><h1>' + esc(ev.title) + '</h1>' +
-      '<div class="lstats" id="lstats">' + statsHtml() + '</div>' +
+      fireHtml(ev.fire) + '<div class="lstats" id="lstats">' + statsHtml() + '</div>' +
       (ev.summary ? '<div class="know' + (plainSum.length > 420 ? ' long' : '') + '" id="know"><h2>What we know</h2><div class="kt rt" id="kt">' + NR.md(ev.summary) + '</div>' + (plainSum.length > 420 ? '<button type="button" id="know-btn" aria-expanded="false">Read more</button>' : '') + '</div>' : '') +
       '<div class="lactions">' + (s !== 'ended' && !archId ? '<button class="btn primary" id="ask" type="button">Ask a question</button>' : '') + '<button class="btn ghost" id="top-copy" type="button">Copy link</button></div></div></section>' +
       '<div class="inner"><div class="lmain"><div id="col"><div id="notice">' + noticeHtml() + '</div><h2 class="uh">Live updates</h2>' +
@@ -150,7 +158,7 @@
     if (!d || !d.event) { L.data = d; renderEmpty(archId ? 'That coverage could not be found' : 'No live coverage right now'); return; }
     L.archive = d.archive || L.archive;
     var prev = L.data; L.data = d;
-    var sig = [d.event.id, d.event.status, d.event.title, d.event.summary, d.event.resume].join('|');
+    var sig = [d.event.id, d.event.status, d.event.title, d.event.summary, d.event.resume, JSON.stringify(d.event.fire || '')].join('|');
     if (!prev || !prev.event || sig !== L.shell) { L.seen = null; L.queued = 0; L.hold = null; renderShell(); queuePill(); handleHash(); return; }
     var fresh = {}, n = 0; d.posts.forEach(function (p) { if (!L.seen[p.id]) { fresh[p.id] = 1; n++; } });
     var sigP = function (x) { return (x.posts || []).map(function (p) { return p.id + '~' + (p.edited || '') + '~' + p.kind; }).join(); };
