@@ -10,17 +10,14 @@
 
   /* ---------- Fire Danger page ---------- */
   var fd = $('#fd-root');
-  if (fd && API) {
-    get('/firedanger').then(function (d) {
-      fd.innerHTML = '<div class="fd-grid">' + d.items.map(function (it) {
-        var all = [it.title].concat(it.lines), top = ''; all.forEach(function (l) { var r = rating(l); if ((RANK[r] || 0) > (RANK[top] || -1)) top = r; });
-        var u = safeUrl(it.link);
-        return '<article class="fx-card fd-card' + (top ? ' r-' + (top === 'catastrophic' ? 'cat' : top === 'extreme' ? 'ext' : top === 'high' || top === 'severe' ? 'high' : 'mod') : '') + '"><span class="fx-k">' + esc(top ? top : 'Forecast') + '</span><h3>' + esc(it.title) + '</h3>' +
-          (it.lines.length ? '<ul>' + it.lines.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul>' : '') + (u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">Details on the CFA website</a>' : '') + '</article>';
-      }).join('') + '</div><p class="pv-src">Fire danger ratings and Total Fire Ban information are provided by the <a href="https://www.cfa.vic.gov.au/warnings-restrictions/total-fire-bans-and-ratings" target="_blank" rel="noopener">CFA</a> and are shown as published. Check the CFA or VicEmergency before you make decisions. In an emergency call 000.</p>';
-    }).catch(function () {
-      fd.innerHTML = '<div class="pv-card"><h3>Fire danger ratings</h3><p class="pv-empty">The forecast could not be loaded just now. See today&rsquo;s official ratings and Total Fire Bans on the <a href="https://www.cfa.vic.gov.au/warnings-restrictions/total-fire-bans-and-ratings" target="_blank" rel="noopener">CFA website</a>.</p></div>';
-    });
+  if (fd) {
+    /* CFA feeds are licensed for personal, non-commercial use and must not be edited, so ratings are not republished here: readers are sent to the CFA. */
+    var cfa = 'https://www.cfa.vic.gov.au/warnings-restrictions/total-fire-bans-and-ratings';
+    fd.innerHTML = '<div class="fd-grid">' +
+      '<article class="fx-card fd-card"><span class="fx-k">Today</span><h3>Fire danger ratings</h3><p>Today&rsquo;s and tomorrow&rsquo;s fire danger rating for each of Victoria&rsquo;s nine fire districts.</p><a href="' + cfa + '" target="_blank" rel="noopener">View ratings on the CFA website</a></article>' +
+      '<article class="fx-card fd-card"><span class="fx-k">Restrictions</span><h3>Total Fire Bans</h3><p>On a Total Fire Ban day you must not light fires in the open air or do anything likely to start one.</p><a href="' + cfa + '" target="_blank" rel="noopener">Check Total Fire Bans</a></article>' +
+      '<article class="fx-card fd-card"><span class="fx-k">Warnings</span><h3>Warnings and incidents</h3><p>Official warnings and advice for current fires and emergencies across Victoria.</p><a href="https://www.emergency.vic.gov.au/respond/" target="_blank" rel="noopener">Open VicEmergency</a></article></div>' +
+      '<p class="pv-src">Fire danger ratings and Total Fire Bans are issued by the <a href="' + cfa + '" target="_blank" rel="noopener">CFA</a>. StateWatch links to the official source so that you always see the current rating exactly as the CFA publishes it. In an emergency call 000.</p>';
   }
 
   /* ---------- Home page ---------- */

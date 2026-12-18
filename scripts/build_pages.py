@@ -70,7 +70,7 @@ PT = """
 def panel(pid, h2, sub): return f'\n  <section class="nr-sec" id="{pid}" aria-labelledby="{pid}-h">\n    <div class="pv-head"><h2 id="{pid}-h">{E(h2)}</h2><p>{E(sub)}</p></div>\n    <div id="{pid}-root"><p class="pv-empty">Loading…</p></div>\n  </section>\n'
 PAGESX = {
  'fires': dict(title='Live Fires', kicker='Bushfire season', sub='Current fire incidents and warning levels across Victoria, as published by VicEmergency and the emergency services.', body=panel('inc','Live fire activity','Fire incidents appear first. Other emergency incidents are one tap away.'), js=['assets/ptv.js']),
- 'fire-danger': dict(title='Fire Danger', kicker='Bushfire season', sub='Fire danger ratings and Total Fire Bans for Victoria, as published by the CFA.', body=panel('fd','Today and the days ahead','Ratings and bans are shown as published and can change during the day.'), js=['assets/fire.js']),
+ 'fire-danger': dict(title='Fire Danger', kicker='Bushfire season', sub='Where to find the current official fire danger ratings and Total Fire Bans for Victoria, from the CFA.', body=panel('fd','Official ratings and bans','Ratings can change during the day, so always check the official source.'), js=['assets/fire.js']),
  'prepare': dict(title='Prepare and Warnings', kicker='Bushfire season', sub='What warning levels and fire danger ratings mean, and how to prepare.', body=PREPARE, js=[]),
  'public-transport': dict(title='Public Transport', kicker='Coming soon', sub='Live public transport status is planned for later in the season.', body=PT, js=[]),
 }
