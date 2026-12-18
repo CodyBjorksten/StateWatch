@@ -29,9 +29,9 @@
     var list = (inc && inc.incidents) || [], fires = list.filter(function (x) { return /fire|burn|smoke|blaze/i.test(x.category + ' ' + x.title); }), warn = list.filter(function (x) { return x.level; }), em = list.filter(function (x) { return /emergency|evacuate/i.test(x.level || ''); });
     var cards = inc ? [[fires.length, 'Fire incidents listed', 'fire'], [warn.length, 'With a warning level', 'warn'], [em.length, 'Emergency Warnings', 'fire'], [list.length, 'All emergency incidents', '']] : [];
     $('#hm-stats').innerHTML = cards.map(function (a) { return '<a class="lv-stat ' + a[2] + '" href="fires/"><b>' + a[0] + '</b><span>' + a[1] + '</span></a>'; }).join('');
-    $('#hm-fires').textContent = inc ? fires.length + ' listed' : 'View map';
+    $('#hm-fires').textContent = inc ? fires.length + ' listed' : 'Paused';
   }
-  if (API) get('/incidents').then(stats).catch(function () { stats(null); });
+  stats(null); /* live incident feed paused pending VicEmergency third-party licensing */
   /* live coverage + updates (published by the Desk) */
   function onair() {
     if (!window.NR) return;
@@ -46,5 +46,5 @@
       $('#hm-list').innerHTML = all.map(function (s, i) { return '<li><a class="px-row in" href="story.html?id=' + encodeURIComponent(s.id) + '"><span class="n">' + String(i + 1).padStart(2, '0') + '</span><span class="s">' + esc(SW.secLabel(s.section)) + '</span><span class="t">' + esc(s.title) + '</span><span class="m">' + esc(NR.ago(s.published)) + '</span></a></li>'; }).join('');
     });
   }
-  onair(); setInterval(function () { if (!document.hidden) { onair(); if (API) get('/incidents').then(stats).catch(function () { }); } }, 30000);
+  onair(); setInterval(function () { if (!document.hidden) { onair(); } }, 30000);
 })();

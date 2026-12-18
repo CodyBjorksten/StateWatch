@@ -221,6 +221,7 @@ async function ptvRoute(path, url, env, req, h) {
 /* ---- Live incidents (VicEmergency developer feed, published by Emergency Management Victoria) ---- */
 const INC_URL = 'https://data.emergency.vic.gov.au/Show?pageId=getIncidentJSON';
 async function incRoute(url, env, req, h) {
+  if (env.INCIDENTS_ENABLED !== 'true') return json({ error: 'paused', message: 'Live incident feed paused pending VicEmergency third-party data approval.' }, 503, h);
   const origin = req.headers.get('Origin') || '', allow = (env.ALLOW_ORIGIN || '').split(',').map(s => s.trim()).filter(Boolean);
   if (!allow.includes(origin)) return json({ error: 'forbidden' }, 403, h);
   try {

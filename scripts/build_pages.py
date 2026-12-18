@@ -68,8 +68,21 @@ PT = """
   </section>
 """
 def panel(pid, h2, sub): return f'\n  <section class="nr-sec" id="{pid}" aria-labelledby="{pid}-h">\n    <div class="pv-head"><h2 id="{pid}-h">{E(h2)}</h2><p>{E(sub)}</p></div>\n    <div id="{pid}-root"><p class="pv-empty">Loading…</p></div>\n  </section>\n'
+FIRESNOTE = """
+  <section class="nr-sec" id="paused" aria-labelledby="paused-h">
+    <div class="pv-card" style="max-width:760px">
+      <h2 id="paused-h" style="margin-top:0">Live Fire Data is paused</h2>
+      <p>Our Live Fire Data feed is currently paused while VicEmergency finalises its legal and licensing framework for third-party data access. To ensure we operate responsibly and respect all official guidelines, we have temporarily removed live incident feeds from this page until official access is approved and available.</p>
+      <p>In the meantime, please visit the official <a href="https://emergency.vic.gov.au/" target="_blank" rel="noopener">VicEmergency website</a> (or use the VicEmergency app) for real-time fire alerts, Fire Danger Ratings, and emergency warnings across Victoria.</p>
+      <p>We are actively on the notification list for updates and will restore our live data feed as soon as we have the green light. Thank you for your patience and understanding!</p>
+      <p><strong>Please stay safe this bushfire season.</strong></p>
+      <p style="margin-bottom:0">Kind regards,<br><strong>Cody Bjorksten</strong><br>Founder &amp; Lead Developer<br>StateWatch Victoria</p>
+    </div>
+    <p class="pv-src">In an emergency call <strong>000</strong>.</p>
+  </section>
+"""
 PAGESX = {
- 'fires': dict(title='Live Fires', kicker='Bushfire season', sub='Current fire incidents and warning levels across Victoria, as published by VicEmergency and the emergency services.', body=panel('inc','Live fire activity','Fire incidents appear first. Other emergency incidents are one tap away.'), js=['assets/ptv.js']),
+ 'fires': dict(title='Live Fires', kicker='Bushfire season', sub='A message from the StateWatch Victoria team.', body=FIRESNOTE, js=[]),
  'fire-danger': dict(title='Fire Danger', kicker='Bushfire season', sub='Where to find the current official fire danger ratings and Total Fire Bans for Victoria, from the CFA.', body=panel('fd','Official ratings and bans','Ratings can change during the day, so always check the official source.'), js=['assets/fire.js']),
  'prepare': dict(title='Prepare and Warnings', kicker='Bushfire season', sub='What warning levels and fire danger ratings mean, and how to prepare.', body=PREPARE, js=[]),
  'public-transport': dict(title='Public Transport', kicker='Coming soon', sub='Live public transport status is planned for later in the season.', body=PT, js=[]),

@@ -6,7 +6,7 @@
 <script src="assets/maint.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Current fire incidents and warning levels across Victoria, as published by VicEmergency and the emergency services.">
+<meta name="description" content="A message from the StateWatch Victoria team.">
 <title>Live Fires | StateWatch Victoria</title>
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
@@ -45,14 +45,21 @@
 <section class="mast">
   <div class="inner row">
     <div><p class="eyebrow">Bushfire season</p><h1>Live Fires</h1></div>
-    <div><time id="today"></time><p>Current fire incidents and warning levels across Victoria, as published by VicEmergency and the emergency services.</p></div>
+    <div><time id="today"></time><p>A message from the StateWatch Victoria team.</p></div>
   </div>
 </section>
 
 <main class="inner">
-  <section class="nr-sec" id="inc" aria-labelledby="inc-h">
-    <div class="pv-head"><h2 id="inc-h">Live fire activity</h2><p>Fire incidents appear first. Other emergency incidents are one tap away.</p></div>
-    <div id="inc-root"><p class="pv-empty">Loading…</p></div>
+  <section class="nr-sec" id="paused" aria-labelledby="paused-h">
+    <div class="pv-card" style="max-width:760px">
+      <h2 id="paused-h" style="margin-top:0">Live Fire Data is paused</h2>
+      <p>Our Live Fire Data feed is currently paused while VicEmergency finalises its legal and licensing framework for third-party data access. To ensure we operate responsibly and respect all official guidelines, we have temporarily removed live incident feeds from this page until official access is approved and available.</p>
+      <p>In the meantime, please visit the official <a href="https://emergency.vic.gov.au/" target="_blank" rel="noopener">VicEmergency website</a> (or use the VicEmergency app) for real-time fire alerts, Fire Danger Ratings, and emergency warnings across Victoria.</p>
+      <p>We are actively on the notification list for updates and will restore our live data feed as soon as we have the green light. Thank you for your patience and understanding!</p>
+      <p><strong>Please stay safe this bushfire season.</strong></p>
+      <p style="margin-bottom:0">Kind regards,<br><strong>Cody Bjorksten</strong><br>Founder &amp; Lead Developer<br>StateWatch Victoria</p>
+    </div>
+    <p class="pv-src">In an emergency call <strong>000</strong>.</p>
   </section>
 </main>
 
@@ -69,7 +76,6 @@
 <script src="assets/nav.js"></script>
 <script src="assets/motion.js" defer></script>
 <script src="assets/track.js" defer></script>
-<script src="assets/ptv.js" defer></script>
 
 </body>
 </html>
