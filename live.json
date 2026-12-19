@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-19T10:56:59.691Z",
+ "updated": "2026-12-19T10:57:10.242Z",
  "breaking": {
-  "active": true,
-  "text": "Emergency Warning: grassfire at Rocklands. Shelter indoors now in Glendinning Campsite and surrounding area.",
-  "link": "fires/",
-  "time": "2026-12-19T05:33:06.000Z"
+  "active": false,
+  "text": "",
+  "link": "",
+  "time": null
  },
  "event": {
   "id": "rocklands-grassfire-0001",
