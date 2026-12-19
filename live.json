@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T05:43:46.000Z",
+ "updated": "2026-12-19T05:50:33.611Z",
  "breaking": {
   "active": true,
   "text": "Emergency Warning: grassfire at Rocklands. Shelter indoors now in Glendinning Campsite and surrounding area.",
@@ -36,6 +36,19 @@
    "ownPhoto": true,
    "pinned": true,
    "edited": "2026-12-19T05:43:46.000Z"
+  },
+  {
+   "id": "pmxu00gazq0q",
+   "time": "2026-12-19T05:50:33.611Z",
+   "author": "Cody Bjorksten",
+   "role": "Executive Team",
+   "kind": "update",
+   "headline": "",
+   "body": "Live updates are being posted here as information becomes available. Do not rely on a single source—use multiple official sources to stay informed:\n\n- ==Website==: www.emergency.vic.gov.au\n- ==Hotline==: VicEmergency Hotline - 1800 226 226 (freecall)\n- ==App==: VicEmergency app\n- ==Social==: Facebook\n- ==Radio/TV==: ABC Local Radio, commercial and designated community radio stations, or News24 TV",
+   "image": "https://raw.githubusercontent.com/CodyBjorksten/StateWatch/newsroom/media/mxu00e8mlpv.jpg",
+   "credit": "VicEmergency | Rocklands Grassfire",
+   "ownPhoto": false,
+   "pinned": false
   }
  ],
  "archive": []
