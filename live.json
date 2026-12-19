@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T05:50:41.351Z",
+ "updated": "2026-12-19T05:50:51.434Z",
  "breaking": {
   "active": true,
   "text": "Emergency Warning: grassfire at Rocklands. Shelter indoors now in Glendinning Campsite and surrounding area.",
@@ -34,8 +34,8 @@
    "image": "https://raw.githubusercontent.com/CodyBjorksten/StateWatch/newsroom/media/mxrocklands1.jpg",
    "credit": "",
    "ownPhoto": true,
-   "pinned": true,
-   "edited": "2026-12-19T05:43:46.000Z"
+   "pinned": false,
+   "edited": "2026-12-19T05:50:51.434Z"
   },
   {
    "id": "pmxu00gazq0q",
