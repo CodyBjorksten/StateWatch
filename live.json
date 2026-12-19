@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T05:38:01.000Z",
+ "updated": "2026-12-19T05:43:46.000Z",
  "breaking": {
   "active": true,
   "text": "Emergency Warning: grassfire at Rocklands. Shelter indoors now in Glendinning Campsite and surrounding area.",
@@ -30,12 +30,12 @@
    "role": "Live coverage",
    "kind": "breaking",
    "headline": "Emergency Warning: shelter indoors now",
-   "body": "!alert **EMERGENCY WARNING: SHELTER INDOORS NOW**\n\n**Area:** Glendinning Campsite and surrounding area\n**Issued:** 3:59 PM, 19 December 2026, by the Country Fire Authority\n**Next update:** by 6:00 PM, or as the situation changes\n\n---\n\n**What is happening**\n\n- A grassfire at Rocklands is not yet under control.\n- It is travelling northeast from Glendinning Road towards the Glendinning Campsite and surrounding areas.\n\n**You are in danger. It is too late to leave. The safest option is to take shelter indoors immediately.**\n\n**What you should do**\n\n1. Bring your pets indoors.\n2. Close all exterior doors, windows and vents.\n3. Turn off cooling systems.\n4. Shelter in a room with two exits, one of them directly to the outside, where you can see what the fire is doing.\n5. If your home catches fire and conditions become unbearable, get out and go to an area that has already burnt.\n\n**If you cannot get indoors (last resort)**\n\n- Shelter in the middle of a large open area such as a ploughed paddock or sports oval.\n- Get into a large body of water such as a dam, lake, river or in-ground pool.\n- Protect yourself from the fire's heat.\n\n**If you are driving**\n\n- Do not enter the warning area. Make a U-turn and travel to safety.\n- Slow down and turn on your headlights. Smoke makes it hard to see.\n\n**Impact:** Grassfires can generate extreme heat. Heat will kill you before the flames reach you.\n\n---\n\n**Emergency:** call 000\n**VicEmergency Hotline:** 1800 226 226 (freecall)\n**Official warning:** [VicEmergency](https://www.emergency.vic.gov.au/respond#!/warning/44040/moreinfo)\n\nSource: State of Victoria (Country Fire Authority via VicEmergency), licensed under CC BY 3.0 AU. StateWatch Victoria is not an emergency warning service. Always follow the official warning.",
+   "body": "!alert **Area:** Glendinning Campsite and surrounding area\n\n**Issued:** 3:59 PM, 19 December 2026, by the Country Fire Authority\n**Next update:** by 6:00 PM, or as the situation changes\n\n---\n\n**What is happening**\n\n- A grassfire at Rocklands is not yet under control.\n- It is travelling northeast from Glendinning Road towards the Glendinning Campsite and surrounding areas.\n\n**You are in danger. It is too late to leave. The safest option is to take shelter indoors immediately.**\n\n**What you should do**\n\n1. Bring your pets indoors.\n2. Close all exterior doors, windows and vents.\n3. Turn off cooling systems.\n4. Shelter in a room with two exits, one of them directly to the outside, where you can see what the fire is doing.\n5. If your home catches fire and conditions become unbearable, get out and go to an area that has already burnt.\n\n**If you cannot get indoors (last resort)**\n\n- Shelter in the middle of a large open area such as a ploughed paddock or sports oval.\n- Get into a large body of water such as a dam, lake, river or in-ground pool.\n- Protect yourself from the fire's heat.\n\n**If you are driving**\n\n- Do not enter the warning area. Make a U-turn and travel to safety.\n- Slow down and turn on your headlights. Smoke makes it hard to see.\n\n**Impact:** Grassfires can generate extreme heat. Heat will kill you before the flames reach you.\n\n---\n\n**Emergency:** call 000\n**VicEmergency Hotline:** 1800 226 226 (freecall)\n**Official warning:** [VicEmergency](https://www.emergency.vic.gov.au/respond#!/warning/44040/moreinfo)\n\nSource: State of Victoria (Country Fire Authority via VicEmergency), licensed under CC BY 3.0 AU. StateWatch Victoria is not an emergency warning service. Always follow the official warning.",
    "image": "https://raw.githubusercontent.com/CodyBjorksten/StateWatch/newsroom/media/mxrocklands1.jpg",
    "credit": "",
    "ownPhoto": true,
    "pinned": true,
-   "edited": "2026-12-19T05:38:01.000Z"
+   "edited": "2026-12-19T05:43:46.000Z"
   }
  ],
  "archive": []
