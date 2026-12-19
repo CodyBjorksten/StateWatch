@@ -53,7 +53,7 @@
     var list = (inc && inc.incidents) || [], fires = list.filter(function (x) { return /fire|burn|smoke|blaze/i.test(x.category + ' ' + x.title); }), warn = list.filter(function (x) { return x.level; }), em = list.filter(function (x) { return /emergency|evacuate/i.test(x.level || ''); });
     var cards = inc ? [[fires.length, 'Fire incidents listed', 'fire'], [warn.length, 'With a warning level', 'warn'], [em.length, 'Emergency Warnings', 'fire'], [list.length, 'All emergency incidents', '']] : [];
     $('#hm-stats').innerHTML = cards.map(function (a) { return '<a class="lv-stat ' + a[2] + '" href="fires/"><b>' + a[0] + '</b><span>' + a[1] + '</span></a>'; }).join('');
-    $('#hm-fires').textContent = inc ? fires.length + ' listed' : 'Coverage';
+    $('#hm-fires').textContent = inc ? fires.length + ' listed' : 'Open';
   }
   stats(null); /* live incident feed paused pending VicEmergency third-party licensing */
   /* live coverage + updates (published by the Desk) */

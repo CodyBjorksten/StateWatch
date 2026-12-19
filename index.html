@@ -10,18 +10,19 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta name="theme-color" content="#0b1626">
+<meta name="theme-color" content="#1b1713">
 <meta property="og:site_name" content="StateWatch Victoria">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://statewatchvictoria.com/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&family=Source+Serif+4:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/nav.css">
 <link rel="stylesheet" href="assets/newsroom.css">
 <link rel="stylesheet" href="assets/modern.css">
 <link rel="stylesheet" href="assets/pulse.css">
 <link rel="stylesheet" href="assets/ptv.css">
+<link rel="stylesheet" href="assets/editorial.css">
 <script src="assets/modern.js"></script>
 </head>
 <body>
@@ -41,30 +42,50 @@
   </div>
 </div>
 <main class="px fx-home" id="main">
-  <section class="px-hero" aria-label="Welcome">
-    <div class="px-meta"><span>Bushfire season 2026&ndash;27</span><span id="px-clock">--:--:--</span><span id="px-date"></span></div>
-    <h1 class="px-title fx"><span>Bushfire season.</span><span class="o">Watched live.</span></h1>
-    <p class="px-sub">Live fire activity, fire danger and warnings across Victoria, with live coverage of active bushfires from our newsroom. December to February.</p>
-    <div class="px-chips"><a class="px-chip" id="px-live" href="live.html"><i></i><span>Live coverage</span><b>Off air</b></a><a class="px-chip" href="fires/"><i class="c"></i><span>Live Fires</span><b id="hm-fires">&hellip;</b></a><a class="px-chip" href="fire-danger/"><i class="c"></i><span>Fire Danger</span><b>View ratings</b></a></div>
-    <svg class="px-sky" viewBox="0 0 1600 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><radialGradient id="sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff8a3d" stop-opacity=".95"/><stop offset=".45" stop-color="#ff6a1f" stop-opacity=".38"/><stop offset="1" stop-color="#ff6a1f" stop-opacity="0"/></radialGradient></defs><circle cx="1180" cy="236" r="250" fill="url(#sun)"/><g class="l1" fill="#0d1320"><polygon points="-20,300 -20,176 4,162 28,155 52,150 76,149 100,142 124,143 148,148 172,152 196,160 220,167 244,168 268,169 292,176 316,169 340,173 364,171 388,170 412,158 436,158 460,156 484,159 508,166 532,168 556,173 580,185 604,187 628,202 652,213 676,216 700,229 724,226 748,233 772,232 796,231 820,226 844,223 868,218 892,204 916,204 940,194 964,196 988,188 1012,189 1036,191 1060,193 1084,197 1108,197 1132,203 1156,199 1180,193 1204,194 1228,181 1252,174 1276,169 1300,161 1324,151 1348,145 1372,134 1396,136 1420,139 1444,141 1468,139 1492,143 1516,155 1540,163 1564,170 1588,175 1612,186 1636,186 1640,300" /></g><g class="l2" fill="#0d1320"><polygon points="-20,300 -20,195 0,199 20,207 40,211 60,213 80,212 100,218 120,217 140,219 160,220 180,219 200,212 220,211 240,213 260,210 280,210 300,210 320,212 340,220 360,220 380,226 400,235 420,239 440,249 460,256 480,262 500,261 520,269 540,271 560,265 580,264 600,263 620,256 640,257 660,250 680,244 700,237 720,234 740,231 760,226 780,219 800,217 820,219 840,222 860,225 880,220 900,225 920,224 940,230 960,228 980,221 1000,219 1020,215 1040,212 1060,208 1080,202 1100,194 1120,193 1140,187 1160,185 1180,179 1200,184 1220,180 1240,180 1260,191 1280,191 1300,197 1320,201 1340,210 1360,219 1380,224 1400,225 1420,229 1440,238 1460,240 1480,241 1500,242 1520,237 1540,238 1560,231 1580,231 1600,234 1620,231 1640,300" /></g><g class="l3" fill="#0a0f19"><polygon points="-20,300 -20,261 -4,260 12,260 28,260 44,259 60,258 76,256 92,258 108,261 124,259 140,260 156,262 172,265 188,272 204,272 220,277 236,277 252,282 268,282 284,286 300,286 316,289 332,290 348,288 364,288 380,283 396,284 412,281 428,278 444,272 460,273 476,267 492,264 508,260 524,256 540,257 556,253 572,252 588,251 604,253 620,249 636,249 652,252 668,253 684,251 700,256 716,257 732,257 748,254 764,254 780,255 796,253 812,255 828,250 844,249 860,246 876,245 892,242 908,241 924,240 940,236 956,235 972,232 988,231 1004,232 1020,234 1036,237 1052,238 1068,240 1084,243 1100,245 1116,253 1132,254 1148,258 1164,260 1180,263 1196,266 1212,270 1228,271 1244,273 1260,273 1276,274 1292,274 1308,276 1324,271 1340,273 1356,271 1372,269 1388,267 1404,266 1420,270 1436,268 1452,268 1468,268 1484,270 1500,270 1516,273 1532,274 1548,273 1564,275 1580,279 1596,282 1612,279 1628,281 1640,300" /></g></svg>
-  </section>
-  <div class="px-wrap">
-    <div class="lv-stats" id="hm-stats" aria-live="polite"></div>
+  <div class="front">
     <a class="hm-live" id="hm-onair" href="live.html" hidden><span class="hm-dot"></span><div><small>Live coverage</small><strong id="hm-onair-t"></strong></div><b>Watch live &rarr;</b></a>
+    <div class="front-top">
+      <div>
+        <p class="front-dateline"><span>Bushfire season 2026&ndash;27</span><span id="px-date"></span><span id="px-clock">--:--:--</span></p>
+        <h1>Bushfire season in Victoria, as it happens.</h1>
+        <p class="front-deck">Live coverage of active fires, what each fire danger rating and warning level means, and where to find official warnings. December to February.</p>
+        <div class="front-cta"><a class="btn primary" href="fires/">See live fires</a><a class="btn ghost" href="warning-levels/">What the warning levels mean</a></div>
+      </div>
+      <aside class="status" aria-label="Right now">
+        <h2>Right now</h2>
+        <a class="row" id="px-live" href="live.html"><span>Live coverage</span><small>Our team&rsquo;s updates on active fires</small><b>Off air</b></a>
+        <a class="row" href="fires/"><span>Live Fires</span><small>Warning details for active bushfires</small><b id="hm-fires">Open</b></a>
+        <a class="row" href="fire-danger/"><span>Fire danger</span><small>Ratings and Total Fire Bans from the CFA</small><b>Check</b></a>
+        <a class="row" href="https://www.emergency.vic.gov.au/" target="_blank" rel="noopener"><span>Official warnings</span><small>VicEmergency app, website and hotline 1800 226 226</small><b>Open</b></a>
+      </aside>
+    </div>
+    <div class="lv-stats" id="hm-stats" hidden></div>
+    <section class="scale" aria-labelledby="sc-h">
+      <h2 id="sc-h">The four fire danger ratings</h2>
+      <div class="scale-bar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="scale-lab">
+        <a href="warning-levels/"><b>Moderate</b><span>Plan and prepare</span></a>
+        <a href="warning-levels/"><b>High</b><span>Be ready to act</span></a>
+        <a href="warning-levels/"><b>Extreme</b><span>Take action now to protect your life and property</span></a>
+        <a href="warning-levels/"><b>Catastrophic</b><span>For your survival, leave bushfire risk areas</span></a>
+      </div>
+    </section>
+  </div>
+  <div class="px-wrap">
     <section class="nr-sec" aria-labelledby="hm-h1">
       <div class="pv-head"><h2 id="hm-h1">Where to look</h2><p>Everything for the season in one place.</p></div>
       <div class="fx-grid three">
-        <a class="fx-card fx-link" href="fires/"><span class="fx-k">Active fires</span><h3>Live Fires</h3><p>Live coverage and warning details for active bushfires in Victoria.</p><b>Open live fires &rarr;</b></a>
-        <a class="fx-card fx-link" href="fire-danger/"><span class="fx-k">Forecast</span><h3>Fire Danger</h3><p>Fire danger ratings and Total Fire Bans as published by the CFA.</p><b>Check today&rsquo;s ratings &rarr;</b></a>
-        <a class="fx-card fx-link" href="prepare/"><span class="fx-k">Be ready</span><h3>Prepare</h3><p>What each warning level and fire danger rating means, and how to prepare.</p><b>Read the guide &rarr;</b></a>
+        <a class="fx-card fx-link" href="fires/"><h3>Live Fires</h3><p>Live coverage and warning details for active bushfires in Victoria.</p><b>Open Live Fires</b></a>
+        <a class="fx-card fx-link" href="fire-danger/"><h3>Fire Danger</h3><p>Where to find today&rsquo;s fire danger ratings and Total Fire Bans.</p><b>Check today&rsquo;s ratings</b></a>
+        <a class="fx-card fx-link" href="prepare/"><h3>Prepare</h3><p>How to plan before a fire starts and what to do when one is near.</p><b>Read the guide</b></a>
       </div>
     </section>
     <section class="nr-sec" id="hm-upd" aria-labelledby="hm-h2" hidden>
-      <div class="pv-head"><h2 id="hm-h2">Situation updates</h2><p>The latest from the StateWatch newsroom.</p></div>
+      <div class="pv-head"><h2 id="hm-h2">Situation updates</h2><p><a href="newsroom.html">All updates</a></p></div>
       <ol class="pi-list" id="hm-list"></ol>
     </section>
     <section class="nr-sec" aria-labelledby="hm-h3">
-      <div class="pv-head"><h2 id="hm-h3">Warning levels</h2><p><a href="prepare/">What each level means</a></p></div>
+      <div class="pv-head"><h2 id="hm-h3">Warning levels</h2><p><a href="warning-levels/">What each level means</a></p></div>
       <div class="fx-grid three">
         <div class="fx-card lv-ad"><span class="fx-k">Advice</span><p>An incident has started. Stay informed.</p></div>
         <div class="fx-card lv-wa"><span class="fx-k">Watch and Act</span><p>Conditions are changing. Start taking action now.</p></div>
