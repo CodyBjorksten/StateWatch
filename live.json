@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T09:15:14.846Z",
+ "updated": "2026-12-19T10:49:39.199Z",
  "breaking": {
   "active": true,
   "text": "Emergency Warning: grassfire at Rocklands. Shelter indoors now in Glendinning Campsite and surrounding area.",
@@ -86,6 +86,19 @@
    "headline": "Rocklands Grassfire Downgraded to Advice (Contained)",
    "body": "As of 6:56 pm AEDT today (Saturday, 19 December 2026), the Country Fire Authority (CFA) has downgraded the Watch and Act message previously issued at 5:36 pm to an Advice message for Glendinning Campsite, Bald Hill, and surrounding areas.\n\nWhile there is currently no threat to those in the area, the grassfire at Glendinning is still listed as not yet under control in the warning message, though incident data last updated at 6:16 pm reports the fire's status as Contained at 197.97 hectares, with 1 emergency vehicle responding. Firefighters have slowed the spread of the fire and are continuing to work to make the area safe.\n\n### What you need to know:\n- ==__Impacts__==: Firefighters are attending the fire and smoke may be visible from nearby communities and roads.\n- ==__Advice__==: Keep roads clear so emergency services can respond. Conditions can change without notice, so you should stay informed and monitor conditions closely.\n- ==__Next Update__==: Expected by 10:00 am AEDT tomorrow (Sunday, 20 December 2026), or as the situation changes.\n\n### Stay Informed\nUse multiple sources to keep up to date, including the VicEmergency website (https://www.emergency.vic.gov.au/respond/), the VicEmergency app, Facebook, ABC Local Radio, commercial and designated community radio stations, News24 TV, or the VicEmergency Hotline on 1800 226 226 (freecall).\n\nFor other languages, call the Translating and Interpreting Service on 131 450 (freecall) and ask them to call the VicEmergency Hotline. If you are deaf, hard of hearing, or have a speech/communication impairment, contact the National Relay Service for assistance.",
    "image": "https://raw.githubusercontent.com/CodyBjorksten/StateWatch/newsroom/media/mxu7bml6c7i.jpg",
+   "credit": "",
+   "ownPhoto": true,
+   "pinned": false
+  },
+  {
+   "id": "pmxuap37iei2",
+   "time": "2026-12-19T10:49:39.199Z",
+   "author": "Cody Bjorksten",
+   "role": "Executive Team",
+   "kind": "update",
+   "headline": "LIVE COVERAGE CONCLUDED: Rocklands Grassfire",
+   "body": "StateWatch Victoria is now concluding its live coverage of the Rocklands (Glendinning) grassfire incident for Saturday, 19 December 2026.\n\nEarlier this evening, the Country Fire Authority (CFA) downgraded the alert for Glendinning Campsite, Bald Hill, and surrounding areas from a ==Emergency Warnings==, ==Watch And Act== and now to an ==Advice Level==. Official incident data currently lists the fire as Contained at 197.97 hectares, with firefighters remaining in the area to monitor conditions and ensure public safety.\n\nWhile there is currently no direct threat to nearby communities, conditions can change at any time without notice. Residents, visitors, and motorists in the area are urged to remain vigilant, keep roads clear for emergency services, and continue monitoring official channels.\n\nThe next official update from VicEmergency is expected by 10:00 am AEDT tomorrow (Sunday, 20 December 2026), or sooner should conditions change. StateWatch Victoria will resume live updates immediately if the situation escalates.\n\n### Official Information Channels\n- ==VicEmergency Website==: https://www.emergency.vic.gov.au/respond/\n- ==VicEmergency App & Hotline==: 1800 226 226 (freecall)\n- ==Emergency Broadcasters==: ABC Local Radio, commercial and designated community radio stations, and News24 TV.\n\nThank you for following StateWatch Victoria's live coverage. Please stay safe and continue to rely on official advice.",
+   "image": "https://raw.githubusercontent.com/CodyBjorksten/StateWatch/newsroom/media/mxuap1co1xx.jpg",
    "credit": "",
    "ownPhoto": true,
    "pinned": false
