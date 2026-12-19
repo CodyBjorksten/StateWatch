@@ -31,6 +31,7 @@
         var ev = d && d.event, f = ev && ev.fire;
         var sig = JSON.stringify(d && [ev, d.posts]);
         if (sig === lastSig) return; lastSig = sig;
+        var none = $('#fires-none'); if (none) none.hidden = !!(ev && ev.status !== 'ended');
         if (!ev || ev.status === 'ended') { fl.innerHTML = ''; return; }
         var cls = { 'Advice': 'ad', 'Watch and Act': 'wa', 'Emergency Warning': 'em' }[f && f.level] || '';
         var u = f && safeUrl(f.url);
@@ -52,7 +53,7 @@
     var list = (inc && inc.incidents) || [], fires = list.filter(function (x) { return /fire|burn|smoke|blaze/i.test(x.category + ' ' + x.title); }), warn = list.filter(function (x) { return x.level; }), em = list.filter(function (x) { return /emergency|evacuate/i.test(x.level || ''); });
     var cards = inc ? [[fires.length, 'Fire incidents listed', 'fire'], [warn.length, 'With a warning level', 'warn'], [em.length, 'Emergency Warnings', 'fire'], [list.length, 'All emergency incidents', '']] : [];
     $('#hm-stats').innerHTML = cards.map(function (a) { return '<a class="lv-stat ' + a[2] + '" href="fires/"><b>' + a[0] + '</b><span>' + a[1] + '</span></a>'; }).join('');
-    $('#hm-fires').textContent = inc ? fires.length + ' listed' : 'Paused';
+    $('#hm-fires').textContent = inc ? fires.length + ' listed' : 'Coverage';
   }
   stats(null); /* live incident feed paused pending VicEmergency third-party licensing */
   /* live coverage + updates (published by the Desk) */

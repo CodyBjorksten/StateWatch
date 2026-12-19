@@ -137,20 +137,14 @@ PT = """
 def panel(pid, h2, sub): return f'\n  <section class="nr-sec" id="{pid}" aria-labelledby="{pid}-h">\n    <div class="pv-head"><h2 id="{pid}-h">{E(h2)}</h2><p>{E(sub)}</p></div>\n    <div id="{pid}-root"><p class="pv-empty">Loading…</p></div>\n  </section>\n'
 FIRESNOTE = """
   <section class="nr-sec" id="fires-live" aria-live="polite"></section>
-  <section class="nr-sec" id="paused" aria-labelledby="paused-h">
-    <div class="pv-card" style="max-width:760px">
-      <h2 id="paused-h" style="margin-top:0">Live Fire Data is paused</h2>
-      <p>Our Live Fire Data feed is currently paused while VicEmergency finalises its legal and licensing framework for third-party data access. To ensure we operate responsibly and respect all official guidelines, we have temporarily removed live incident feeds from this page until official access is approved and available.</p>
-      <p>In the meantime, please visit the official <a href="https://emergency.vic.gov.au/" target="_blank" rel="noopener">VicEmergency website</a> (or use the VicEmergency app) for real-time fire alerts, Fire Danger Ratings, and emergency warnings across Victoria.</p>
-      <p>We are actively on the notification list for updates and will restore our live data feed as soon as we have the green light. Thank you for your patience and understanding!</p>
-      <p><strong>Please stay safe this bushfire season.</strong></p>
-      <p style="margin-bottom:0">Kind regards,<br><strong>Cody Bjorksten</strong><br>Founder &amp; Lead Developer<br>StateWatch Victoria</p>
-    </div>
-    <p class="pv-src">In an emergency call <strong>000</strong>.</p>
+  <section class="nr-sec" id="fires-none" hidden>
+    <div class="pv-card" style="max-width:760px"><h2 style="margin-top:0">No active StateWatch coverage right now</h2>
+      <p>When we are covering an active bushfire, live updates and warning details appear here. For real-time fire alerts and warnings across Victoria, use the official <a href="https://emergency.vic.gov.au/" target="_blank" rel="noopener">VicEmergency website</a> or the VicEmergency app.</p></div>
   </section>
+  <p class="pv-src">In an emergency call <strong>000</strong>.</p>
 """
 PAGESX = {
- 'fires': dict(title='Live Fires', kicker='Bushfire season', sub='A message from the StateWatch Victoria team.', body=FIRESNOTE, js=['assets/fire.js']),
+ 'fires': dict(title='Live Fires', kicker='Bushfire season', sub='Live coverage of active bushfires in Victoria.', body=FIRESNOTE, js=['assets/fire.js']),
  'fire-danger': dict(title='Fire Danger', kicker='Bushfire season', sub='Where to find the current official fire danger ratings and Total Fire Bans for Victoria, from the CFA.', body=panel('fd','Official ratings and bans','Ratings can change during the day, so always check the official source.'), js=['assets/fire.js']),
  'warning-levels': dict(title='Warning Levels', kicker='Bushfire season', sub='Fire danger ratings and the Australian Warning System: what each level means and what to do.', body=WL, js=[]),
  'prepare': dict(title='Prepare', kicker='Bushfire season', sub='What warning levels and fire danger ratings mean, and how to prepare.', body=PREPARE, js=[]),
