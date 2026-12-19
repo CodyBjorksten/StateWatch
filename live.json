@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T10:53:27.161Z",
+ "updated": "2026-12-19T10:54:13.658Z",
  "breaking": {
   "active": true,
   "text": "Emergency Warning: grassfire at Rocklands. Shelter indoors now in Glendinning Campsite and surrounding area.",
@@ -45,11 +45,11 @@
    "kind": "update",
    "headline": "",
    "body": "The Rocklands (Glendinning) grassfire has been downgraded to an Advice level for Glendinning Campsite, Bald Hill, and surrounding areas, with incident data listing the fire as Contained at 197.97 hectares.\n\nWith the Watch and Act eased and firefighters having slowed the spread, StateWatch Victoria has concluded live coverage for the evening.\n\n- ==Current Status==: Advice- There is currently no threat, though smoke may be visible from nearby communities and roads. Keep roads clear so emergency services can respond.\n- ==Next Official Update==: Expected by 10:00 am AEDT tomorrow (Sunday, 20 December 2026) via VicEmergency, or as the situation changes.\n\n### Helpful Resources\n- ==Website==: www.emergency.vic.gov.au\n- ==Hotline==: VicEmergency Hotline - 1800 226 226 (freecall)\n- ==App==: VicEmergency app\n- ==Social==: Facebook\n- ==Radio/TV==: ABC Local Radio, commercial and designated community radio stations, or News24 TV",
-   "image": "",
-   "credit": "",
+   "image": "https://raw.githubusercontent.com/CodyBjorksten/StateWatch/newsroom/media/mxuaux95n5o.jpg",
+   "credit": "VicEmergency",
    "ownPhoto": false,
    "pinned": true,
-   "edited": "2026-12-19T10:53:27.161Z"
+   "edited": "2026-12-19T10:54:13.658Z"
   },
   {
    "id": "pmxu16okp8uq",
