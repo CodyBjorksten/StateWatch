@@ -1,12 +1,41 @@
 {
- "updated": "2026-12-11T10:38:52.542Z",
+ "updated": "2026-12-19T05:33:06.000Z",
  "breaking": {
-  "active": false,
-  "text": "",
-  "link": "",
-  "time": null
+  "active": true,
+  "text": "Emergency Warning: grassfire at Rocklands. Shelter indoors now in Glendinning Campsite and surrounding area.",
+  "link": "fires/",
+  "time": "2026-12-19T05:33:06.000Z"
  },
- "event": null,
- "posts": [],
+ "event": {
+  "id": "rocklands-grassfire-0001",
+  "title": "Rocklands grassfire: Emergency Warning, Glendinning Campsite",
+  "summary": "An Emergency Warning is in place for Glendinning Campsite and the surrounding area. Shelter indoors now. Updates here as the situation changes. For official information use VicEmergency.",
+  "fire": {
+   "name": "Rocklands grassfire",
+   "location": "Glendinning Campsite and surrounding area, Rocklands",
+   "level": "Emergency Warning",
+   "status": "Going",
+   "size": "",
+   "url": "https://www.emergency.vic.gov.au/respond#!/warning/44040/moreinfo"
+  },
+  "status": "live",
+  "started": "2026-12-19T05:33:06.000Z",
+  "ended": null
+ },
+ "posts": [
+  {
+   "id": "p-rocklands-1",
+   "time": "2026-12-19T05:33:06.000Z",
+   "author": "StateWatch Victoria",
+   "role": "Live coverage",
+   "kind": "breaking",
+   "headline": "Emergency Warning: shelter indoors now",
+   "body": "!alert **Emergency Warning: Shelter indoors now.** Glendinning Campsite and surrounding area.\n\nIssued by the CFA at 3:59 PM, 19 December 2026. A grassfire at Rocklands is not yet under control and is travelling northeast from Glendinning Road towards the Glendinning Campsite.\n\nYou are in danger. It is too late to leave. The safest option is to shelter indoors immediately.\n\n- Bring pets indoors. Close all doors, windows and vents. Turn off cooling systems.\n- Shelter in a room with two exits, one directly outside, where you can see what the fire is doing.\n- If your home catches fire and conditions become unbearable, get to an area that has already burnt.\n- Last resort if you cannot get indoors: a large open area such as a ploughed paddock or sports oval, or a large body of water.\n- Driving: do not enter the warning area. Make a U-turn and travel to safety.\n\nNext update expected by 6:00 PM or as the situation changes. In an emergency call 000. VicEmergency Hotline: 1800 226 226.\n\nSource: State of Victoria (Country Fire Authority via VicEmergency), CC BY 3.0 AU. [Official warning](https://www.emergency.vic.gov.au/respond#!/warning/44040/moreinfo)",
+   "image": "",
+   "credit": "",
+   "ownPhoto": false,
+   "pinned": true
+  }
+ ],
  "archive": []
 }
