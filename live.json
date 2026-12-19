@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T06:23:23.881Z",
+ "updated": "2026-12-19T06:49:57.095Z",
  "breaking": {
   "active": true,
   "text": "Emergency Warning: grassfire at Rocklands. Shelter indoors now in Glendinning Campsite and surrounding area.",
@@ -61,6 +61,19 @@
    "body": "For those just joining our live coverage, an Emergency Warning (Shelter Indoors Now) remains in place for Glendinning Campsite, Bald Hill, and surrounding areas.\n\nAuthorities have not yet issued a change to the current alert level. We are standing by for the next scheduled update from VicEmergency, expected at ==6:00 pm AEDT==.\n\nContinue to shelter indoors and monitor official updates closely at: https://www.emergency.vic.gov.au/respond/#!/warning/44045/moreinfo",
    "image": "",
    "credit": "",
+   "ownPhoto": false,
+   "pinned": false
+  },
+  {
+   "id": "pmxu24twn942",
+   "time": "2026-12-19T06:49:57.095Z",
+   "author": "Cody Bjorksten",
+   "role": "Executive Team",
+   "kind": "breaking",
+   "headline": "Rocklands Grassfire Downgraded to Watch & Act",
+   "body": "As of 5:30 pm AEDT today (Saturday, 19 December 2026), VicEmergency has downgraded the ==Emergency Warning== for the Rocklands grassfire previously issued at 4:47 pm to a ==Watch and Act (Monitor Conditions As They Are Changing)== for Glendinning Campsite, Bald Hill, and surrounding areas.\n\nFirefighters have been able to slow the spread of the fire for now; however, the grassfire remains not yet under control and continues to travel northwest from Beear State Forest toward Glendinning Campsite and surrounding areas.\n\nBecause the situation remains dangerous and can change at any time without notice, anyone in the affected area is urged to monitor conditions closely and be ready to act.\n\nThe next official update from VicEmergency is scheduled for ==9:40 pm AEDT tonight==. For the latest advice and incident details, visit: http://emergency.vic.gov.au/respond/",
+   "image": "https://raw.githubusercontent.com/CodyBjorksten/StateWatch/newsroom/media/mxu24s6tz7v.jpg",
+   "credit": "VicEmergency | Watch & Act",
    "ownPhoto": false,
    "pinned": false
   }
