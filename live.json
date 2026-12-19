@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T05:51:01.993Z",
+ "updated": "2026-12-19T06:23:23.881Z",
  "breaking": {
   "active": true,
   "text": "Emergency Warning: grassfire at Rocklands. Shelter indoors now in Glendinning Campsite and surrounding area.",
@@ -50,6 +50,19 @@
    "ownPhoto": false,
    "pinned": true,
    "edited": "2026-12-19T05:51:01.993Z"
+  },
+  {
+   "id": "pmxu16okp8uq",
+   "time": "2026-12-19T06:23:23.881Z",
+   "author": "Cody Bjorksten",
+   "role": "Executive Team",
+   "kind": "update",
+   "headline": "",
+   "body": "For those just joining our live coverage, an Emergency Warning (Shelter Indoors Now) remains in place for Glendinning Campsite, Bald Hill, and surrounding areas.\n\nAuthorities have not yet issued a change to the current alert level. We are standing by for the next scheduled update from VicEmergency, expected at ==6:00 pm AEDT==.\n\nContinue to shelter indoors and monitor official updates closely at: https://www.emergency.vic.gov.au/respond/#!/warning/44045/moreinfo",
+   "image": "",
+   "credit": "",
+   "ownPhoto": false,
+   "pinned": false
   }
  ],
  "archive": []
