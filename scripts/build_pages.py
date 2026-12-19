@@ -21,11 +21,6 @@ def fix(t):
     t = re.sub(r'<div class="pm-r">.*?</div>', lambda m: more, t, count=1, flags=re.S)
     t = re.sub(r'<nav class="dk-links".*?</nav>', lambda m: dock, t, count=1, flags=re.S)
     t = re.sub(r'<div class="fcols">.*?</div>\s*</div>\s*<p class="fine">.*?</p>', lambda m: foot + '\n    ' + FINE, t, count=1, flags=re.S)
-    t = re.sub(r'\s*<link rel="stylesheet" href="assets/editorial.css">', '', t)
-    ms = list(re.finditer(r'<link rel="stylesheet" href="assets/(?:pulse|ptv)\.css">', t))
-    if ms: t = t[:ms[-1].end()] + '\n<link rel="stylesheet" href="assets/editorial.css">' + t[ms[-1].end():]
-    t = re.sub(r'https://fonts\.googleapis\.com/css2\?family=[^"]*', 'https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap', t)
-    t = t.replace('<meta name="theme-color" content="#0b1626">', '<meta name="theme-color" content="#1b1713">')
     t = t.replace('<a class="dk-brand" href="index.html"','<a class="dk-brand" href="./"').replace('<a class="dk-brand" href="/"','<a class="dk-brand" href="./"')
     return t
 for p in PAGES:
