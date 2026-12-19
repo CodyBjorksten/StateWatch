@@ -74,3 +74,10 @@
 .wl-card h4{margin:14px 0 4px;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;opacity:.75}
 .wl-card ul{margin:0;padding-left:18px}.wl-card li{margin:3px 0}
 .wl-none{margin-top:16px}.wl-list{max-width:760px;padding-left:20px}.wl-list li{margin:6px 0}
+
+/* Fire status strip */
+.fstrip{margin:14px 0;padding:14px 16px;border:1px solid var(--line,rgba(128,128,128,.3));border-left:4px solid #ff6a1f;border-radius:10px;background:rgba(255,106,31,.07);display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.fstrip .flv{font-weight:700;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;padding:5px 10px;border-radius:6px;background:#555;color:#fff}
+.fstrip .flv.ad{background:#f5c400;color:#1a1a1a}.fstrip .flv.wa{background:#f57c00}.fstrip .flv.em{background:#c8102e}
+.fstrip .fnm{font-size:1.05rem}.fbits{display:flex;flex-wrap:wrap;gap:6px 22px}.fbits small{display:block;font-size:.72rem;opacity:.7;text-transform:uppercase;letter-spacing:.05em}
+.fstrip .f000{flex-basis:100%;margin:0;font-size:.9rem}

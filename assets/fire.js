@@ -21,6 +21,29 @@
   }
 
   /* ---------- Home page ---------- */
+
+  /* Active coverage on the Live Fires page (published by the Desk) */
+  var fl = $('#fires-live');
+  if (fl && window.NR) {
+    var lastSig = '';
+    var paint = function () {
+      NR.live('general').then(function (d) {
+        var ev = d && d.event, f = ev && ev.fire;
+        var sig = JSON.stringify(d && [ev, d.posts]);
+        if (sig === lastSig) return; lastSig = sig;
+        if (!ev || ev.status === 'ended') { fl.innerHTML = ''; return; }
+        var cls = { 'Advice': 'ad', 'Watch and Act': 'wa', 'Emergency Warning': 'em' }[f && f.level] || '';
+        var u = f && safeUrl(f.url);
+        var strip = f ? '<div class="fstrip">' + (f.level ? '<span class="flv ' + cls + '">' + esc(f.level) + '</span>' : '') + (f.name ? '<strong class="fnm">' + esc(f.name) + '</strong>' : '') + '<div class="fbits">' + [['Location', f.location], ['Status', f.status], ['Size', f.size]].filter(function (x) { return x[1]; }).map(function (x) { return '<div><small>' + x[0] + '</small><b>' + esc(x[1]) + '</b></div>'; }).join('') + '</div><p class="f000">In an emergency call <b>000</b>.' + (u ? ' <a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">Official warning</a>' : '') + '</p></div>' : '';
+        var posts = (d.posts || []).slice().sort(function (a, b) { return new Date(b.time) - new Date(a.time); }).slice(0, 5).map(function (p) {
+          return '<article class="fx-card" style="margin-top:12px"><span class="fx-k">' + esc(NR.time(p.time)) + ' &middot; ' + esc(NR.ago(p.time)) + '</span>' + (p.headline ? '<h3>' + esc(p.headline) + '</h3>' : '') + '<div class="fl-body">' + NR.md(p.body || '') + '</div></article>';
+        }).join('');
+        fl.innerHTML = '<div class="pv-head"><h2>Active bushfire: live coverage</h2><p>' + esc(ev.title) + '</p></div>' + strip + (ev.summary ? '<p class="wl-lead">' + esc(ev.summary) + '</p>' : '') + posts + '<p class="pv-src"><a href="live.html">Open the full live coverage</a>. Information is relayed from official sources and can change quickly. Always check the official warning.</p>';
+      });
+    };
+    paint(); setInterval(function () { if (!document.hidden) paint(); }, 20000);
+  }
+
   if (!$('.fx-home')) return;
   var tz = (window.SW && SW.tz) || 'Australia/Melbourne', clk = $('#px-clock'), dt = $('#px-date');
   function tick() { var d = new Date(); try { clk.textContent = d.toLocaleTimeString('en-AU', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false, timeZone: tz }); dt.textContent = d.toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long', timeZone: tz }); } catch (e) { } }

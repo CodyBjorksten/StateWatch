@@ -136,6 +136,7 @@ PT = """
 """
 def panel(pid, h2, sub): return f'\n  <section class="nr-sec" id="{pid}" aria-labelledby="{pid}-h">\n    <div class="pv-head"><h2 id="{pid}-h">{E(h2)}</h2><p>{E(sub)}</p></div>\n    <div id="{pid}-root"><p class="pv-empty">Loading…</p></div>\n  </section>\n'
 FIRESNOTE = """
+  <section class="nr-sec" id="fires-live" aria-live="polite"></section>
   <section class="nr-sec" id="paused" aria-labelledby="paused-h">
     <div class="pv-card" style="max-width:760px">
       <h2 id="paused-h" style="margin-top:0">Live Fire Data is paused</h2>
@@ -149,7 +150,7 @@ FIRESNOTE = """
   </section>
 """
 PAGESX = {
- 'fires': dict(title='Live Fires', kicker='Bushfire season', sub='A message from the StateWatch Victoria team.', body=FIRESNOTE, js=[]),
+ 'fires': dict(title='Live Fires', kicker='Bushfire season', sub='A message from the StateWatch Victoria team.', body=FIRESNOTE, js=['assets/fire.js']),
  'fire-danger': dict(title='Fire Danger', kicker='Bushfire season', sub='Where to find the current official fire danger ratings and Total Fire Bans for Victoria, from the CFA.', body=panel('fd','Official ratings and bans','Ratings can change during the day, so always check the official source.'), js=['assets/fire.js']),
  'warning-levels': dict(title='Warning Levels', kicker='Bushfire season', sub='Fire danger ratings and the Australian Warning System: what each level means and what to do.', body=WL, js=[]),
  'prepare': dict(title='Prepare', kicker='Bushfire season', sub='What warning levels and fire danger ratings mean, and how to prepare.', body=PREPARE, js=[]),
