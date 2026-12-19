@@ -18,7 +18,26 @@
       .catch(function (e) { if (String(e.message) === '403' || String(e.message) === '429') apiBlockedUntil = Date.now() + 120000; return viaRaw(); });
   };
   var chFile = function (ch) { return ((SW.channels || {})[ch || 'general'] || { file: 'live.json' }).file; };
-  NR.live = function (ch) { return NR.getJSON(SW.newsBranch, chFile(ch)).catch(function () { return null; }); };
+  /* Live coverage: read from the Worker first (seconds), and from GitHub at most once a minute as a cross-check.
+     Whichever copy is newer wins, so edits made directly in the repository still show up. */
+  var gh = {};
+  NR.live = function (ch) {
+    var viaGH = function () { return NR.getJSON(SW.newsBranch, chFile(ch)).catch(function () { return null; }); };
+    var g = gh[ch] || (gh[ch] = { t: 0, d: null, p: null });
+    var ghNow = function () {
+      if (g.p) return g.p;
+      if (Date.now() - g.t < 60000) return Promise.resolve(g.d);
+      g.p = viaGH().then(function (d) { g.d = d; g.t = Date.now(); g.p = null; return d; }, function () { g.p = null; return g.d; });
+      return g.p;
+    };
+    if (!SW.commentsApi) return viaGH();
+    var w = fetch(SW.commentsApi.replace(/\/$/, '') + '/live?ch=' + encodeURIComponent(ch), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    return Promise.all([w, ghNow()]).then(function (x) {
+      var a = x[0] && x[0].posts ? x[0] : null, b = x[1];
+      if (a && b) return String(a.updated || '') >= String(b.updated || '') ? a : b;
+      return a || b || null;
+    });
+  };
   NR.stories = function () { return NR.getJSON(SW.newsBranch, 'stories.json').then(function (d) { return (d && d.stories) || []; }).catch(function () { return []; }); };
   NR.archived = function (id) { return NR.getJSON(SW.newsBranch, 'live/' + encodeURIComponent(id) + '.json').catch(function () { return null; }); };
   NR.cyber = function () { return NR.getJSON(SW.newsBranch, 'cyber.json').then(function (d) { return d && d.incidents ? d : { incidents: [] }; }).catch(function () { return { incidents: [] }; }); };

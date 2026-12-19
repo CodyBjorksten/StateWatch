@@ -321,7 +321,24 @@ export default {
         if (!r.ok) return json({ error: 'Your message could not be delivered. Please email ' + dept.to + ' directly.' }, 502, h);
         return json({ ok: true }, 200, h);
       }
+      if (path === '/live' && req.method === 'GET') {
+        // Live coverage, served from KV so updates reach readers in seconds. Public, read-only.
+        const allow = (env.ALLOW_ORIGIN || '').split(',').map(x => x.trim()).filter(Boolean), origin = req.headers.get('Origin') || '';
+        if (allow.length && origin && !allow.includes(origin)) return json({ error: 'forbidden' }, 403, h);
+        const ch = url.searchParams.get('ch') === 'cyber' ? 'cyber' : 'general';
+        const v = await env.COMMENTS.get('live:' + ch);
+        if (!v) return json({ none: true }, 404, h);
+        return new Response(v, { status: 200, headers: Object.assign({ 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=2' }, h) });
+      }
       if (!isStaff(req, env)) return json({ error: 'unauthorised' }, 401, h);
+      if (path === '/live/save' && req.method === 'POST') {
+        let b; try { b = await req.json(); } catch (e) { return json({ error: 'bad request' }, 400, h); }
+        const ch = b.ch === 'cyber' ? 'cyber' : 'general', d = b.data;
+        if (!d || typeof d !== 'object' || !Array.isArray(d.posts)) return json({ error: 'bad data' }, 400, h);
+        const body = JSON.stringify(d); if (body.length > 900000) return json({ error: 'too large' }, 413, h);
+        await env.COMMENTS.put('live:' + ch, body);
+        return json({ ok: true }, 200, h);
+      }
       if (path === '/survey/list' && req.method === 'GET') return listSurvey(env, h);
       if ((path === '/survey/update' || path === '/survey/delete') && req.method === 'POST') {
         const b = await req.json(), id = clean(b.id, 60); if (!/^[0-9a-z]+$/.test(id)) return json({ error: 'bad id' }, 400, h);

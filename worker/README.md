@@ -66,3 +66,11 @@ The page carries the required attribution: "Licensed from Public Transport Victo
 ## Live incidents
 
 `GET /incidents` reads Victoria's public incident feed (`https://data.emergency.vic.gov.au/Show?pageId=getIncidentJSON`, override with the optional text variable `INCIDENTS_URL`), strips markup, caches it for 60 seconds and serves it to the Incidents page. No key is needed. If the feed cannot be read, the panel hides itself rather than claim there are no incidents.
+
+## Fast live coverage delivery
+
+`GET /live?ch=general` (public, read-only) serves the live coverage held in KV (`live:general`).
+`POST /live/save` (staff key) stores it. The Desk calls this after every live post, edit or pin, once the
+staff key has been entered in the Desk's Reader questions tab. Readers fetch from here first and from GitHub
+only once a minute; whichever copy is newer is shown. If the Worker is unreachable the site falls back to GitHub.
+Redeploy the Worker (Deploy, not "Save version") after updating it. No new secrets or bindings are needed.

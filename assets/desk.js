@@ -45,11 +45,17 @@
     if (text.length > 900000) throw new Error('This file is getting too large (over 900 KB). Archive older items before adding more.');
     return api('PUT', '/repos/' + SW.repo + '/contents/' + path, { message: msg, content: b64(text), branch: SW.newsBranch, sha: sha || undefined });
   }
+  /* Also hand live coverage to the Worker so readers get it in seconds (best effort; GitHub stays the record). */
+  function pushLive(path, data) {
+    var ch = path === 'live.json' ? 'general' : /^live-cyber\.json$/.test(path) ? 'cyber' : null, key = ss('sw_ckey');
+    if (!ch || !key || !SW.commentsApi) return;
+    fetch(SW.commentsApi.replace(/\/$/, '') + '/live/save', { method: 'POST', headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' }, body: JSON.stringify({ ch: ch, data: data }), cache: 'no-store' }).catch(function () { });
+  }
   function mutate(path, fn, msg) {
     var attempt = function (i) {
       return readFile(path).then(function (f) {
         var next = fn(f.data);
-        return writeFile(path, next, f.sha, msg).then(function () { return next; }, function (e) {
+        return writeFile(path, next, f.sha, msg).then(function () { pushLive(path, next); return next; }, function (e) {
           if ((e.status === 409 || e.status === 422) && i < 3) return attempt(i + 1);
           throw e;
         });
