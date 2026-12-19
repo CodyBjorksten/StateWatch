@@ -148,7 +148,7 @@
   function showImg(sel, url) { $(sel).innerHTML = url ? '<img src="' + esc(url) + '" alt=""><button class="btn line sm" type="button" data-rmimg="' + sel + '">Remove photo</button>' : ''; }
 
   /* ---------------- tabs and overview ---------------- */
-  var TABS = { overview: ['Overview', 'Everything happening across the newsroom right now.'], live: ['Live coverage', 'Run live coverage and post updates as they happen.'], stories: ['Stories', 'Write, publish and correct reports.'], cyber: ['Cyber tracker', 'Track confirmed cyber incidents in Australia.'], comments: ['Comments', 'Reader questions. Nothing is public until you reply.'], survey: ['Survey responses', 'What readers told us about empty shelves.'], analytics: ['Analytics', 'Who is reading what, across the whole website.'], breaking: ['Breaking banner', 'A red banner across every page, for urgent confirmed information.'] };
+  var TABS = { overview: ['Overview', 'What is happening across bushfire coverage right now.'], live: ['Live coverage', 'Run live coverage and post updates as they happen.'], stories: ['Situation updates', 'Write, publish and correct situation updates.'], comments: ['Reader questions', 'Questions from readers. Nothing is public until you reply.'], analytics: ['Analytics', 'Who is reading what, across the whole website.'], breaking: ['Site banner', 'A red banner across every page, for urgent official warnings.'] };
   function openTab(n) {
     if (!TABS[n]) n = 'overview';
     $$('[data-t]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.t === n)); });
@@ -158,27 +158,25 @@
     window.scrollTo({ top: 0 });
   }
   function renderOverview() {
-    var g = (S.by.general || {}), c = (S.by.cyber || {}), bk = g.breaking || {};
+    var g = (S.by.general || {}), bk = g.breaking || {};
     function air(ev, name, ch) {
       var st = ev && ev.status !== 'ended' ? ev.status : '';
       return '<button type="button" class="chn' + (st === 'live' ? ' on' : '') + (st === 'paused' ? ' pz' : '') + '" data-go="live" data-chn="' + ch + '"><span class="cn">' + name + '</span><span class="cs"><i></i>' + (st === 'live' ? 'On air' : st === 'paused' ? 'Paused' : 'Off air') + '</span><b>' + (st ? esc(ev.title) : 'No coverage running') + '</b><span class="wv" aria-hidden="true"><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s></span></button>';
     }
-    var gl = g.event && g.event.status === 'live', cl = c.event && c.event.status === 'live';
+    var gl = g.event && g.event.status === 'live', cl = false;
     $('#onair').className = 'onair' + (gl || cl ? ' hot' : '');
-    $('#onair').innerHTML = '<div class="oa-h"><p>' + (gl || cl ? 'You are on air' : 'Newsroom status') + '</p><h2>' + (gl || cl ? 'Live coverage is running' : 'All quiet. Nothing is live.') + '</h2></div><div class="oa-c">' + air(g.event, 'Main coverage', 'general') + air(c.event, 'Cyber coverage', 'cyber') + '</div>';
-    var newc = (S.cmts || []).filter(function (x) { return x.status === 'new'; }).length, inc = (S.cyber.incidents || []).filter(function (i) { return i.status !== 'resolved'; }).length;
+    $('#onair').innerHTML = '<div class="oa-h"><p>' + (gl || cl ? 'You are on air' : 'Coverage status') + '</p><h2>' + (gl || cl ? 'Live coverage is running' : 'All quiet. Nothing is live.') + '</h2></div><div class="oa-c">' + air(g.event, 'Bushfire coverage', 'general') + '</div>';
+    var newc = (S.cmts || []).filter(function (x) { return x.status === 'new'; }).length;
     $('#kpis').innerHTML =
-      '<button type="button" class="kpi" data-go="stories"><span>Stories</span><b>' + S.stories.length + '</b><small>published</small></button>' +
-      '<button type="button" class="kpi' + (newc ? ' hot' : '') + '" data-go="comments"><span>Comments</span><b>' + newc + '</b><small>awaiting a reply</small></button>' +
-      '<button type="button" class="kpi" data-go="cyber"><span>Cyber tracker</span><b>' + inc + '</b><small>incidents not resolved</small></button>' +
-      '<button type="button" class="kpi' + (bk.active ? ' hot' : '') + '" data-go="breaking"><span>Breaking banner</span><b>' + (bk.active ? 'On' : 'Off') + '</b><small>' + (bk.active ? esc(bk.text) : 'Not showing') + '</small></button>';
+      '<button type="button" class="kpi" data-go="stories"><span>Situation updates</span><b>' + S.stories.length + '</b><small>published</small></button>' +
+      '<button type="button" class="kpi' + (newc ? ' hot' : '') + '" data-go="comments"><span>Reader questions</span><b>' + newc + '</b><small>awaiting a reply</small></button>' +
+      '<button type="button" class="kpi' + (bk.active ? ' hot' : '') + '" data-go="breaking"><span>Site banner</span><b>' + (bk.active ? 'On' : 'Off') + '</b><small>' + (bk.active ? esc(bk.text) : 'Not showing') + '</small></button>';
     var l = S.stories.slice().sort(function (a, b) { return new Date(b.published || 0) - new Date(a.published || 0); });
-    $('#ov-stories').innerHTML = l.length ? l.slice(0, 4).map(function (s) { return '<div class="dpost"><div><b>' + esc(s.title) + '</b><small>' + esc(s.section || 'News') + ' · ' + esc(NR.ago(s.published)) + '</small></div></div>'; }).join('') : '<p class="hint">No stories published yet.</p>';
+    $('#ov-stories').innerHTML = l.length ? l.slice(0, 4).map(function (s) { return '<div class="dpost"><div><b>' + esc(s.title) + '</b><small>' + esc(s.section || 'Update') + ' · ' + esc(NR.ago(s.published)) + '</small></div></div>'; }).join('') : '<p class="hint">No situation updates published yet.</p>';
     var f = [];
-    [['general', 'Live'], ['cyber', 'Cyber live']].forEach(function (p) { var d = S.by[p[0]]; ((d && d.posts) || []).slice(-6).forEach(function (x) { f.push({ t: x.time, k: p[1], a: (x.headline || NR.plain(x.body || '', 80)), w: x.author }); }); });
-    S.stories.forEach(function (s) { f.push({ t: s.published, k: 'Story', a: s.title, w: s.author }); });
-    (S.cyber.incidents || []).forEach(function (i) { f.push({ t: i.updated || i.date, k: 'Cyber', a: i.name + ' · ' + (NR.INC[NR.incStatus(i)] || { label: '' }).label }); });
-    (S.cmts || []).slice(0, 8).forEach(function (x) { f.push({ t: x.time, k: 'Comment', a: x.name + ': ' + NR.plain(x.message || '', 70) }); });
+    [['general', 'Live']].forEach(function (p) { var d = S.by[p[0]]; ((d && d.posts) || []).slice(-6).forEach(function (x) { f.push({ t: x.time, k: p[1], a: (x.headline || NR.plain(x.body || '', 80)), w: x.author }); }); });
+    S.stories.forEach(function (s) { f.push({ t: s.published, k: 'Update', a: s.title, w: s.author }); });
+    (S.cmts || []).slice(0, 8).forEach(function (x) { f.push({ t: x.time, k: 'Question', a: x.name + ': ' + NR.plain(x.message || '', 70) }); });
     f = f.filter(function (x) { return x.t; }).sort(function (a, b) { return new Date(b.t) - new Date(a.t); }).slice(0, 10);
     $('#feed').innerHTML = f.length ? f.map(function (x) { return '<li class="k-' + x.k.toLowerCase().replace(/\s+/g, '') + '"><span class="fk">' + esc(x.k) + '</span><span class="fa">' + esc(x.a) + (x.w ? ' <em>' + esc(x.w) + '</em>' : '') + '</span><time>' + esc(NR.ago(x.t)) + '</time></li>'; }).join('') : '<li class="none">Nothing yet. Activity shows here as your team publishes.</li>';
   }
@@ -206,7 +204,7 @@
   var pal = $('#pal'), palQ = $('#pal-q'), palL = $('#pal-l'), palSel = 0, palItems = [];
   function palActions() {
     var a = Object.keys(TABS).map(function (k) { return { t: TABS[k][0], s: 'Go to section', f: function () { openTab(k); } }; });
-    a.push({ t: 'Write a new story', s: 'Stories', f: function () { openTab('stories'); setTimeout(function () { $('#s-head').focus(); }, 60); } });
+    a.push({ t: 'Write a situation update', s: 'Situation updates', f: function () { openTab('stories'); setTimeout(function () { $('#s-head').focus(); }, 60); } });
     a.push({ t: 'Post a live update', s: 'Live coverage', f: function () { openTab('live'); setTimeout(function () { var c = $('#p-body'); if (c && !$('#composer').hidden) c.focus(); }, 60); } });
     a.push({ t: 'Open the formatting guide', s: 'Help', f: function () { $('#open-guide').click(); } });
     a.push({ t: 'Toggle dark mode', s: 'Appearance', f: function () { $('#dk-theme').click(); } });
@@ -347,14 +345,14 @@
     $('#s-sec').innerHTML = SW.sections.map(function (s) { return '<option>' + esc(s) + '</option>'; }).join('');
     $('#s-list').innerHTML = S.stories.length ? S.stories.map(function (s) {
       return '<div class="dpost"><div><b>' + esc(s.title) + '</b><small>' + esc(s.section || '') + ' · ' + esc(NR.stamp(s.published)) + (s.featured ? ' · Featured' : '') + '</small></div><div class="mini"><button type="button" data-sedit="' + esc(s.id) + '">Edit</button><a class="btn line sm" style="padding:7px 11px;font-size:.82rem" href="story.html?id=' + encodeURIComponent(s.id) + '" target="_blank" rel="noopener">View</a></div></div>';
-    }).join('') : '<p class="hint">No stories published yet.</p>';
+    }).join('') : '<p class="hint">No situation updates published yet.</p>';
   }
   function storyForm() {
     return { title: $('#s-head').value.trim(), standfirst: $('#s-stand').value.trim(), section: $('#s-sec').value, tags: $('#s-tags').value.split(',').map(function (t) { return t.trim(); }).filter(Boolean).slice(0, 8), body: $('#s-body').value.trim(), featured: $('#s-feat').value === '1', credit: $('#s-own').checked ? '' : $('#s-credit').value.trim(), ownPhoto: $('#s-own').checked };
   }
   function resetStory() {
     S.editStory = null; S.sImg = ''; ['#s-head', '#s-stand', '#s-tags', '#s-body', '#s-credit', '#s-corrtext'].forEach(function (s) { $(s).value = ''; }); $('#s-file').value = ''; $('#s-vlink').value = ''; S.media = []; renderMedia(); $('#s-feat').value = '0'; $('#s-own').checked = false; $('#s-credit').disabled = false;
-    showImg('#s-imgprev', ''); fire('#s-body'); $('#s-title').textContent = 'New story'; $('#s-pub').textContent = 'Publish story'; $('#s-new').hidden = true; $('#s-corr').hidden = true; $('#s-preview').hidden = true; ls('sw_draft_story', '');
+    showImg('#s-imgprev', ''); fire('#s-body'); $('#s-title').textContent = 'New situation update'; $('#s-pub').textContent = 'Publish update'; $('#s-new').hidden = true; $('#s-corr').hidden = true; $('#s-preview').hidden = true; ls('sw_draft_story', '');
   }
   function publishStory() {
     var f = storyForm(), file = $('#s-file').files[0], editing = S.editStory, isVid = !!file && (/^video\//.test(file.type) || /\.(mp4|webm|mov|m4v)$/i.test(file.name)), vlink = $('#s-vlink').value.trim();
@@ -374,7 +372,7 @@
           d.stories.unshift(Object.assign({ id: slug(f.title) + '-' + uid().slice(-4), author: who(), role: role(), published: now(), updated: now(), corrections: [] }, f, { image: img || '', video: vid || '', credit: mine ? f.credit : '', ownPhoto: !!(mine && f.ownPhoto) }));
         }
         d.updated = now(); return d;
-      }, editing ? 'Edit story' : 'Publish story');
+      }, editing ? 'Edit story' : 'Publish update');
     }).then(function (d) { S.stories = d.stories; renderStories(); resetStory(); });
   }
   function loadStory(id) {
@@ -484,7 +482,7 @@
   }
   function renderComments() {
     var n = S.cmts.filter(function (c) { return c.status === 'new'; }).length, b = $('#cm-badge'); b.hidden = !n; b.textContent = n;
-    document.title = (n ? '(' + n + ') ' : '') + 'Newsroom Desk | StateWatch Victoria';
+    document.title = (n ? '(' + n + ') ' : '') + 'Desk | StateWatch Victoria';
     var cnt = { new: n, replied: 0, dismissed: 0, all: S.cmts.length }; S.cmts.forEach(function (c) { if (c.status !== 'new' && cnt[c.status] != null) cnt[c.status]++; });
     $('#cm-filter').innerHTML = ['new', 'replied', 'dismissed', 'all'].map(function (k) { return '<button class="pillbtn" data-cf="' + k + '" aria-pressed="' + (cFilter === k) + '">' + k[0].toUpperCase() + k.slice(1) + ' <span class="n">' + cnt[k] + '</span></button>'; }).join('');
     var list = S.cmts.filter(function (c) { return cFilter === 'all' || c.status === cFilter; });

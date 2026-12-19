@@ -74,9 +74,8 @@
     var past = (L.archive || []).filter(function (a) { return a.id !== archId && a.id !== (L.data.event && L.data.event.id); }).slice().reverse().slice(0, 5);
     var pastbox = past.length ? '<div class="sidebox"><h4>Past live coverage</h4><div class="related">' + past.map(function (a) { return '<a href="live.html?id=' + encodeURIComponent(a.id) + '"><span>' + esc(a.title) + '</span><small>' + esc(NR.date(a.started)) + '</small></a>'; }).join('') + '</div></div>' : '';
     return '<aside class="lside" aria-label="Live coverage extras">' + timelineHtml() +
-      '<div class="sidebox"><h4>Share this coverage</h4><div class="shares"><button type="button" id="sh-copy">Copy link</button><a href="mailto:?subject=' + encodeURIComponent(L.data.event.title) + '&body=' + encodeURIComponent(pageLink()) + '">Email</a>' + (navigator.share ? '<button type="button" id="sh-native">Share…</button>' : '') + '</div></div>' +
-      relbox + (statusOf() !== 'ended' && !archId ? '<div class="sidebox"><h4>Ask our team</h4><p>Got a question about this story? <a href="#" id="ask2">Send it to our live team</a>.</p></div>' : '') + '<div class="sidebox"><h4>' + (CH === 'cyber' ? 'Cyber tracker' : 'Bushfire information') + '</h4><p>' + (CH === 'cyber' ? 'Every incident we are tracking, with what to do if you are affected. <a href="cyber.html">Open the Cyber Attacks page</a>' : 'What the fire danger ratings and warning levels mean. <a href="warning-levels/">Open Warning Levels</a>') + '</p></div>' +
-      '<div class="sidebox"><h4>Know something?</h4><p>Send a tip, photo or document to the Media Team. <a href="mailto:' + esc(SW.mediaEmail) + '?subject=' + encodeURIComponent('Tip: ' + L.data.event.title) + '">Email us</a></p></div>' + pastbox + '</aside>';
+      relbox + '<div class="sidebox"><h4>Official information</h4><p>For current warnings use <a href="https://www.emergency.vic.gov.au/" target="_blank" rel="noopener">VicEmergency</a> or call the hotline on <b>1800 226 226</b>. In an emergency call <b>000</b>.</p><p><a href="warning-levels/">What the warning levels mean</a></p></div>' +
+      pastbox + '</aside>';
   }
   function jumpHtml() {
     var k = posts().filter(isKey).sort(byTime).reverse(); if (!k.length) return '';
@@ -90,7 +89,7 @@
   }
   function renderEmpty(msg) {
     $('#stickybar').hidden = true; document.title = 'Live coverage | StateWatch Victoria';
-    main.innerHTML = '<div class="inner"><div class="empty lempty"><b>' + esc(msg) + '</b>When our Live News team covers a developing story it will appear here, and update automatically.<p style="margin:16px 0 0"><a class="btn primary" href="newsroom.html">Back to the Newsroom</a></p></div>' + pastHtml() + '</div>';
+    main.innerHTML = '<div class="inner"><div class="empty lempty"><b>' + esc(msg) + '</b>When we are covering an active bushfire, live updates appear here and refresh automatically. For real-time warnings use VicEmergency.<p style="margin:16px 0 0"><a class="btn primary" href="fires/">Live Fires</a> <a class="btn ghost" href="https://www.emergency.vic.gov.au/" target="_blank" rel="noopener">VicEmergency</a></p></div>' + pastHtml() + '</div>';
     L.shell = null;
   }
   function fireHtml(f) {
@@ -101,15 +100,16 @@
     return '<div class="fstrip">' + (f.level ? '<span class="flv ' + cls + '">' + esc(f.level) + '</span>' : '') + (f.name ? '<strong class="fnm">' + esc(f.name) + '</strong>' : '') + '<div class="fbits">' + bits + '</div>' +
       '<p class="f000">In an emergency call <b>000</b>.' + (u ? ' <a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">Official information</a>' : '') + '</p></div>';
   }
+  window.addEventListener('scroll', function () { var b = $('#stickybar'); if (b && L.shell) b.hidden = window.scrollY < 320; }, { passive: true });
   function renderShell() {
     var ev = L.data && L.data.event; if (!ev) return renderEmpty(archId ? 'That coverage could not be found' : 'No live coverage right now');
     var s = statusOf(), plainSum = NR.plain(ev.summary, 9999);
     L.shell = [ev.id, s, ev.title, ev.summary, ev.resume, JSON.stringify(ev.fire || '')].join('|');
     document.body.dataset.status = s;
-    $('#sb-tag').className = 'lv ' + s; $('#sb-tag').innerHTML = '<i></i>' + esc(NR.STATUS[s].badge); $('#sb-title').textContent = ev.title; $('#stickybar').hidden = false;
+    $('#sb-tag').className = 'lv ' + s; $('#sb-tag').innerHTML = '<i></i>' + esc(NR.STATUS[s].badge); $('#sb-title').textContent = ev.title; $('#stickybar').hidden = window.scrollY < 320;
     setTitle();
-    main.innerHTML = '<section class="lhead"><div class="inner"><a class="crumb" href="' + (CH === 'cyber' ? 'cyber.html' : 'newsroom.html') + '">← ' + (CH === 'cyber' ? 'Cyber attacks' : 'Newsroom') + '</a><div class="lrow">' + badgeHtml(true) + '</div><h1>' + esc(ev.title) + '</h1>' +
-      fireHtml(ev.fire) + '<div class="lstats" id="lstats">' + statsHtml() + '</div>' +
+    main.innerHTML = '<section class="lhead"><div class="inner"><a class="crumb" href="' + 'fires/">← Live Fires</a><div class="lrow">' + badgeHtml(true) + '</div><h1>' + esc(ev.title) + '</h1>' +
+      '<div class="lstats" id="lstats">' + statsHtml() + '</div>' + fireHtml(ev.fire) +
       (ev.summary ? '<div class="know' + (plainSum.length > 420 ? ' long' : '') + '" id="know"><h2>What we know</h2><div class="kt rt" id="kt">' + NR.md(ev.summary) + '</div>' + (plainSum.length > 420 ? '<button type="button" id="know-btn" aria-expanded="false">Read more</button>' : '') + '</div>' : '') +
       '<div class="lactions">' + (s !== 'ended' && !archId ? '<button class="btn primary" id="ask" type="button">Ask a question</button>' : '') + '<button class="btn ghost" id="top-copy" type="button">Copy link</button></div></div></section>' +
       '<div class="inner"><div class="lmain"><div id="col"><div id="notice">' + noticeHtml() + '</div><h2 class="uh">Live updates</h2>' +

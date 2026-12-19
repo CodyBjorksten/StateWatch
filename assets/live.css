@@ -153,3 +153,10 @@ blockquote.reply { border-left-color:var(--blue); background:rgba(31,95,214,.07)
 .fstrip .flv.ad{background:#f5c400;color:#1a1a1a}.fstrip .flv.wa{background:#f57c00}.fstrip .flv.em{background:#c8102e}
 .fstrip .fnm{font-size:1.05rem}.fbits{display:flex;flex-wrap:wrap;gap:6px 22px}.fbits small{display:block;font-size:.72rem;opacity:.7;text-transform:uppercase;letter-spacing:.05em}
 .fstrip .f000{flex-basis:100%;margin:0;font-size:.9rem}
+
+/* Declutter: plainer summary, tighter header */
+.know { background:none; border:0; border-left:3px solid var(--ember); border-radius:0; backdrop-filter:none; padding:4px 0 4px 16px; margin-top:16px; }
+.know h2 { display:none; }
+.lstats { margin-top:10px; font-size:.88rem; }
+.lactions { margin-top:14px; }
+.lside .sidebox p { margin:0 0 8px; }
