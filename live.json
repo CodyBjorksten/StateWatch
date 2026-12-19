@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T10:55:27.455Z",
+ "updated": "2026-12-19T10:56:03.653Z",
  "breaking": {
   "active": true,
   "text": "Emergency Warning: grassfire at Rocklands. Shelter indoors now in Glendinning Campsite and surrounding area.",
@@ -13,9 +13,9 @@
   "fire": {
    "name": "Rocklands grassfire",
    "location": "Glendinning Campsite and surrounding area, Rocklands",
-   "level": "Emergency Warning",
-   "status": "Going",
-   "size": "",
+   "level": "Advice",
+   "status": "Being controlled",
+   "size": "197.97 Hectares",
    "url": "https://www.emergency.vic.gov.au/respond#!/warning/44040/moreinfo"
   },
   "status": "ended",
