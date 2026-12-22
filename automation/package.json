@@ -1,0 +1,1 @@
+{ "name": "statewatch-automation", "private": true, "type": "module", "scripts": { "test": "node --test test/pipeline.test.js", "dev": "wrangler dev --test-scheduled", "deploy": "wrangler deploy" } }

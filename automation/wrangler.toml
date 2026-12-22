@@ -1,0 +1,21 @@
+name = "statewatch-automation"
+main = "src/index.js"
+compatibility_date = "2024-11-01"
+
+[triggers]
+crons = ["*/2 * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "statewatch"
+database_id = "REPLACE_WITH_ID_FROM_wrangler_d1_create"
+
+[vars]
+# Feed polling is OFF until VicEmergency third-party use is confirmed. Set to "true" to enable.
+INCIDENTS_ENABLED = "false"
+# Facebook posts are only logged, never sent, until this is "false".
+DRY_RUN = "true"
+INCIDENTS_URL = ""
+ALLOW_ORIGIN = "https://www.statewatchvictoria.com"
+GRAPH_VERSION = "v21.0"
+# Secrets (set with: wrangler secret put NAME): ADMIN_KEY, FB_PAGE_ID, FB_PAGE_TOKEN, ANTHROPIC_API_KEY (optional)
