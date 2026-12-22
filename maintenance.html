@@ -25,7 +25,7 @@
   @keyframes ping { 0% { transform:scale(.5); opacity:.9; } 100% { transform:scale(1.5); opacity:0; } }
   h1 { max-width:15em; margin:22px 0 22px; font:700 clamp(2.2rem,6vw,4rem)/1.05 "Poppins",system-ui,-apple-system,"Segoe UI",sans-serif; letter-spacing:-.03em; color:var(--ink); } h1 em { font-style:normal; color:var(--ember); }
   .lead { max-width:40em; font-size:1.15rem; color:#dbe5f5; margin:0 0 14px; } p { margin:0 0 14px; max-width:44em; }
-  .when { display:flex; flex-wrap:wrap; gap:10px 28px; margin:30px 0 0; padding:16px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); color:var(--muted); font-size:.92rem; } .when b { color:var(--ink); font-weight:600; }
+  .when { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); margin:32px 0 0; border:1px solid var(--line); border-radius:12px; background:var(--glass); overflow:hidden; } .when > div { padding:18px 20px; border-left:1px solid var(--line); } .when > div:first-child { border-left:0; } .when small { display:block; margin-bottom:6px; color:var(--muted); font-size:.82rem; font-weight:600; } .when b { display:block; color:var(--ink); font-weight:600; font-size:1rem; line-height:1.35; } @media (max-width:760px) { .when { grid-template-columns:1fr 1fr; } .when > div { border-left:0; border-top:1px solid var(--line); } .when > div:nth-child(-n+2) { border-top:0; } .when > div:nth-child(even) { border-left:1px solid var(--line); } } @media (max-width:420px) { .when { grid-template-columns:1fr; } .when > div, .when > div:nth-child(even) { border-left:0; border-top:1px solid var(--line); } .when > div:first-child { border-top:0; } }
   h2 { margin:46px 0 16px; font:600 .78rem/1 "Inter",system-ui,sans-serif; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); }
   .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
   .c { padding:22px; border-radius:18px; background:var(--glass); border:1px solid var(--line); }
@@ -46,7 +46,7 @@
   <h1>StateWatch Victoria has <em>paused all operations</em></h1>
   <p class="lead">All StateWatch Victoria operations across Victoria are paused until further notice. This website is closed and our social media accounts are not publishing.</p>
   <p>No live coverage, updates or information are being published while operations are paused. We will post here when there is more to share.</p>
-  <div class="when"><span><b>Status:</b> Operations paused until further notice</span><span><b>Website:</b> Closed</span><span><b>Social media:</b> Discontinued until further notice</span><span><b>Updated:</b> 22 December 2026</span></div>
+  <div class="when"><div><small>Status</small><b>Operations paused until further notice</b></div><div><small>Website</small><b>Closed</b></div><div><small>Social media</small><b>Discontinued until further notice</b></div><div><small>Updated</small><b>22 December 2026</b></div></div>
 
   <div class="safe"><b>If you are in danger, call 000.</b> This website is not an emergency warning service. For official warnings and advice, use the <a href="https://www.emergency.vic.gov.au/respond/">VicEmergency</a> website or app, or contact the <a href="https://www.cfa.vic.gov.au/">CFA</a>.</div>
 </main>
