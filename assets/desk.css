@@ -4,7 +4,7 @@
 body { background:var(--dk-bg); }
 .dk { min-height:100vh; display:grid; grid-template-columns:minmax(0,1fr); }
 .dk-side { background:var(--dk-side); color:#c3cfe4; padding:22px 18px; display:flex; flex-direction:column; gap:6px; }
-.dk-logo { display:block; padding:4px 8px 0; } .dk-logo img { height:46px; width:auto; display:block; }
+.dk-logo { display:block; padding:4px 8px 0; } .dk-logo img { height:32px; width:auto; max-width:100%; display:block; }
 .dk-label { margin:10px 8px 14px; font:700 .68rem/1 var(--font-display); letter-spacing:.2em; text-transform:uppercase; color:#ff9a5c; }
 .dk-nav { display:flex; flex-direction:column; gap:3px; }
 .dk-nav[hidden] { display:none; }
@@ -72,7 +72,7 @@ textarea.in { min-height:130px; resize:vertical; }
 /* phones and tablets: the sidebar becomes a top bar with a scrolling tab row */
 @media (max-width:979px) {
   body.dk-on .dk-side { position:sticky; top:0; z-index:40; padding:10px 14px 8px; gap:8px; flex-direction:row; flex-wrap:wrap; align-items:center; }
-  body.dk-on .dk-logo img { height:34px; } body.dk-on .dk-label { display:none; }
+  body.dk-on .dk-logo img { height:28px; } body.dk-on .dk-label { display:none; }
   body.dk-on .dk-nav { order:3; flex-direction:row; width:100%; overflow-x:auto; scrollbar-width:none; gap:6px; padding-bottom:2px; }
   body.dk-on .dk-nav::-webkit-scrollbar { display:none; }
   body.dk-on .dk-nav button { width:auto; flex:none; padding:10px 13px; background:rgba(255,255,255,.06); } body.dk-on .dk-nav button::before { display:none; }

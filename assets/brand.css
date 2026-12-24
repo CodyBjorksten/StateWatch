@@ -1,6 +1,6 @@
 /* Politics refresh: colour coding for the two sections and the new logo proportions. */
 :root { --sec-state:#ff6a1f; --sec-fed:#3d8bff; }
-.fbrand img { width:auto; height:36px; max-width:100%; }
+.fbrand img { width:auto; height:40px; max-width:100%; }
 .dk-brand img { border-radius:50%; }
 .fx-card.sec-state { border-top:3px solid var(--sec-state); } .fx-card.sec-fed { border-top:3px solid var(--sec-fed); }
 .fx-card.sec-state .fx-k { color:var(--sec-state); } .fx-card.sec-fed .fx-k { color:var(--sec-fed); }

@@ -89,5 +89,5 @@ for n, dark in [('logo', True), ('logo-dark', False)]:
     s = svg(i, round(w), round(h)); 
     with sync_playwright() as p:
         br = p.chromium.launch(); pg = br.new_page(viewport={'width': 1780, 'height': round(1780 * h / w)}, device_scale_factor=1)
-        pg.set_content(f'<body style="margin:0;background:transparent">{svg(i, round(w), round(h), "style=\"width:1780px;display:block\"")}</body>'); pg.screenshot(path=str(A / f'{n}.png'), omit_background=True); br.close()
+        pg.set_content(f'<body style="margin:0;background:transparent">{svg(i, round(w), round(h), "style=\"width:1780px;height:auto;display:block\"")}</body>'); pg.screenshot(path=str(A / f'{n}.png'), omit_background=True); br.close()
 print('brand done')
