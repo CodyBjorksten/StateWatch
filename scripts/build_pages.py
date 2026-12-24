@@ -4,15 +4,15 @@ Run from the repo root:  python3 scripts/build_pages.py   (then commit the resul
 import re, html, pathlib, shutil
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 E = html.escape
-PAGES = ['shelves','index','newsroom','story','live','cyber','about','contact']
+PAGES = ['shelves','index','newsroom','story','live','cyber','about','contact','team']
 # menu: (href, label, data-k, tag)
-MENU = [('state/','State Politics','state',''),('federal/','Federal Politics','federal',''),('live.html','Live Coverage','live',''),('newsroom.html','Just In','newsroom','')]
+MENU = [('state/','State Politics','state',''),('federal/','Federal Politics','federal',''),('live.html','Live Coverage','live',''),('newsroom.html','Just In','newsroom',''),('team.html','Our Team','team','')]
 menu = '<ol class="pm-s">' + ''.join(f'<li style="--i:{i}"><a data-k="{k}" href="{h}"><em>{i+1:02d}</em><span>{E(l)}</span>' + (f'<small class="pm-t">{E(t)}</small>' if t else '') + '</a></li>' for i,(h,l,k,t) in enumerate(MENU)) + '</ol>'
-more = '<div class="pm-r"><p class="pm-l">More</p><a href="about.html">About and standards</a><a href="about.html#corrections">Corrections</a><a href="contact.html?to=media">Send a tip</a><a href="contact.html">Contact</a></div>'
+more = '<div class="pm-r"><p class="pm-l">More</p><a href="about.html">About and standards</a><a href="team.html">Our team</a><a href="about.html#corrections">Corrections</a><a href="contact.html?to=media">Send a tip</a><a href="contact.html">Contact</a></div>'
 dock = '<nav class="dk-links" id="swtabs" aria-label="Main"><a data-k="home" href="./">Home</a><a data-k="state" href="state/">State</a><a data-k="federal" href="federal/">Federal</a><a data-k="live" href="live.html">Live</a><a data-k="about" href="about.html">About</a></nav>'
 foot = ('<div class="fcols">'
  '<div><h4>Politics</h4><a href="state/">State Politics</a><a href="federal/">Federal Politics</a><a href="live.html">Live Coverage</a><a href="newsroom.html">Just In</a></div>'
- '<div><h4>StateWatch</h4><a href="about.html">About and standards</a><a href="about.html#corrections">Corrections</a></div>'
+ '<div><h4>StateWatch</h4><a href="about.html">About and standards</a><a href="team.html">Our team</a><a href="about.html#corrections">Corrections</a></div>'
  '<div><h4>Get in touch</h4><a href="contact.html?to=media">Send a tip</a><a href="contact.html">Contact</a></div>'
  '<div class="fbrand"><img src="assets/logo.png" alt="StateWatch Victoria" width="200" height="36"><p>Independent. Informed. Accountable.</p><p>Victorian and federal politics</p></div></div>')
 FINE = '<p class="fine">StateWatch Victoria is an independent Victorian news and politics service. In an emergency call 000. For official emergency warnings use <a href="https://www.emergency.vic.gov.au/respond/" target="_blank" rel="noopener">VicEmergency</a>.</p>'

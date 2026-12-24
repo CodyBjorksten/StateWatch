@@ -1,0 +1,78 @@
+/* Desk: grouped navigation, profiles, team management. Layered on desk.css so it matches the public site. */
+.desk { max-width:1200px; }
+
+/* sidebar groups */
+.dk-grp { margin:16px 0 4px; padding:0 12px; font:700 .66rem/1 var(--font-display); letter-spacing:.16em; text-transform:uppercase; color:#6f84a6; }
+.dk-nav .dk-grp:first-of-type { margin-top:8px; }
+.dk-nav .dk-guide { margin-top:2px; }
+
+/* signed-in card */
+.dk-foot .me { display:none; width:100%; text-align:left; padding:8px 40px 8px 8px; border-radius:12px; border:1px solid rgba(255,255,255,.1); background:rgba(255,255,255,.04); color:#dbe4f3; cursor:pointer; align-items:center; gap:10px; font:inherit; }
+.dk-foot .me.on { display:flex; }
+.dk-foot .me:hover, .dk-foot .me[aria-pressed="true"] { background:rgba(255,106,31,.14); border-color:rgba(255,106,31,.4); }
+.dk-foot .me:focus-visible { outline:3px solid #ff9a5c; outline-offset:2px; }
+.me .av { background:none; width:auto; height:auto; line-height:0; flex:none; }
+.me-t { display:grid; gap:2px; min-width:0; text-align:left; } .me-t b { font:700 .9rem/1.15 var(--font-display); color:#fff; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.me-t small { font:500 .74rem/1.1 var(--font-body); color:#8da0bf; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+
+/* avatars */
+.tav { display:inline-grid; place-items:center; flex:none; border-radius:50%; object-fit:cover; background:linear-gradient(145deg,#173a7a,#0d1b3a); color:#fff; font-family:var(--font-display); font-weight:700; line-height:1; border:2px solid rgba(255,255,255,.14); }
+.tav.ini { background:linear-gradient(145deg,#ff6a1f,#c94f0f); }
+.tav.sm { width:36px; height:36px; font-size:.8rem; } .tav.md { width:48px; height:48px; font-size:.95rem; } .tav.lg { width:72px; height:72px; font-size:1.3rem; } .tav.xl { width:112px; height:112px; font-size:2rem; border-width:3px; }
+
+/* header */
+.dk-head h1 { letter-spacing:-.02em; }
+
+/* sign-in screen */
+body:not(.dk-on) .desk { max-width:620px; padding-top:8vh; }
+body:not(.dk-on) .dk-in { margin-bottom:6px; } body:not(.dk-on) .dk-h1 { font-size:clamp(2rem,5vw,2.8rem); }
+#connect { box-shadow:0 30px 60px -34px rgba(0,0,0,.55); }
+
+/* forms: profile and team */
+.pfgrid { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:0 18px; align-items:start; }
+.pfgrid.one { grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:24px; margin-top:6px; }
+.pfside { min-width:0; }
+.pf-photo { display:flex; gap:20px; align-items:center; margin:0 0 22px; flex-wrap:wrap; }
+.pf-act { display:flex; flex-wrap:wrap; gap:8px; align-items:center; max-width:20em; } .pf-act small { flex-basis:100%; color:var(--muted); font-size:.84rem; }
+.pf-up { cursor:pointer; } .pf-up:focus-within { outline:3px solid #ff9a5c; outline-offset:2px; }
+.atin { display:flex; align-items:center; margin-top:6px; background:var(--band); border-radius:10px; border:1.5px solid transparent; } .atin:focus-within { border-color:var(--ember); box-shadow:0 0 0 4px rgba(255,106,31,.16); }
+.atin i { font-style:normal; font-weight:700; padding:0 0 0 14px; color:var(--muted); } .atin .in { background:transparent; border:0; box-shadow:none; padding-left:4px; margin:0; } .atin .in:focus { box-shadow:none; background:transparent; }
+.atin .in:disabled, .in:disabled { opacity:.65; cursor:not-allowed; }
+.cnt { display:block; text-align:right; color:var(--muted); font-size:.8rem; margin-top:4px; }
+.chk { display:flex; gap:12px; align-items:flex-start; padding:14px 16px; border:1px solid var(--line); border-radius:12px; background:var(--band); cursor:pointer; margin:6px 0 4px; }
+.chk input { width:20px; height:20px; margin-top:2px; accent-color:var(--ember); flex:none; } .chk b { display:block; font:600 .95rem var(--font-display); color:var(--ink); } .chk small { display:block; color:var(--muted); font-size:.86rem; margin-top:2px; font-weight:400; }
+.mini-h { margin:0 0 10px; font:700 .7rem/1 var(--font-display); letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+
+/* team card preview (matches the public page) */
+.tcard { display:flex; gap:16px; padding:18px; border:1px solid var(--line); border-radius:16px; background:var(--band); }
+.tc-body { min-width:0; } .tc-body b { display:block; font:700 1.1rem/1.2 var(--font-display); color:var(--ink); } .tc-u { color:var(--ember-text); font:600 .84rem var(--font-display); }
+.tc-role { margin:8px 0 0; font:600 .88rem/1.3 var(--font-display); color:var(--ink); } .tc-bio { margin:8px 0 0; color:var(--muted); font-size:.92rem; line-height:1.5; overflow-wrap:anywhere; } .tc-bio.dim { opacity:.6; }
+.tc-links { display:flex; flex-wrap:wrap; gap:6px 14px; margin:10px 0 0; font-size:.84rem; color:var(--muted); }
+.badge-row { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:14px 0 0; } .badge-row small { color:var(--muted); }
+.pill { display:inline-block; padding:5px 10px; border-radius:999px; font:700 .72rem/1 var(--font-display); letter-spacing:.04em; background:var(--band); color:var(--muted); border:1px solid var(--line); white-space:nowrap; }
+.pill.ok { background:rgba(35,170,100,.14); color:#1f9a5c; border-color:rgba(35,170,100,.35); }
+.note { display:grid; gap:2px; padding:12px 14px; border-radius:12px; border:1px solid var(--line); background:var(--band); margin:0 0 12px; font-size:.9rem; } .note b { font:700 .9rem var(--font-display); color:var(--ink); } .note span { color:var(--muted); }
+.note.wait { border-color:rgba(255,106,31,.45); background:rgba(255,106,31,.08); } .note.ok { border-color:rgba(35,170,100,.4); } .note.no { border-color:rgba(229,32,46,.4); }
+.kv { margin:0; display:grid; gap:10px; } .kv div { display:flex; justify-content:space-between; gap:12px; font-size:.92rem; } .kv dt { color:var(--muted); } .kv dd { margin:0; font-weight:600; color:var(--ink); text-align:right; overflow-wrap:anywhere; }
+
+/* team tab */
+.tmstats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:18px; }
+.tmstats div { padding:16px 18px; border-radius:16px; background:var(--surface); border:1px solid var(--line); display:grid; gap:4px; } .tmstats b { font:700 1.8rem/1 var(--font-display); color:var(--ink); } .tmstats span { color:var(--muted); font-size:.86rem; }
+.tmstats .hot { border-color:rgba(255,106,31,.55); background:linear-gradient(180deg,rgba(255,106,31,.1),transparent); } .tmstats .hot b { color:var(--ember-text); }
+.tmbar { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; margin-top:20px; } .tmbar .hint { margin:0; max-width:40em; }
+.tmmsg { min-height:0; margin:10px 0 0; }
+.roster { display:grid; }
+.rrow { display:flex; align-items:center; gap:14px; padding:14px 0; border-bottom:1px solid var(--line); flex-wrap:wrap; } .rrow:last-child { border-bottom:0; }
+.rr-t { flex:1; min-width:160px; } .rr-t b { display:block; font:700 1rem var(--font-display); color:var(--ink); } .rr-t small { color:var(--muted); font-size:.86rem; }
+.rr-b { display:flex; gap:6px; flex-wrap:wrap; } .danger-t { color:#d4202c; border-color:rgba(212,32,44,.35); }
+.cnt-pill { font:700 .72rem/1 var(--font-display); background:var(--band); border:1px solid var(--line); color:var(--muted); padding:4px 9px; border-radius:999px; }
+.rq { display:flex; align-items:center; gap:14px; padding:14px 0; border-bottom:1px solid var(--line); flex-wrap:wrap; } .rq:last-of-type { border-bottom:0; } .rq > div:nth-child(2) { flex:1; min-width:180px; } .rq b { display:block; font:700 1rem var(--font-display); } .rq small { color:var(--muted); } .rq em { color:var(--ember-text); font-style:normal; font-weight:700; }
+.rq-b { display:flex; gap:8px; }
+.stack { display:flex; flex-wrap:wrap; margin:6px 0 16px; } .stack .tav { margin-right:-10px; border-color:var(--surface); }
+.stack .tav:last-child { margin-right:0; }
+
+@media (max-width:1060px) { .pfgrid, .pfgrid.one { grid-template-columns:1fr; } }
+@media (max-width:760px) { .tmstats { grid-template-columns:1fr; } }
+@media (max-width:979px) { .dk-grp { display:none; } }
+@media (max-width:979px) { body.dk-on .dk-foot .me { padding:4px; width:auto; border:0; background:none; } body.dk-on .me-t { display:none; } }
+@media (prefers-reduced-motion:reduce) { .dcard { animation:none; } }

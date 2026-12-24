@@ -77,7 +77,7 @@
   function say(sel, msg, kind) { var el = $(sel); el.textContent = msg || ''; el.className = 'status' + (kind ? ' ' + kind : ''); }
   function run(btn, statusSel, fn, okMsg) {
     btn.disabled = true; say(statusSel, 'Working…');
-    return Promise.resolve().then(fn).then(function () { say(statusSel, okMsg || 'Done', 'ok'); }, function (e) { say(statusSel, e.message || String(e), 'err'); }).then(function () { btn.disabled = false; });
+    return Promise.resolve().then(fn).then(function () { say(statusSel, okMsg || 'Done', 'ok'); return true; }, function (e) { say(statusSel, e.message || String(e), 'err'); return false; }).then(function (ok) { btn.disabled = false; return ok; });
   }
   function slug(t) { return String(t).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 48) || 'story'; }
 
@@ -154,13 +154,14 @@
   function showImg(sel, url) { $(sel).innerHTML = url ? '<img src="' + esc(url) + '" alt=""><button class="btn line sm" type="button" data-rmimg="' + sel + '">Remove photo</button>' : ''; }
 
   /* ---------------- tabs and overview ---------------- */
-  var TABS = { overview: ['Overview', 'What is happening across the newsroom right now.'], live: ['Live coverage', 'Run live coverage and post updates as they happen.'], stories: ['Stories', 'Write, publish and correct stories.'], comments: ['Reader questions', 'Questions from readers. Nothing is public until you reply.'], analytics: ['Analytics', 'Who is reading what, across the whole website.'], breaking: ['Site banner', 'A red banner across every page, for urgent official warnings.'] };
+  var TABS = { team: ['Team', 'The people behind StateWatch: profiles, photos and the public team page.'], profile: ['My profile', 'Your name, photo and bio. Username changes are approved by the owner.'], overview: ['Overview', 'What is happening across the newsroom right now.'], live: ['Live coverage', 'Run live coverage and post updates as they happen.'], stories: ['Stories', 'Write, publish and correct stories.'], comments: ['Reader questions', 'Questions from readers. Nothing is public until you reply.'], analytics: ['Analytics', 'Who is reading what, across the whole website.'], breaking: ['Site banner', 'A red banner across every page, for urgent official warnings.'] };
   function openTab(n) {
     if (!TABS[n]) n = 'overview';
     $$('[data-t]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.t === n)); });
     Object.keys(TABS).forEach(function (k) { $('#t-' + k).hidden = k !== n; });
     $('#dk-title').textContent = TABS[n][0]; $('#dk-sub').textContent = TABS[n][1];
     if (n === 'comments') loadComments(); if (n === 'overview') renderOverview();
+    if (window.SWTeam) window.SWTeam.onTab(n);
     window.scrollTo({ top: 0 });
   }
   function renderOverview() {
@@ -176,7 +177,7 @@
     $('#kpis').innerHTML =
       '<button type="button" class="kpi" data-go="stories"><span>Stories</span><b>' + S.stories.length + '</b><small>published</small></button>' +
       '<button type="button" class="kpi' + (newc ? ' hot' : '') + '" data-go="comments"><span>Reader questions</span><b>' + newc + '</b><small>awaiting a reply</small></button>' +
-      '<button type="button" class="kpi' + (bk.active ? ' hot' : '') + '" data-go="breaking"><span>Site banner</span><b>' + (bk.active ? 'On' : 'Off') + '</b><small>' + (bk.active ? esc(bk.text) : 'Not showing') + '</small></button>';
+      '<button type="button" class="kpi' + (bk.active ? ' hot' : '') + '" data-go="breaking"><span>Site banner</span><b>' + (bk.active ? 'On' : 'Off') + '</b><small>' + (bk.active ? esc(bk.text) : 'Not showing') + '</small></button>' + (window.SWTeam ? window.SWTeam.kpi() : '');
     var l = S.stories.slice().sort(function (a, b) { return new Date(b.published || 0) - new Date(a.published || 0); });
     $('#ov-stories').innerHTML = l.length ? l.slice(0, 4).map(function (s) { return '<div class="dpost"><div><b>' + esc(s.title) + '</b><small>' + esc(s.section || 'Update') + ' · ' + esc(NR.ago(s.published)) + '</small></div></div>'; }).join('') : '<p class="hint">No stories published yet.</p>';
     var f = [];
@@ -238,20 +239,21 @@
 
   /* ---------------- connect ---------------- */
   function connect() {
-    tok = ($('#token').value || '').trim();
-    if (!who()) { say('#connect-status', 'Enter your name first.', 'err'); return Promise.resolve(); }
+    tok = ($('#token').value || '').trim(); var login = '';
     if (!tok) { say('#connect-status', 'Paste your GitHub token.', 'err'); return Promise.resolve(); }
-    ls('sw_who', who()); ls('sw_role', role()); try { localStorage.setItem('sw_notrack', '1'); } catch (e) { }
-    return api('GET', '/repos/' + SW.repo).then(function (r) {
+    try { localStorage.setItem('sw_notrack', '1'); } catch (e) { }
+    return api('GET', '/user').then(function (u) { login = u.login || ''; if (!login) throw new Error('Could not identify your GitHub account from that token.'); return api('GET', '/repos/' + SW.repo); }).then(function (r) {
       if (!r.permissions || !r.permissions.push) throw new Error('This token cannot write to the repository. It needs Contents: Read and write.');
       return api('GET', '/repos/' + SW.repo + '/branches/' + SW.newsBranch).catch(function () { throw new Error('The "' + SW.newsBranch + '" branch was not found.'); });
     }).then(function () {
       ss('sw_tok', tok);
+      return window.SWTeam.signIn(login, who(), role());
+    }).then(function () {
       return Promise.all([readFile('live.json'), readFile('stories.json'), readFile('live-cyber.json'), readFile('cyber.json')]);
     }).then(function (r) {
       S.by.general = liveDefault(r[0].data); S.by.cyber = liveDefault(r[2].data); S.live = S.by[S.ch]; S.stories = (r[1].data && r[1].data.stories) || []; S.cyber = r[3].data && r[3].data.incidents ? r[3].data : { incidents: [] };
       $('#app').hidden = false; $('#connect').hidden = true; $('#out-btn').hidden = false; $('#dk-in').hidden = true; $('#dk-head').hidden = false; $('#dk-nav').hidden = false; $('#dk-search').hidden = false; document.body.classList.add('dk-on');
-      $('#me').classList.add('on'); $('#me-name').textContent = who() + (role() ? ' · ' + role() : ''); $('#me-av').textContent = (who().split(/\s+/).map(function (w) { return w[0]; }).join('').slice(0, 2) || '?').toUpperCase();
+      window.SWTeam.identity();
       renderLive(); renderStories(); fillBreaking(); renderCyber(); startComments(); drafts(true); openTab('overview');
     }).catch(function (e) { tok = ''; say('#connect-status', e.message === 'Bad credentials' ? 'That token was not accepted.' : e.message, 'err'); });
   }
@@ -697,5 +699,7 @@
   $('#out-btn').addEventListener('click', function () { ss('sw_tok', null); location.reload(); });
   function bannerPrev() { var tx = ($('#b-text').value || '').trim(); $('#b-prev').innerHTML = tx ? '<div class="bar breaking"><b>Breaking</b><span>' + esc(tx) + '</span></div>' : ''; }
   document.addEventListener('input', function (e) { if (e.target.id === 'b-text') bannerPrev(); });
-  var saved = ss('sw_tok'); if (saved && who()) { $('#token').value = saved; connect(); }
+  window.SWDesk = { api: api, readFile: readFile, mutate: mutate, run: run, toast: toast, setWho: function (n, r) { $('#who').value = n || ''; $('#role').value = r || ''; ls('sw_who', n || ''); ls('sw_role', r || ''); } };
+  if (window.SWTeam) window.SWTeam.init(window.SWDesk);
+  var saved = ss('sw_tok'); if (saved) { $('#token').value = saved; connect(); }
 })();

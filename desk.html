@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="assets/desk.css">
 <link rel="stylesheet" href="assets/modern.css">
 <link rel="stylesheet" href="assets/pulse.css">
-<link rel="stylesheet" href="assets/desk-editorial.css">
+<link rel="stylesheet" href="assets/desk-pro.css">
 <script src="assets/modern.js"></script>
 </head>
 <body class="desk-page">
@@ -25,15 +25,20 @@
   <button type="button" class="dk-search" id="dk-search" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search the Desk</span><kbd>⌘K</kbd></button>
   <nav class="dk-nav" id="dk-nav" aria-label="Desk sections" hidden>
     <button type="button" data-t="overview" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Overview</span></button>
+    <p class="dk-grp">Newsroom</p>
     <button type="button" data-t="live" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.5"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.5 4.5a10.6 10.6 0 0 0 0 15M19.5 4.5a10.6 10.6 0 0 1 0 15"/></svg><span>Live coverage</span></button>
     <button type="button" data-t="stories" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 11h8M8 15h8M8 8h4"/></svg><span>Stories</span></button>
+    <p class="dk-grp">Audience</p>
     <button type="button" data-t="comments" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Reader questions</span><b class="n" id="cm-badge" hidden>0</b></button>
-    <button type="button" data-t="breaking" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v2M5 12H3M21 12h-2M6.3 6.3 5 5M17.7 6.3 19 5"/><path d="M8 17a4 4 0 1 1 8 0v1H8z"/><path d="M6 21h12"/></svg><span>Site banner</span></button>
     <button type="button" data-t="analytics" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Analytics</span></button>
+    <p class="dk-grp">Site</p>
+    <button type="button" data-t="breaking" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v2M5 12H3M21 12h-2M6.3 6.3 5 5M17.7 6.3 19 5"/><path d="M8 17a4 4 0 1 1 8 0v1H8z"/><path d="M6 21h12"/></svg><span>Site banner</span></button>
+    <button type="button" data-t="team" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17.5" cy="9" r="2.4"/><path d="M17 14.6c2.6.1 4.5 1.8 4.5 4.4"/></svg><span>Team</span><b class="n" id="tm-badge" hidden>0</b></button>
+    <p class="dk-grp">Help</p>
     <button type="button" id="open-guide" class="dk-guide" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M8 8h8M8 12h6"/></svg><span>Formatting guide</span></button>
   </nav>
   <div class="dk-foot">
-    <span class="me" id="me"><span class="av" id="me-av"></span><span id="me-name"></span></span>
+    <button type="button" class="me" id="me" data-t="profile" aria-pressed="false" aria-label="My profile"><span class="av" id="me-av"></span><span id="me-name" class="me-t"></span></button>
     <button type="button" class="swtheme dk-theme" id="dk-theme" aria-label="Toggle dark mode"></button>
     <a class="dk-link" href="./" target="_blank" rel="noopener">View public site ↗</a>
     <button class="dk-link lk" id="out-btn" type="button" hidden>Disconnect</button>
@@ -41,15 +46,15 @@
 </aside>
 <main class="desk" id="main">
   <header class="dk-head" id="dk-head" hidden><div><p class="dk-date" id="dk-date"></p><h1 id="dk-title">Overview</h1></div><p class="lede" id="dk-sub">What is happening across the newsroom right now.</p></header>
-  <div class="dk-in" id="dk-in"><h1 class="dk-h1">Newsroom Desk</h1><p class="lede">Staff only. Sign in to run live coverage, publish stories and control the site banner.</p></div>
+  <div class="dk-in" id="dk-in"><h1 class="dk-h1">Newsroom Desk</h1><p class="lede">Staff only. Sign in to run live coverage, publish stories, manage the team and control the site banner.</p></div>
 
   <!-- connect -->
   <section class="dcard" id="connect">
-    <h2>Connect</h2>
-    <p class="sub">Your details appear on everything you publish.</p>
+    <h2>Sign in to the Desk</h2>
+    <p class="sub">Paste your access token. Your name, role and photo come from your team profile.</p>
     <div class="two">
-      <label class="f">Your name<input class="in" id="who" autocomplete="name" placeholder="e.g. Alex Smith"></label>
-      <label class="f">Your role<input class="in" id="role" placeholder="e.g. Live News Specialist"></label>
+      <label class="f">Your name <small>First sign-in only</small><input class="in" id="who" autocomplete="name" placeholder="e.g. Alex Smith"></label>
+      <label class="f">Your role <small>First sign-in only</small><input class="in" id="role" placeholder="e.g. Live News Specialist"></label>
     </div>
     <label class="f">GitHub access token<small>A fine-grained token with Contents: Read and write on this repository. It stays in this browser tab only and is never saved to the site.</small>
       <input class="in" id="token" type="password" autocomplete="off" placeholder="github_pat_…"></label>
@@ -64,6 +69,10 @@
   </section>
 
   <div id="app" hidden>
+    <!-- TEAM -->
+    <div id="t-team" hidden><p class="status tmmsg" id="tm-msg" role="status"></p><div id="tm-root"></div></div>
+    <!-- MY PROFILE -->
+    <div id="t-profile" hidden><div id="pf-root"></div></div>
     <!-- OVERVIEW -->
     <div id="t-overview">
       <section class="onair" id="onair" aria-label="On air"></section>
@@ -73,6 +82,7 @@
         <div>
           <section class="dcard"><h2>Quick actions</h2><p class="sub">Jump straight into the most common jobs. Tip: press Ctrl or Cmd + K to search.</p>
             <div class="qa"><button type="button" class="qb" data-go="live"><b>Run live coverage</b><small>Start, update or end</small></button><button type="button" class="qb" data-go="stories"><b>Write a story</b><small>Publish to Stories</small></button><button type="button" class="qb" data-go="comments"><b>Reader questions</b><small>Reply from the inbox</small></button><button type="button" class="qb" data-go="breaking"><b>Site banner</b><small>Show an urgent warning on every page</small></button></div></section>
+          <section class="dcard" id="ov-team" hidden></section>
           <section class="dcard"><h2>Latest stories</h2><p class="sub">Most recently published.</p><div id="ov-stories"></div></section>
         </div>
       </div>
@@ -254,6 +264,7 @@
 <script src="assets/nr.js"></script>
 <script src="assets/desk-analytics.js" defer></script>
 <script src="assets/desk-survey.js" defer></script>
+<script src="assets/desk-team.js"></script>
 <script src="assets/desk.js"></script>
 </body>
 </html>

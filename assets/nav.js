@@ -42,7 +42,7 @@
   }
   function pages() {
     var nav = (window.SW && SW.nav) || [];
-    return [{ t: 'Home', k: 'Page', href: './' }, { t: 'Just In', k: 'Page', href: 'newsroom.html' }, { t: 'About and standards', k: 'Page', href: 'about.html' }, { t: 'Send information', k: 'Page', href: 'contact.html?to=media' }, { t: 'Contact', k: 'Page', href: 'contact.html' }]
+    return [{ t: 'Home', k: 'Page', href: './' }, { t: 'Just In', k: 'Page', href: 'newsroom.html' }, { t: 'About and standards', k: 'Page', href: 'about.html' }, { t: 'Our team', k: 'Page', href: 'team.html' }, { t: 'Send information', k: 'Page', href: 'contact.html?to=media' }, { t: 'Contact', k: 'Page', href: 'contact.html' }]
       .concat(nav.map(function (n) { return { t: n.label, k: 'Page', href: n.href || './' + n.slug }; }));
   }
   function draw() {
