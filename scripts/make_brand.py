@@ -48,6 +48,9 @@ def post(h, sec, col, deco):
 asset('instagram-post-state-1080x1350', 1080, 1350, post(1350, 'State Politics', ORANGE, vic(640, .1, 4)))
 asset('instagram-post-federal-1080x1350', 1080, 1350, post(1350, 'Federal Politics', BLUE, rings(600)))
 asset('instagram-story-1080x1920', 1080, 1920, post(1920, 'State Politics', ORANGE, vic(640, .1, 4)).replace('top:1920', 'top:1920'))
+# ---- team avatars (320px): same mark on three tile colours
+for n, bgc in [('avatar-founder', NAVY), ('avatar-media', '#173a7a'), ('avatar-support', '#27324a')]:
+    asset(n, 320, 320, f'<div style="position:absolute;inset:0;background:{bgc}"></div><div style="position:absolute;inset:0;display:grid;place-items:center">{svg(mark(60,60,56),120,120,"style=\"width:210px;height:210px\"")}</div>')
 # ---- brand guide
 sw = lambda n, hx, tx='#fff': f'<div style="background:{hx};color:{tx};padding:26px;height:170px;display:flex;flex-direction:column;justify-content:flex-end;border-radius:10px"><b style="font:700 26px Poppins">{n}</b><span style="font:500 20px Poppins;opacity:.85">{hx}</span></div>'
 asset('brand-guide', 1920, 1400, f'<div class="bg" style="background:{CLOUD}"></div><div style="position:absolute;left:100px;top:90px;right:100px;color:{INK}"><div style="display:flex;justify-content:space-between;align-items:flex-start">{lk(False,640)}<div style="font:500 28px/1.4 Poppins;text-align:right;color:#4a5f86">Brand guide<br>State and federal politics</div></div>'
@@ -78,6 +81,8 @@ resize('icon-512', A / 'icon-512.png', 512); resize('icon-192', A / 'icon-192.pn
 fav = Image.open(B / 'favicon-src.png').convert('RGBA'); fav.resize((32, 32), Image.LANCZOS).save(A / 'favicon-32.png')
 fav.save(ROOT / 'favicon.ico', sizes=[(16, 16), (32, 32), (48, 48)])
 (B / 'favicon-src.png').unlink()
+for n in ('avatar-founder', 'avatar-media', 'avatar-support'):
+    (B / f'{n}.png').replace(A / f'{n}.png')
 Image.open(B / 'og-image.png').save(A / 'og-image.png')
 for n, dark in [('logo', True), ('logo-dark', False)]:
     i, w, h = lockup(dark, 100)

@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /desk.html
+Disallow: /maintenance.html
+Disallow: /automation/
+Disallow: /worker/
+Sitemap: https://www.statewatchvictoria.com/sitemap.xml

@@ -25,10 +25,17 @@ def fix(t):
     if 'assets/brand.css' not in t: t = t.replace('<script src="assets/modern.js"></script>', '<link rel="stylesheet" href="assets/brand.css">\n<script src="assets/modern.js"></script>', 1)
     t = t.replace('<a class="dk-brand" href="index.html"','<a class="dk-brand" href="./"').replace('<a class="dk-brand" href="/"','<a class="dk-brand" href="./"')
     return t
+def meta(t, name):
+    # Every public page gets the web app manifest and a canonical address.
+    if 'rel="manifest"' not in t: t = t.replace('<link rel="icon"', '<link rel="manifest" href="manifest.webmanifest">\n<link rel="icon"', 1)
+    if 'rel="canonical"' not in t:
+        path = '' if name == 'index' else name + '.html'
+        t = t.replace('</title>', '</title>\n<link rel="canonical" href="https://www.statewatchvictoria.com/' + path + '">', 1)
+    return t
 for p in PAGES:
-    f = ROOT / f'{p}.html'; f.write_text(fix(f.read_text()))
+    f = ROOT / f'{p}.html'; f.write_text(meta(fix(f.read_text()), p))
 
-base = fix((ROOT / 'newsroom.html').read_text())
+base = fix((ROOT / 'newsroom.html').read_text()).replace('<link rel="canonical" href="https://www.statewatchvictoria.com/newsroom.html">', '')
 SECTIONS = {'state': ('State Politics', 'Victorian state politics: the government, the Opposition, Parliament and the issues that affect Victorians.'),
             'federal': ('Federal Politics', 'Federal politics and how decisions in Canberra affect Victoria.')}
 for slug, (name, desc) in SECTIONS.items():
