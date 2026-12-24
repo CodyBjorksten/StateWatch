@@ -4,13 +4,13 @@
 <script src="assets/maint.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Independent bushfire season coverage: live fire activity, fire danger and warnings across Victoria, with live coverage of active bushfires. December to February.">
-<title>StateWatch Victoria | Bushfire season, watched live</title>
+<meta name="description" content="Independent reporting on Victorian state politics and federal politics, with live coverage when it matters. Independent. Informed. Accountable.">
+<title>StateWatch Victoria | State and federal politics</title>
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta name="theme-color" content="#0b1626">
+<meta name="theme-color" content="#0a1426">
 <meta property="og:site_name" content="StateWatch Victoria">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://statewatchvictoria.com/assets/og-image.png">
@@ -22,13 +22,14 @@
 <link rel="stylesheet" href="assets/modern.css">
 <link rel="stylesheet" href="assets/pulse.css">
 <link rel="stylesheet" href="assets/ptv.css">
+<link rel="stylesheet" href="assets/brand.css">
 <script src="assets/modern.js"></script>
 </head>
 <body>
 <div id="nr-bar" hidden></div>
 <header class="dock" id="swnav">
-  <a class="dk-brand" href="./" aria-label="StateWatch Victoria home"><img src="assets/icon-192.png" alt="" width="34" height="34"><span>State<b>Watch</b></span></a>
-  <nav class="dk-links" id="swtabs" aria-label="Main"><a data-k="home" href="./">Home</a><a data-k="fires" href="fires/">Live Fires</a><a data-k="fire-danger" href="fire-danger/">Fire Danger</a><a data-k="live" href="live.html">Live</a><a data-k="about" href="about.html">About</a></nav>
+  <a class="dk-brand" href="./" aria-label="StateWatch Victoria home"><img src="assets/brand/mark.svg" alt="" width="34" height="34"><span>State<b>Watch</b></span></a>
+  <nav class="dk-links" id="swtabs" aria-label="Main"><a data-k="home" href="./">Home</a><a data-k="state" href="state/">State</a><a data-k="federal" href="federal/">Federal</a><a data-k="live" href="live.html">Live</a><a data-k="about" href="about.html">About</a></nav>
   <button type="button" class="dk-btn dk-find" id="dk-find" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><kbd>⌘K</kbd></button>
   <button type="button" class="swtheme dk-btn" id="dk-theme" aria-label="Toggle dark mode"></button>
   <button type="button" class="dk-menu" id="dk-menu" aria-expanded="false" aria-controls="pmenu"><span>Menu</span><i></i></button>
@@ -36,48 +37,46 @@
 <div class="pmenu" id="pmenu" role="dialog" aria-label="Menu" hidden>
   <div class="pm-in">
     <p class="pm-l">Sections</p>
-    <ol class="pm-s"><li style="--i:0"><a data-k="fires" href="fires/"><em>01</em><span>Live Fires</span></a></li><li style="--i:1"><a data-k="fire-danger" href="fire-danger/"><em>02</em><span>Fire Danger</span></a></li><li style="--i:2"><a data-k="live" href="live.html"><em>03</em><span>Live Coverage</span></a></li><li style="--i:3"><a data-k="warning-levels" href="warning-levels/"><em>04</em><span>Warning Levels</span></a></li><li style="--i:4"><a data-k="prepare" href="prepare/"><em>05</em><span>Prepare</span></a></li><li style="--i:5"><a data-k="public-transport" href="public-transport/"><em>06</em><span>Public Transport</span><small class="pm-t">Coming soon</small></a></li></ol>
-    <div class="pm-r"><p class="pm-l">More</p><a href="newsroom.html">Situation updates</a><a href="about.html">About and standards</a><a href="contact.html?to=media">Send information</a><a href="contact.html">Contact</a></div>
+    <ol class="pm-s"><li style="--i:0"><a data-k="state" href="state/"><em>01</em><span>State Politics</span></a></li><li style="--i:1"><a data-k="federal" href="federal/"><em>02</em><span>Federal Politics</span></a></li><li style="--i:2"><a data-k="live" href="live.html"><em>03</em><span>Live Coverage</span></a></li><li style="--i:3"><a data-k="newsroom" href="newsroom.html"><em>04</em><span>Just In</span></a></li></ol>
+    <div class="pm-r"><p class="pm-l">More</p><a href="about.html">About and standards</a><a href="about.html#corrections">Corrections</a><a href="contact.html?to=media">Send a tip</a><a href="contact.html">Contact</a></div>
   </div>
 </div>
 <main class="px fx-home" id="main">
   <section class="px-hero" aria-label="Welcome">
-    <div class="px-meta"><span>Bushfire season 2026&ndash;27</span><span id="px-clock">--:--:--</span><span id="px-date"></span></div>
-    <h1 class="px-title fx"><span>Bushfire season.</span><span class="o">Watched live.</span></h1>
-    <p class="px-sub">Live fire activity, fire danger and warnings across Victoria, with live coverage of active bushfires from our newsroom. December to February.</p>
-    <div class="px-chips"><a class="px-chip" id="px-live" href="live.html"><i></i><span>Live coverage</span><b>Off air</b></a><a class="px-chip" href="fires/"><i class="c"></i><span>Live Fires</span><b id="hm-fires">&hellip;</b></a><a class="px-chip" href="fire-danger/"><i class="c"></i><span>Fire Danger</span><b>View ratings</b></a></div>
-    <svg class="px-sky" viewBox="0 0 1600 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><radialGradient id="sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff8a3d" stop-opacity=".95"/><stop offset=".45" stop-color="#ff6a1f" stop-opacity=".38"/><stop offset="1" stop-color="#ff6a1f" stop-opacity="0"/></radialGradient></defs><circle cx="1180" cy="236" r="250" fill="url(#sun)"/><g class="l1" fill="#0d1320"><polygon points="-20,300 -20,176 4,162 28,155 52,150 76,149 100,142 124,143 148,148 172,152 196,160 220,167 244,168 268,169 292,176 316,169 340,173 364,171 388,170 412,158 436,158 460,156 484,159 508,166 532,168 556,173 580,185 604,187 628,202 652,213 676,216 700,229 724,226 748,233 772,232 796,231 820,226 844,223 868,218 892,204 916,204 940,194 964,196 988,188 1012,189 1036,191 1060,193 1084,197 1108,197 1132,203 1156,199 1180,193 1204,194 1228,181 1252,174 1276,169 1300,161 1324,151 1348,145 1372,134 1396,136 1420,139 1444,141 1468,139 1492,143 1516,155 1540,163 1564,170 1588,175 1612,186 1636,186 1640,300" /></g><g class="l2" fill="#0d1320"><polygon points="-20,300 -20,195 0,199 20,207 40,211 60,213 80,212 100,218 120,217 140,219 160,220 180,219 200,212 220,211 240,213 260,210 280,210 300,210 320,212 340,220 360,220 380,226 400,235 420,239 440,249 460,256 480,262 500,261 520,269 540,271 560,265 580,264 600,263 620,256 640,257 660,250 680,244 700,237 720,234 740,231 760,226 780,219 800,217 820,219 840,222 860,225 880,220 900,225 920,224 940,230 960,228 980,221 1000,219 1020,215 1040,212 1060,208 1080,202 1100,194 1120,193 1140,187 1160,185 1180,179 1200,184 1220,180 1240,180 1260,191 1280,191 1300,197 1320,201 1340,210 1360,219 1380,224 1400,225 1420,229 1440,238 1460,240 1480,241 1500,242 1520,237 1540,238 1560,231 1580,231 1600,234 1620,231 1640,300" /></g><g class="l3" fill="#0a0f19"><polygon points="-20,300 -20,261 -4,260 12,260 28,260 44,259 60,258 76,256 92,258 108,261 124,259 140,260 156,262 172,265 188,272 204,272 220,277 236,277 252,282 268,282 284,286 300,286 316,289 332,290 348,288 364,288 380,283 396,284 412,281 428,278 444,272 460,273 476,267 492,264 508,260 524,256 540,257 556,253 572,252 588,251 604,253 620,249 636,249 652,252 668,253 684,251 700,256 716,257 732,257 748,254 764,254 780,255 796,253 812,255 828,250 844,249 860,246 876,245 892,242 908,241 924,240 940,236 956,235 972,232 988,231 1004,232 1020,234 1036,237 1052,238 1068,240 1084,243 1100,245 1116,253 1132,254 1148,258 1164,260 1180,263 1196,266 1212,270 1228,271 1244,273 1260,273 1276,274 1292,274 1308,276 1324,271 1340,273 1356,271 1372,269 1388,267 1404,266 1420,270 1436,268 1452,268 1468,268 1484,270 1500,270 1516,273 1532,274 1548,273 1564,275 1580,279 1596,282 1612,279 1628,281 1640,300" /></g></svg>
+    <div class="px-meta"><span>Victoria, Australia</span><span id="px-clock">--:--:--</span><span id="px-date"></span></div>
+    <h1 class="px-title fx"><span>State and federal politics.</span><span class="o">Held to account.</span></h1>
+    <p class="px-sub">Independent reporting on the Victorian Government, Parliament and Canberra, with live coverage when it matters.</p>
+    <div class="px-chips"><a class="px-chip" id="px-live" href="live.html"><i></i><span>Live coverage</span><b>Off air</b></a><a class="px-chip" href="state/"><i class="c"></i><span>State Politics</span><b>Read</b></a><a class="px-chip" href="federal/"><i class="c"></i><span>Federal Politics</span><b>Read</b></a></div>
+    <svg class="px-sky" viewBox="0 0 1600 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><radialGradient id="sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff8a3d" stop-opacity=".9"/><stop offset=".45" stop-color="#ff6a1f" stop-opacity=".32"/><stop offset="1" stop-color="#ff6a1f" stop-opacity="0"/></radialGradient></defs><circle cx="1180" cy="236" r="250" fill="url(#sun)"/><rect x="-20" y="181" width="41" height="119" fill="#16233d" fill-opacity="0.9"/><rect x="21" y="190" width="49" height="110" fill="#16233d" fill-opacity="0.9"/><rect x="70" y="249" width="64" height="51" fill="#16233d" fill-opacity="0.9"/><rect x="142" y="180" width="42" height="120" fill="#16233d" fill-opacity="0.9"/><rect x="184" y="190" width="38" height="110" fill="#16233d" fill-opacity="0.9"/><rect x="230" y="231" width="51" height="69" fill="#16233d" fill-opacity="0.9"/><rect x="281" y="231" width="66" height="69" fill="#16233d" fill-opacity="0.9"/><rect x="355" y="242" width="26" height="58" fill="#16233d" fill-opacity="0.9"/><rect x="381" y="245" width="63" height="55" fill="#16233d" fill-opacity="0.9"/><rect x="448" y="216" width="27" height="84" fill="#16233d" fill-opacity="0.9"/><rect x="483" y="201" width="64" height="99" fill="#16233d" fill-opacity="0.9"/><rect x="555" y="194" width="51" height="106" fill="#16233d" fill-opacity="0.9"/><rect x="606" y="238" width="49" height="62" fill="#16233d" fill-opacity="0.9"/><rect x="655" y="187" width="34" height="113" fill="#16233d" fill-opacity="0.9"/><rect x="689" y="195" width="42" height="105" fill="#16233d" fill-opacity="0.9"/><rect x="735" y="186" width="52" height="114" fill="#16233d" fill-opacity="0.9"/><rect x="795" y="206" width="62" height="94" fill="#16233d" fill-opacity="0.9"/><rect x="865" y="221" width="63" height="79" fill="#16233d" fill-opacity="0.9"/><rect x="932" y="247" width="69" height="53" fill="#16233d" fill-opacity="0.9"/><rect x="1005" y="230" width="64" height="70" fill="#16233d" fill-opacity="0.9"/><rect x="1073" y="237" width="60" height="63" fill="#16233d" fill-opacity="0.9"/><rect x="1133" y="216" width="66" height="84" fill="#16233d" fill-opacity="0.9"/><rect x="1203" y="242" width="33" height="58" fill="#16233d" fill-opacity="0.9"/><rect x="1244" y="189" width="66" height="111" fill="#16233d" fill-opacity="0.9"/><rect x="1310" y="242" width="48" height="58" fill="#16233d" fill-opacity="0.9"/><rect x="1366" y="248" width="35" height="52" fill="#16233d" fill-opacity="0.9"/><rect x="1405" y="197" width="53" height="103" fill="#16233d" fill-opacity="0.9"/><rect x="1458" y="245" width="28" height="55" fill="#16233d" fill-opacity="0.9"/><rect x="1494" y="208" width="63" height="92" fill="#16233d" fill-opacity="0.9"/><rect x="1561" y="220" width="58" height="80" fill="#16233d" fill-opacity="0.9"/><rect x="1619" y="250" width="45" height="50" fill="#16233d" fill-opacity="0.9"/><rect x="-20" y="247" width="40" height="53" fill="#101b30" fill-opacity="1"/><rect x="28" y="258" width="34" height="42" fill="#101b30" fill-opacity="1"/><rect x="62" y="262" width="31" height="38" fill="#101b30" fill-opacity="1"/><rect x="93" y="257" width="58" height="43" fill="#101b30" fill-opacity="1"/><rect x="159" y="269" width="67" height="31" fill="#101b30" fill-opacity="1"/><rect x="234" y="241" width="57" height="59" fill="#101b30" fill-opacity="1"/><rect x="299" y="234" width="57" height="66" fill="#101b30" fill-opacity="1"/><rect x="356" y="265" width="51" height="35" fill="#101b30" fill-opacity="1"/><rect x="415" y="222" width="40" height="78" fill="#101b30" fill-opacity="1"/><rect x="455" y="253" width="70" height="47" fill="#101b30" fill-opacity="1"/><rect x="533" y="213" width="56" height="87" fill="#101b30" fill-opacity="1"/><rect x="597" y="228" width="33" height="72" fill="#101b30" fill-opacity="1"/><rect x="634" y="218" width="32" height="82" fill="#101b30" fill-opacity="1"/><rect x="666" y="231" width="50" height="69" fill="#101b30" fill-opacity="1"/><rect x="724" y="228" width="32" height="72" fill="#101b30" fill-opacity="1"/><rect x="756" y="255" width="47" height="45" fill="#101b30" fill-opacity="1"/><rect x="803" y="213" width="57" height="87" fill="#101b30" fill-opacity="1"/><rect x="860" y="219" width="63" height="81" fill="#101b30" fill-opacity="1"/><rect x="923" y="266" width="64" height="34" fill="#101b30" fill-opacity="1"/><rect x="987" y="226" width="57" height="74" fill="#101b30" fill-opacity="1"/><rect x="1044" y="210" width="35" height="90" fill="#101b30" fill-opacity="1"/><rect x="1087" y="214" width="63" height="86" fill="#101b30" fill-opacity="1"/><rect x="1158" y="235" width="44" height="65" fill="#101b30" fill-opacity="1"/><rect x="1206" y="262" width="53" height="38" fill="#101b30" fill-opacity="1"/><rect x="1259" y="264" width="64" height="36" fill="#101b30" fill-opacity="1"/><rect x="1327" y="248" width="70" height="52" fill="#101b30" fill-opacity="1"/><rect x="1405" y="231" width="58" height="69" fill="#101b30" fill-opacity="1"/><rect x="1463" y="261" width="45" height="39" fill="#101b30" fill-opacity="1"/><rect x="1512" y="252" width="59" height="48" fill="#101b30" fill-opacity="1"/><rect x="1571" y="212" width="58" height="88" fill="#101b30" fill-opacity="1"/><path d="M1088 300 L1088 120 L1092 60 L1096 120 L1096 300 Z" fill="#101b30"/><rect x="1072" y="112" width="40" height="188" fill="#101b30"/></svg>
   </section>
   <div class="px-wrap">
-    <div class="lv-stats" id="hm-stats" aria-live="polite"></div>
     <a class="hm-live" id="hm-onair" href="live.html" hidden><span class="hm-dot"></span><div><small>Live coverage</small><strong id="hm-onair-t"></strong></div><b>Watch live &rarr;</b></a>
     <section class="nr-sec" aria-labelledby="hm-h1">
-      <div class="pv-head"><h2 id="hm-h1">Where to look</h2><p>Everything for the season in one place.</p></div>
+      <div class="pv-head"><h2 id="hm-h1">Sections</h2><p>Where to read.</p></div>
       <div class="fx-grid three">
-        <a class="fx-card fx-link" href="fires/"><span class="fx-k">Active fires</span><h3>Live Fires</h3><p>Live coverage and warning details for active bushfires in Victoria.</p><b>Open live fires &rarr;</b></a>
-        <a class="fx-card fx-link" href="fire-danger/"><span class="fx-k">Forecast</span><h3>Fire Danger</h3><p>Fire danger ratings and Total Fire Bans as published by the CFA.</p><b>Check today&rsquo;s ratings &rarr;</b></a>
-        <a class="fx-card fx-link" href="prepare/"><span class="fx-k">Be ready</span><h3>Prepare</h3><p>What each warning level and fire danger rating means, and how to prepare.</p><b>Read the guide &rarr;</b></a>
+        <a class="fx-card fx-link sec-state" href="state/"><span class="fx-k">Victoria</span><h3>State Politics</h3><p>The Victorian Government, the Opposition, Parliament and the decisions that affect Victorians.</p><span class="lead" id="lead-state"></span><b>Read State Politics &rarr;</b></a>
+        <a class="fx-card fx-link sec-fed" href="federal/"><span class="fx-k">Australia</span><h3>Federal Politics</h3><p>Canberra, Parliament House and how federal decisions land in Victoria.</p><span class="lead" id="lead-federal"></span><b>Read Federal Politics &rarr;</b></a>
+        <a class="fx-card fx-link" href="live.html"><span class="fx-k">As it happens</span><h3>Live Coverage</h3><p>Live updates from our newsroom during major events, with sources and corrections shown.</p><b>Open live coverage &rarr;</b></a>
       </div>
     </section>
     <section class="nr-sec" id="hm-upd" aria-labelledby="hm-h2" hidden>
-      <div class="pv-head"><h2 id="hm-h2">Situation updates</h2><p>The latest from the StateWatch newsroom.</p></div>
+      <div class="pv-head"><h2 id="hm-h2">Just in</h2><p>The latest from the StateWatch newsroom. <a href="newsroom.html">See all reports</a></p></div>
       <ol class="pi-list" id="hm-list"></ol>
     </section>
     <section class="nr-sec" aria-labelledby="hm-h3">
-      <div class="pv-head"><h2 id="hm-h3">Warning levels</h2><p><a href="prepare/">What each level means</a></p></div>
+      <div class="pv-head"><h2 id="hm-h3">How we work</h2><p><a href="about.html">Our standards</a></p></div>
       <div class="fx-grid three">
-        <div class="fx-card lv-ad"><span class="fx-k">Advice</span><p>An incident has started. Stay informed.</p></div>
-        <div class="fx-card lv-wa"><span class="fx-k">Watch and Act</span><p>Conditions are changing. Start taking action now.</p></div>
-        <div class="fx-card lv-em"><span class="fx-k">Emergency Warning</span><p>You may be in danger. Act immediately.</p></div>
+        <div class="fx-card"><span class="fx-k">Independent</span><p>We answer to readers, not to parties, governments or advertisers.</p></div>
+        <div class="fx-card"><span class="fx-k">Informed</span><p>We cite our sources, link to primary documents and say what we do not yet know.</p></div>
+        <div class="fx-card"><span class="fx-k">Accountable</span><p>When we get something wrong, we correct it publicly and say what changed.</p></div>
       </div>
-      <div class="fx-note"><b>In an emergency call 000.</b> StateWatch is not an emergency warning service. Use <a href="https://www.emergency.vic.gov.au/respond/" target="_blank" rel="noopener">VicEmergency</a> for official warnings.</div>
     </section>
   </div>
 </main>
 <footer class="sfoot">
   <div class="inner">
-    <div class="fcols"><div><h4>Fire watch</h4><a href="fires/">Live Fires</a><a href="fire-danger/">Fire Danger</a><a href="live.html">Live Coverage</a><a href="warning-levels/">Warning Levels</a><a href="prepare/">Prepare</a></div><div><h4>Service</h4><a href="newsroom.html">Situation updates</a><a href="public-transport/">Public Transport (coming soon)</a></div><div><h4>StateWatch</h4><a href="about.html">About and standards</a><a href="about.html#corrections">Corrections</a><a href="contact.html?to=media">Send information</a><a href="contact.html">Contact</a></div><div class="fbrand"><img src="assets/logo.png" alt="StateWatch Victoria" width="189" height="48"><p>Independent. Informed. Accountable.</p><p>Australian bushfire season coverage</p></div></div>
-    <p class="fine">StateWatch Victoria provides independent bushfire season information and is not an emergency warning service. In an emergency call 000. For official warnings and advice use <a href="https://www.emergency.vic.gov.au/respond/" target="_blank" rel="noopener">VicEmergency</a> and the <a href="https://www.cfa.vic.gov.au/" target="_blank" rel="noopener">CFA</a>. Our standards and complaints process are on the <a href="about.html">About page</a>.</p>
+    <div class="fcols"><div><h4>Politics</h4><a href="state/">State Politics</a><a href="federal/">Federal Politics</a><a href="live.html">Live Coverage</a><a href="newsroom.html">Just In</a></div><div><h4>StateWatch</h4><a href="about.html">About and standards</a><a href="about.html#corrections">Corrections</a></div><div><h4>Get in touch</h4><a href="contact.html?to=media">Send a tip</a><a href="contact.html">Contact</a></div><div class="fbrand"><img src="assets/logo.png" alt="StateWatch Victoria" width="200" height="36"><p>Independent. Informed. Accountable.</p><p>Victorian and federal politics</p></div></div>
+    <p class="fine">StateWatch Victoria is an independent Victorian news and politics service. In an emergency call 000. For official emergency warnings use <a href="https://www.emergency.vic.gov.au/respond/" target="_blank" rel="noopener">VicEmergency</a>.</p>
   </div>
 </footer>
 <script src="assets/config.js"></script>
@@ -85,7 +84,7 @@
 <script src="assets/nav.js"></script>
 <script src="assets/motion.js" defer></script>
 <script src="assets/track.js" defer></script>
-<script src="assets/fire.js"></script>
+<script src="assets/politics.js"></script>
 <script>NR.mountBar(document.getElementById("nr-bar"));</script>
 </body>
 </html>

@@ -154,7 +154,7 @@
   function showImg(sel, url) { $(sel).innerHTML = url ? '<img src="' + esc(url) + '" alt=""><button class="btn line sm" type="button" data-rmimg="' + sel + '">Remove photo</button>' : ''; }
 
   /* ---------------- tabs and overview ---------------- */
-  var TABS = { overview: ['Overview', 'What is happening across bushfire coverage right now.'], live: ['Live coverage', 'Run live coverage and post updates as they happen.'], stories: ['Situation updates', 'Write, publish and correct situation updates.'], comments: ['Reader questions', 'Questions from readers. Nothing is public until you reply.'], analytics: ['Analytics', 'Who is reading what, across the whole website.'], breaking: ['Site banner', 'A red banner across every page, for urgent official warnings.'] };
+  var TABS = { overview: ['Overview', 'What is happening across the newsroom right now.'], live: ['Live coverage', 'Run live coverage and post updates as they happen.'], stories: ['Stories', 'Write, publish and correct stories.'], comments: ['Reader questions', 'Questions from readers. Nothing is public until you reply.'], analytics: ['Analytics', 'Who is reading what, across the whole website.'], breaking: ['Site banner', 'A red banner across every page, for urgent official warnings.'] };
   function openTab(n) {
     if (!TABS[n]) n = 'overview';
     $$('[data-t]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.t === n)); });
@@ -171,14 +171,14 @@
     }
     var gl = g.event && g.event.status === 'live', cl = false;
     $('#onair').className = 'onair' + (gl || cl ? ' hot' : '');
-    $('#onair').innerHTML = '<div class="oa-h"><p>' + (gl || cl ? 'You are on air' : 'Coverage status') + '</p><h2>' + (gl || cl ? 'Live coverage is running' : 'All quiet. Nothing is live.') + '</h2></div><div class="oa-c">' + air(g.event, 'Bushfire coverage', 'general') + '</div>';
+    $('#onair').innerHTML = '<div class="oa-h"><p>' + (gl || cl ? 'You are on air' : 'Coverage status') + '</p><h2>' + (gl || cl ? 'Live coverage is running' : 'All quiet. Nothing is live.') + '</h2></div><div class="oa-c">' + air(g.event, 'Live coverage', 'general') + '</div>';
     var newc = (S.cmts || []).filter(function (x) { return x.status === 'new'; }).length;
     $('#kpis').innerHTML =
-      '<button type="button" class="kpi" data-go="stories"><span>Situation updates</span><b>' + S.stories.length + '</b><small>published</small></button>' +
+      '<button type="button" class="kpi" data-go="stories"><span>Stories</span><b>' + S.stories.length + '</b><small>published</small></button>' +
       '<button type="button" class="kpi' + (newc ? ' hot' : '') + '" data-go="comments"><span>Reader questions</span><b>' + newc + '</b><small>awaiting a reply</small></button>' +
       '<button type="button" class="kpi' + (bk.active ? ' hot' : '') + '" data-go="breaking"><span>Site banner</span><b>' + (bk.active ? 'On' : 'Off') + '</b><small>' + (bk.active ? esc(bk.text) : 'Not showing') + '</small></button>';
     var l = S.stories.slice().sort(function (a, b) { return new Date(b.published || 0) - new Date(a.published || 0); });
-    $('#ov-stories').innerHTML = l.length ? l.slice(0, 4).map(function (s) { return '<div class="dpost"><div><b>' + esc(s.title) + '</b><small>' + esc(s.section || 'Update') + ' · ' + esc(NR.ago(s.published)) + '</small></div></div>'; }).join('') : '<p class="hint">No situation updates published yet.</p>';
+    $('#ov-stories').innerHTML = l.length ? l.slice(0, 4).map(function (s) { return '<div class="dpost"><div><b>' + esc(s.title) + '</b><small>' + esc(s.section || 'Update') + ' · ' + esc(NR.ago(s.published)) + '</small></div></div>'; }).join('') : '<p class="hint">No stories published yet.</p>';
     var f = [];
     [['general', 'Live']].forEach(function (p) { var d = S.by[p[0]]; ((d && d.posts) || []).slice(-6).forEach(function (x) { f.push({ t: x.time, k: p[1], a: (x.headline || NR.plain(x.body || '', 80)), w: x.author }); }); });
     S.stories.forEach(function (s) { f.push({ t: s.published, k: 'Update', a: s.title, w: s.author }); });
@@ -210,7 +210,7 @@
   var pal = $('#pal'), palQ = $('#pal-q'), palL = $('#pal-l'), palSel = 0, palItems = [];
   function palActions() {
     var a = Object.keys(TABS).map(function (k) { return { t: TABS[k][0], s: 'Go to section', f: function () { openTab(k); } }; });
-    a.push({ t: 'Write a situation update', s: 'Situation updates', f: function () { openTab('stories'); setTimeout(function () { $('#s-head').focus(); }, 60); } });
+    a.push({ t: 'Write a story', s: 'Stories', f: function () { openTab('stories'); setTimeout(function () { $('#s-head').focus(); }, 60); } });
     a.push({ t: 'Post a live update', s: 'Live coverage', f: function () { openTab('live'); setTimeout(function () { var c = $('#p-body'); if (c && !$('#composer').hidden) c.focus(); }, 60); } });
     a.push({ t: 'Open the formatting guide', s: 'Help', f: function () { $('#open-guide').click(); } });
     a.push({ t: 'Toggle dark mode', s: 'Appearance', f: function () { $('#dk-theme').click(); } });
@@ -266,7 +266,7 @@
     f = f || {};
     var lv = ['', 'Advice', 'Watch and Act', 'Emergency Warning'], st = ['', 'Going', 'Being controlled', 'Under control', 'Safe'];
     function opt(a, v) { return a.map(function (x) { return '<option value="' + esc(x) + '"' + (x === (v || '') ? ' selected' : '') + '>' + esc(x || 'Not set') + '</option>'; }).join(''); }
-    return '<fieldset class="ffire"><legend>Fire details</legend>' +
+    return '<fieldset class="ffire" style="display:none"><legend>Fire details</legend>' +
       '<label class="f">Fire name<input class="in" id="f-name" maxlength="80" placeholder="e.g. Heathcote fire" value="' + esc(f.name || '') + '"></label>' +
       '<label class="f">Location<input class="in" id="f-loc" maxlength="120" placeholder="e.g. Heathcote, Greater Bendigo" value="' + esc(f.location || '') + '"></label>' +
       '<label class="f">Warning level<select class="in" id="f-lvl">' + opt(lv, f.level) + '</select></label>' +
@@ -283,7 +283,7 @@
     var d = S.live, ev = d.event, el = $('#live-state');
     if (!ev) {
       el.innerHTML = '<h2>Start live coverage: ' + esc(SW.channels[S.ch].label) + '</h2><p class="sub">Only one live event runs at a time on this channel. ' + (S.ch === 'cyber' ? 'Readers see it on the Cyber Attacks page, the Newsroom and the site banner.' : 'Readers see it at the top of the Newsroom and in the site banner.') + '</p>' +
-        '<label class="f">Live coverage title<input class="in" id="l-title" maxlength="140" placeholder="e.g. Heathcote bushfire: live updates"></label>' +
+        '<label class="f">Live coverage title<input class="in" id="l-title" maxlength="140" placeholder="e.g. Budget night: live updates"></label>' +
         fireForm() +
         '<label class="f">What we know<small>The summary readers see first. Keep it short and factual.</small><textarea class="in" id="l-sum" data-editor style="min-height:110px"></textarea></label>' +
         '<div class="row-btn"><button class="btn primary" id="l-go" type="button">Go live</button><span class="status" id="l-status" role="status"></span></div>';
@@ -351,14 +351,14 @@
     $('#s-sec').innerHTML = SW.sections.map(function (s) { return '<option>' + esc(s) + '</option>'; }).join('');
     $('#s-list').innerHTML = S.stories.length ? S.stories.map(function (s) {
       return '<div class="dpost"><div><b>' + esc(s.title) + '</b><small>' + esc(s.section || '') + ' · ' + esc(NR.stamp(s.published)) + (s.featured ? ' · Featured' : '') + '</small></div><div class="mini"><button type="button" data-sedit="' + esc(s.id) + '">Edit</button><a class="btn line sm" style="padding:7px 11px;font-size:.82rem" href="story.html?id=' + encodeURIComponent(s.id) + '" target="_blank" rel="noopener">View</a></div></div>';
-    }).join('') : '<p class="hint">No situation updates published yet.</p>';
+    }).join('') : '<p class="hint">No stories published yet.</p>';
   }
   function storyForm() {
     return { title: $('#s-head').value.trim(), standfirst: $('#s-stand').value.trim(), section: $('#s-sec').value, tags: $('#s-tags').value.split(',').map(function (t) { return t.trim(); }).filter(Boolean).slice(0, 8), body: $('#s-body').value.trim(), featured: $('#s-feat').value === '1', credit: $('#s-own').checked ? '' : $('#s-credit').value.trim(), ownPhoto: $('#s-own').checked };
   }
   function resetStory() {
     S.editStory = null; S.sImg = ''; ['#s-head', '#s-stand', '#s-tags', '#s-body', '#s-credit', '#s-corrtext'].forEach(function (s) { $(s).value = ''; }); $('#s-file').value = ''; $('#s-vlink').value = ''; S.media = []; renderMedia(); $('#s-feat').value = '0'; $('#s-own').checked = false; $('#s-credit').disabled = false;
-    showImg('#s-imgprev', ''); fire('#s-body'); $('#s-title').textContent = 'New situation update'; $('#s-pub').textContent = 'Publish update'; $('#s-new').hidden = true; $('#s-corr').hidden = true; $('#s-preview').hidden = true; ls('sw_draft_story', '');
+    showImg('#s-imgprev', ''); fire('#s-body'); $('#s-title').textContent = 'New story'; $('#s-pub').textContent = 'Publish update'; $('#s-new').hidden = true; $('#s-corr').hidden = true; $('#s-preview').hidden = true; ls('sw_draft_story', '');
   }
   function publishStory() {
     var f = storyForm(), file = $('#s-file').files[0], editing = S.editStory, isVid = !!file && (/^video\//.test(file.type) || /\.(mp4|webm|mov|m4v)$/i.test(file.name)), vlink = $('#s-vlink').value.trim();
