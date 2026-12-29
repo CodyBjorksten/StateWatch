@@ -16,15 +16,14 @@ def text_path(text, font='Poppins-Bold.ttf', size=100, x=0, y=0, track=0):
     return ' '.join(d), cx - x - track
 
 def mark(cx=60, cy=60, r=56, ring=True):
-    """Orange disc, white Melbourne skyline with a navy spire. Drawn on a 120 grid and scaled to r."""
+    """Orange disc with a white flame. The navy inner flame doubles as a map pin: fire, located. Drawn on a 120 grid and scaled to r."""
     s = r / 56
-    bars = [(24, 70, 11, 26), (37, 58, 11, 38), (50, 42, 14, 54), (66, 62, 10, 34), (78, 52, 11, 44), (91, 68, 8, 28)]
     g = f'<g transform="translate({cx - 60 * s},{cy - 60 * s}) scale({s})">'
     g += f'<circle cx="60" cy="60" r="56" fill="{ORANGE}"/>'
     if ring: g += '<circle cx="60" cy="60" r="50.5" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="1.6"/>'
-    for x, top, w, h in bars: g += f'<rect x="{x}" y="{top + 0}" width="{w}" height="{h}" rx="1.6" fill="#fff"/>'
-    g += f'<path d="M56.2 42 L57 18 L57.8 42 Z" fill="{NAVY}"/><rect x="50" y="40" width="14" height="4" rx="1.2" fill="{NAVY}"/>'
-    g += '<rect x="17" y="94" width="86" height="4" rx="2" fill="#fff"/></g>'
+    g += '<path d="M61 15 C63 33 85 43 85 69 C85 88 74 101 60 101 C46 101 35 88 35 69 C35 57 42 49 47 43 C48 51 52 56 56 56 C53 43 54 27 61 15 Z" fill="#fff"/>'
+    g += f'<path d="M60 61 C61 70 69.500 74 69.500 83 C69.500 90 65.500 95 60 95 C54.500 95 50.500 90 50.500 83 C50.500 74 59 70 60 61 Z" fill="{NAVY}"/>'
+    g += f'<circle cx="60" cy="84" r="3.400" fill="{ORANGE}"/></g>'
     return g
 
 def lockup(on_dark=True, size=100):

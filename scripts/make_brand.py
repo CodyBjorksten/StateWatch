@@ -17,7 +17,7 @@ def vic(w, op=.12, sw=3, dot=True, col=ORANGE):
     return svg(f'<path d="{d}" fill="{col}" fill-opacity="{op}" stroke="{col}" stroke-width="{sw}" stroke-linejoin="round"/>{dots}', w, h, f'style="width:{w}px;height:{h:.0f}px;overflow:visible"')
 def rings(size, col=BLUE):
     c = size / 2; return svg(''.join(f'<circle cx="{c}" cy="{c}" r="{c*f}" fill="none" stroke="{col}" stroke-opacity="{o}" stroke-width="3"/>' for f, o in [(.96, .5), (.74, .35), (.52, .25), (.3, .18)]) + f'<circle cx="{c}" cy="{c}" r="{c*.06}" fill="{col}"/>', size, size, f'style="width:{size}px;height:{size}px"')
-chips = lambda fs: f'<div style="display:flex;gap:{fs*.5}px"><span style="font:700 {fs}px Poppins;padding:{fs*.45}px {fs*.9}px;border-radius:999px;background:{ORANGE};color:#fff">State Politics</span><span style="font:700 {fs}px Poppins;padding:{fs*.45}px {fs*.9}px;border-radius:999px;background:{BLUE};color:#fff">Federal Politics</span></div>'
+chips = lambda fs: f'<div style="display:flex;gap:{fs*.5}px"><span style="font:700 {fs}px Poppins;padding:{fs*.45}px {fs*.9}px;border-radius:999px;background:{ORANGE};color:#fff">Live map</span><span style="font:700 {fs}px Poppins;padding:{fs*.45}px {fs*.9}px;border-radius:999px;background:#e5202e;color:#fff">Fire danger</span></div>'
 ASSETS = {}
 def asset(name, w, h, body, scale=1): ASSETS[name] = (w, h, body, scale)
 
@@ -37,7 +37,7 @@ def cover(w, h, safe_x, logo_w, ly, vic_w, chip_fs, tag_fs):
 asset('facebook-cover-1640x624', 1640, 624, cover(1640, 624, 220, 700, 150, 560, 22, 28))
 asset('x-header-3000x1000', 3000, 1000, cover(3000, 1000, 560, 1100, 230, 900, 34, 44))
 # ---- Open Graph / link preview (2400x1260 as before)
-asset('og-image', 2400, 1260, f'<div class="bg"></div><div style="position:absolute;right:110px;top:300px">{vic(900, .1, 4)}</div><div style="position:absolute;left:130px;top:330px">{lk(True,900)}<div style="margin-top:90px;font:700 72px/1.12 Poppins;max-width:1050px">State and federal politics, held to account.</div><div style="margin-top:46px;font:500 38px Poppins;color:{SLATE}">Independent. Informed. Accountable.</div></div><div style="position:absolute;left:0;right:0;bottom:0;height:22px;background:{ORANGE}"></div>')
+asset('og-image', 2400, 1260, f'<div class="bg"></div><div style="position:absolute;right:110px;top:300px">{vic(900, .1, 4)}</div><div style="position:absolute;left:130px;top:330px">{lk(True,900)}<div style="margin-top:90px;font:700 72px/1.12 Poppins;max-width:1050px">Bushfire watch for Victoria. Live. Verified. Local.</div><div style="margin-top:46px;font:500 38px Poppins;color:{SLATE}">Independent. Informed. Accountable.</div></div><div style="position:absolute;left:0;right:0;bottom:0;height:22px;background:{ORANGE}"></div>')
 # ---- Instagram templates
 def post(h, sec, col, deco):
     return (f'<div class="bg"></div><div style="position:absolute;right:50px;top:{h*.07}px;opacity:.55">{deco}</div>'
@@ -45,9 +45,9 @@ def post(h, sec, col, deco):
             f'<div style="position:absolute;left:84px;right:84px;top:{h*.43}px;font:700 92px/1.08 Poppins;letter-spacing:-.01em">Your headline goes here in two or three lines</div>'
             f'<div style="position:absolute;left:84px;right:84px;top:{h*.43+420}px;font:400 38px/1.4 Poppins;color:{SLATE}">One sentence that says what happened and why it matters.</div>'
             f'<div style="position:absolute;left:84px;right:84px;bottom:84px;display:flex;justify-content:space-between;align-items:flex-end;border-top:3px solid {col};padding-top:36px">{lk(True,420)}<span style="font:500 30px Poppins;color:{SLATE}">statewatchvictoria.com</span></div>')
-asset('instagram-post-state-1080x1350', 1080, 1350, post(1350, 'State Politics', ORANGE, vic(640, .1, 4)))
-asset('instagram-post-federal-1080x1350', 1080, 1350, post(1350, 'Federal Politics', BLUE, rings(600)))
-asset('instagram-story-1080x1920', 1080, 1920, post(1920, 'State Politics', ORANGE, vic(640, .1, 4)).replace('top:1920', 'top:1920'))
+asset('instagram-post-update-1080x1350', 1080, 1350, post(1350, 'Bushfire update', ORANGE, vic(640, .1, 4)))
+asset('instagram-post-danger-1080x1350', 1080, 1350, post(1350, 'Fire danger', '#e5202e', vic(640, .1, 4, True, '#e5202e')))
+asset('instagram-story-1080x1920', 1080, 1920, post(1920, 'Bushfire update', ORANGE, vic(640, .1, 4)).replace('top:1920', 'top:1920'))
 # ---- team avatars (320px): same mark on three tile colours
 for n, bgc in [('avatar-founder', NAVY), ('avatar-media', '#173a7a'), ('avatar-support', '#27324a')]:
     asset(n, 320, 320, f'<div style="position:absolute;inset:0;background:{bgc}"></div><div style="position:absolute;inset:0;display:grid;place-items:center">{svg(mark(60,60,56),120,120,"style=\"width:210px;height:210px\"")}</div>')
@@ -55,7 +55,7 @@ for n, bgc in [('avatar-founder', NAVY), ('avatar-media', '#173a7a'), ('avatar-s
 sw = lambda n, hx, tx='#fff': f'<div style="background:{hx};color:{tx};padding:26px;height:170px;display:flex;flex-direction:column;justify-content:flex-end;border-radius:10px"><b style="font:700 26px Poppins">{n}</b><span style="font:500 20px Poppins;opacity:.85">{hx}</span></div>'
 asset('brand-guide', 1920, 1400, f'<div class="bg" style="background:{CLOUD}"></div><div style="position:absolute;left:100px;top:90px;right:100px;color:{INK}"><div style="display:flex;justify-content:space-between;align-items:flex-start">{lk(False,640)}<div style="font:500 28px/1.4 Poppins;text-align:right;color:#4a5f86">Brand guide<br>State and federal politics</div></div>'
  f'<div style="margin-top:80px;font:700 30px Poppins">Colour</div><div style="margin-top:22px;display:grid;grid-template-columns:repeat(6,1fr);gap:18px">{sw("Navy",NAVY)}{sw("Ink",INK)}{sw("Orange",ORANGE)}{sw("Deep orange",DEEP)}{sw("Blue",BLUE)}{sw("Slate",SLATE,NAVY)}</div>'
- f'<div style="margin-top:14px;font:400 22px/1.5 Poppins;color:#4a5f86">Orange marks State Politics. Blue marks Federal Politics. Use Deep orange for orange text on light backgrounds.</div>'
+ f'<div style="margin-top:14px;font:400 22px/1.5 Poppins;color:#4a5f86">Orange is the brand and the Watch and Act level. Red is only for Emergency Warnings. Use Deep orange for orange text on light backgrounds.</div>'
  f'<div style="margin-top:56px;display:grid;grid-template-columns:1.1fr 1fr;gap:60px"><div><div style="font:700 30px Poppins">Type</div><div style="margin-top:20px;font:700 64px/1.05 Poppins">Poppins Bold</div><div style="margin-top:10px;font:500 26px/1.5 Poppins;color:#4a5f86">Headlines and the wordmark. Poppins Medium for labels and the tagline. Source Serif 4 for long reading.</div></div>'
  f'<div><div style="font:700 30px Poppins">Logo use</div><div style="margin-top:20px;display:flex;gap:18px"><div style="background:{NAVY};padding:28px;border-radius:10px;flex:1">{lk(True,300)}</div><div style="background:#fff;padding:28px;border-radius:10px;flex:1;border:2px solid #d9deea">{lk(False,300)}</div></div><div style="margin-top:14px;font:400 22px/1.5 Poppins;color:#4a5f86">Keep clear space equal to the height of the W on every side. Do not stretch, recolour or add effects. Smallest size: 120 px wide.</div></div></div>'
  f'<div style="margin-top:56px;display:flex;gap:24px;align-items:center"><div style="background:{NAVY};border-radius:50%;width:140px;height:140px;display:grid;place-items:center">{svg(mark(60,60,56),120,120,"style=\"width:96px;height:96px\"")}</div><div style="font:500 24px/1.5 Poppins;color:#4a5f86">Profile image on Facebook, X and Instagram: the mark centred on Navy, inside the circle crop.<br>Voice: plain, factual, no hype. Independent. Informed. Accountable.</div></div></div>')
