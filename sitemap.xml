@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://www.statewatchvictoria.com/</loc></url>
-  <url><loc>https://www.statewatchvictoria.com/state/</loc></url>
-  <url><loc>https://www.statewatchvictoria.com/federal/</loc></url>
+  <url><loc>https://www.statewatchvictoria.com/map.html</loc></url>
+  <url><loc>https://www.statewatchvictoria.com/fire-danger/</loc></url>
+  <url><loc>https://www.statewatchvictoria.com/warning-levels/</loc></url>
+  <url><loc>https://www.statewatchvictoria.com/prepare/</loc></url>
   <url><loc>https://www.statewatchvictoria.com/live.html</loc></url>
   <url><loc>https://www.statewatchvictoria.com/newsroom.html</loc></url>
   <url><loc>https://www.statewatchvictoria.com/about.html</loc></url>

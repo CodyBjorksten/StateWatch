@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+
+<script src="assets/maint.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Interactive map of bushfire incidents and warnings in Victoria, confirmed by the StateWatch newsroom.">
+<title>Live incident map | StateWatch Victoria</title>
+<link rel="canonical" href="https://www.statewatchvictoria.com/map.html">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0a1426">
+<meta property="og:site_name" content="StateWatch Victoria">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://statewatchvictoria.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&family=Source+Serif+4:wght@600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/nav.css">
+<link rel="stylesheet" href="assets/modern.css">
+<link rel="stylesheet" href="assets/pulse.css">
+<link rel="stylesheet" href="assets/brand.css">
+<link rel="stylesheet" href="assets/fire.css">
+<script src="assets/modern.js"></script>
+</head>
+<body>
+<div id="nr-bar" hidden></div>
+<header class="dock" id="swnav">
+  <a class="dk-brand" href="./" aria-label="StateWatch Victoria home"><img src="assets/brand/mark.svg" alt="" width="34" height="34"><span>State<b>Watch</b></span></a>
+  <nav class="dk-links" id="swtabs" aria-label="Main"><a data-k="home" href="./">Home</a><a data-k="map" href="map.html">Map</a><a data-k="danger" href="fire-danger/">Fire danger</a><a data-k="prepare" href="prepare/">Prepare</a><a data-k="live" href="live.html">Live</a></nav>
+  <button type="button" class="dk-btn dk-find" id="dk-find" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><kbd>⌘K</kbd></button>
+  <button type="button" class="swtheme dk-btn" id="dk-theme" aria-label="Toggle dark mode"></button>
+  <button type="button" class="dk-menu" id="dk-menu" aria-expanded="false" aria-controls="pmenu"><span>Menu</span><i></i></button>
+</header>
+<div class="pmenu" id="pmenu" role="dialog" aria-label="Menu" hidden>
+  <div class="pm-in">
+    <p class="pm-l">Sections</p>
+    <ol class="pm-s"><li style="--i:0"><a data-k="map" href="map.html"><em>01</em><span>Live Map</span></a></li><li style="--i:1"><a data-k="danger" href="fire-danger/"><em>02</em><span>Fire Danger</span></a></li><li style="--i:2"><a data-k="levels" href="warning-levels/"><em>03</em><span>Warning Levels</span></a></li><li style="--i:3"><a data-k="prepare" href="prepare/"><em>04</em><span>Prepare</span></a></li><li style="--i:4"><a data-k="live" href="live.html"><em>05</em><span>Live Coverage</span></a></li><li style="--i:5"><a data-k="news" href="newsroom.html"><em>06</em><span>News</span></a></li></ol>
+    <div class="pm-r"><p class="pm-l">More</p><a href="about.html">About and standards</a><a href="team.html">Our team</a><a href="about.html#corrections">Corrections</a><a href="contact.html?to=media">Send a tip</a><a href="contact.html">Contact</a></div>
+  </div>
+</div>
+
+<main id="main">
+<div class="px-wrap fw-home" style="padding-top:24px">
+<div class="fw-ph" style="padding-top:8px"><h1 style="font-size:clamp(1.9rem,4vw,3rem);margin:0 0 8px">Live incident map</h1><p style="font-size:1rem">Incidents confirmed by the StateWatch newsroom. Pins are approximate. Always check official warnings.</p></div>
+<section class="fw-appwrap" style="padding-top:14px" aria-label="Map"><div class="fw-app full" id="fw-app">
+  <aside class="fw-side" aria-label="Incident list">
+    <div class="fw-tools">
+      <label class="fw-search"><span class="sr">Search incidents or a town</span><input class="fw-q" type="search" placeholder="Search a town or incident" autocomplete="off"></label>
+      <div class="fw-places"></div>
+      <div class="fw-chips" role="group" aria-label="Filter by warning level"></div>
+      <div class="fw-bar"><span class="fw-count" aria-live="polite"></span><span><button type="button" class="fw-all" aria-pressed="false">Show finished</button> <button type="button" class="fw-near" aria-pressed="false"><span>Near me</span></button></span></div>
+    </div>
+    <ul class="fw-list"></ul>
+    <div class="fw-detail" hidden></div>
+  </aside>
+  <div class="fw-stage" role="region" aria-label="Map of Victoria"></div>
+</div>
+<div class="fw-legend" aria-label="Map key"><span class="lv-emergency"><i></i>Emergency Warning</span><span class="lv-watch"><i></i>Watch and Act</span><span class="lv-advice"><i></i>Advice</span><span class="lv-info"><i></i>Information</span><span class="lv-safe"><i></i>All clear</span></div>
+<p class="fw-meta"><span class="fw-dot"></span>Loading the map&hellip;</p></section>
+<div style="margin-top:24px"><div class="fw-call"><span class="n">000</span><p><b>In an emergency, call 000.</b> StateWatch is a news service, not an emergency service. For official warnings use <a href="https://www.emergency.vic.gov.au/respond/" target="_blank" rel="noopener">VicEmergency</a> (website and app) or call the VicEmergency Hotline on 1800 226 226.</p></div></div>
+<section class="fw-sec" aria-labelledby="h-how"><div class="fw-sh"><h2 id="h-how">How to read this map</h2></div>
+  <div class="fw-why">
+    <div><b>Colour is the warning level</b><p>Red is an Emergency Warning, orange is Watch and Act, yellow is Advice and blue is general information.</p></div>
+    <div><b>Pins are approximate</b><p>A pin marks the reported location, not the edge of a fire. Fires can move quickly.</p></div>
+    <div><b>Not every incident is listed</b><p>We add incidents once they are confirmed. For everything current, use VicEmergency.</p></div>
+    <div><b>Your location stays with you</b><p>&ldquo;Near me&rdquo; works inside your browser. We do not receive or store your position.</p></div>
+  </div></section>
+</div>
+</main>
+
+<footer class="sfoot">
+  <div class="inner">
+    <div class="fcols"><div><h4>Fire watch</h4><a href="map.html">Live map</a><a href="fire-danger/">Fire danger</a><a href="warning-levels/">Warning levels</a><a href="prepare/">Prepare</a></div><div><h4>Coverage</h4><a href="live.html">Live coverage</a><a href="newsroom.html">News</a><a href="contact.html?to=media">Send a tip</a></div><div><h4>StateWatch</h4><a href="about.html">About and standards</a><a href="team.html">Our team</a><a href="about.html#corrections">Corrections</a><a href="contact.html">Contact</a></div><div class="fbrand"><img src="assets/logo.png" alt="StateWatch Victoria" width="200" height="36"><p>Independent. Informed. Accountable.</p><p>Bushfire watch for Victoria</p></div></div>
+    <p class="fine">StateWatch Victoria is an independent news service and is not an emergency warning service. In danger call 000. For official warnings use <a href="https://www.emergency.vic.gov.au/respond/" target="_blank" rel="noopener">VicEmergency</a>.</p>
+  </div>
+</footer>
+
+<script>window.SW_PAGE={slug:"map"};</script>
+<script src="assets/config.js"></script>
+<script src="assets/vic-geo.js"></script>
+<script src="assets/nr.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/motion.js" defer></script>
+<script src="assets/track.js" defer></script>
+<script src="assets/fw.js"></script>
+<script src="assets/fwpage.js"></script>
+<script>NR.mountBar(document.getElementById("nr-bar"));</script>
+</body>
+</html>

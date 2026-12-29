@@ -8,7 +8,7 @@
   /* ---- current page ---- */
   function slug() { var f = (location.pathname.split('/').pop() || 'index').replace(/\.html$/, '') || 'index'; return f; }
   var f = slug(), page = (window.SW_PAGE && SW_PAGE.slug) || f;
-  var dockKey = ({ index: 'home', story: 'updates', newsroom: 'updates', live: 'live', about: 'about', fires: 'fires', 'fire-danger': 'fire-danger' })[page] || '';
+  var dockKey = ({ index: 'home', map: 'map', 'fire-danger': 'danger', 'warning-levels': 'danger', prepare: 'prepare', live: 'live', story: 'news', newsroom: 'news', about: 'about', team: 'about' })[page] || '';
   Array.prototype.forEach.call(bar.querySelectorAll('.dk-links a'), function (a) { if (a.dataset.k === dockKey && dockKey) a.setAttribute('aria-current', 'page'); });
   Array.prototype.forEach.call(document.querySelectorAll('.pm-s a'), function (a) { if (a.dataset.k === page) a.setAttribute('aria-current', 'page'); });
 
@@ -42,7 +42,7 @@
   }
   function pages() {
     var nav = (window.SW && SW.nav) || [];
-    return [{ t: 'Home', k: 'Page', href: './' }, { t: 'Just In', k: 'Page', href: 'newsroom.html' }, { t: 'About and standards', k: 'Page', href: 'about.html' }, { t: 'Our team', k: 'Page', href: 'team.html' }, { t: 'Send information', k: 'Page', href: 'contact.html?to=media' }, { t: 'Contact', k: 'Page', href: 'contact.html' }]
+    return [{ t: 'Home', k: 'Page', href: './' }, { t: 'Live map', k: 'Page', href: 'map.html' }, { t: 'Fire danger', k: 'Page', href: 'fire-danger/' }, { t: 'Warning levels', k: 'Page', href: 'warning-levels/' }, { t: 'Prepare for fire', k: 'Page', href: 'prepare/' }, { t: 'News', k: 'Page', href: 'newsroom.html' }, { t: 'About and standards', k: 'Page', href: 'about.html' }, { t: 'Our team', k: 'Page', href: 'team.html' }, { t: 'Send information', k: 'Page', href: 'contact.html?to=media' }, { t: 'Contact', k: 'Page', href: 'contact.html' }]
       .concat(nav.map(function (n) { return { t: n.label, k: 'Page', href: n.href || './' + n.slug }; }));
   }
   function draw() {

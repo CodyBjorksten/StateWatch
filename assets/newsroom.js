@@ -6,9 +6,9 @@
   var S = { stories: [], section: PG ? PG.name : 'all', shown: 9, live: null };
   var params = new URLSearchParams(location.search);
   if (params.get('live')) { location.replace('live.html?id=' + encodeURIComponent(params.get('live'))); return; }
-  var legacy = params.get('section'); if (legacy && !PG) { var nv = SW.secBy(legacy); if (nv) { location.replace(nv.slug + '/'); return; } }
+  var legacy = params.get('section'); if (legacy && !PG) { var nv = SW.secBy(legacy); if (nv) S.section = nv.name; }
   NR.mountBar($('#nr-bar'));
-  if (!PG) { $('.mast h1').textContent = 'Just In'; $('.mast .row > div:last-child p').textContent = 'The latest reports and live coverage from the StateWatch Media Team.'; }
+  if (!PG) { $('.mast h1').textContent = 'News'; $('.mast .row > div:last-child p').textContent = 'Bushfire updates, fire danger, preparedness and recovery reporting from the StateWatch newsroom.'; }
   if (PG) {
     var lb = SW.secLabel(PG.name); $('.mast h1').textContent = lb; $('.mast .eyebrow').textContent = 'StateWatch Victoria · Section';
     $('.mast .row > div:last-child p').textContent = 'Independent reporting in ' + lb + ' from the StateWatch Media Team.';

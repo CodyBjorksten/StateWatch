@@ -4,8 +4,8 @@
 <script src="assets/maint.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="About StateWatch Victoria: who we are, how we report, how we handle corrections, and who owns and runs this independent Victorian politics news service.">
-<title>About and standards | StateWatch Victoria</title>
+<meta name="description" content="StateWatch Victoria is an independent Melbourne news service covering bushfires and emergencies. Independent. Informed. Accountable.">
+<title>About | StateWatch Victoria</title>
 <link rel="canonical" href="https://www.statewatchvictoria.com/about.html">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.ico" sizes="48x48">
@@ -31,7 +31,7 @@
 <div id="nr-bar" hidden></div>
 <header class="dock" id="swnav">
   <a class="dk-brand" href="./" aria-label="StateWatch Victoria home"><img src="assets/brand/mark.svg" alt="" width="34" height="34"><span>State<b>Watch</b></span></a>
-  <nav class="dk-links" id="swtabs" aria-label="Main"><a data-k="home" href="./">Home</a><a data-k="state" href="state/">State</a><a data-k="federal" href="federal/">Federal</a><a data-k="live" href="live.html">Live</a><a data-k="about" href="about.html">About</a></nav>
+  <nav class="dk-links" id="swtabs" aria-label="Main"><a data-k="home" href="./">Home</a><a data-k="map" href="map.html">Map</a><a data-k="danger" href="fire-danger/">Fire danger</a><a data-k="prepare" href="prepare/">Prepare</a><a data-k="live" href="live.html">Live</a></nav>
   <button type="button" class="dk-btn dk-find" id="dk-find" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><kbd>⌘K</kbd></button>
   <button type="button" class="swtheme dk-btn" id="dk-theme" aria-label="Toggle dark mode"></button>
   <button type="button" class="dk-menu" id="dk-menu" aria-expanded="false" aria-controls="pmenu"><span>Menu</span><i></i></button>
@@ -39,89 +39,72 @@
 <div class="pmenu" id="pmenu" role="dialog" aria-label="Menu" hidden>
   <div class="pm-in">
     <p class="pm-l">Sections</p>
-    <ol class="pm-s"><li style="--i:0"><a data-k="state" href="state/"><em>01</em><span>State Politics</span></a></li><li style="--i:1"><a data-k="federal" href="federal/"><em>02</em><span>Federal Politics</span></a></li><li style="--i:2"><a data-k="live" href="live.html"><em>03</em><span>Live Coverage</span></a></li><li style="--i:3"><a data-k="newsroom" href="newsroom.html"><em>04</em><span>Just In</span></a></li><li style="--i:4"><a data-k="team" href="team.html"><em>05</em><span>Our Team</span></a></li></ol>
+    <ol class="pm-s"><li style="--i:0"><a data-k="map" href="map.html"><em>01</em><span>Live Map</span></a></li><li style="--i:1"><a data-k="danger" href="fire-danger/"><em>02</em><span>Fire Danger</span></a></li><li style="--i:2"><a data-k="levels" href="warning-levels/"><em>03</em><span>Warning Levels</span></a></li><li style="--i:3"><a data-k="prepare" href="prepare/"><em>04</em><span>Prepare</span></a></li><li style="--i:4"><a data-k="live" href="live.html"><em>05</em><span>Live Coverage</span></a></li><li style="--i:5"><a data-k="news" href="newsroom.html"><em>06</em><span>News</span></a></li></ol>
     <div class="pm-r"><p class="pm-l">More</p><a href="about.html">About and standards</a><a href="team.html">Our team</a><a href="about.html#corrections">Corrections</a><a href="contact.html?to=media">Send a tip</a><a href="contact.html">Contact</a></div>
   </div>
 </div>
 <main class="ab">
-<section class="ab-hero">
-  <div class="inner">
-    <p class="ab-k">About StateWatch Victoria</p>
-    <h1>Independent reporting on Victorian and federal politics.</h1>
-    <p class="ab-lead">We are a Melbourne-based news service. We report on the government, the Opposition, Parliament and the decisions that affect Victorians, and we correct our mistakes in public.</p>
-    <dl class="ab-facts">
-      <div><dt>Based in</dt><dd>Melbourne, Victoria</dd></div>
-      <div><dt>We cover</dt><dd>State and federal politics</dd></div>
-      <div><dt>Owned by</dt><dd>Independent, no party or media group</dd></div>
-      <div><dt>Motto</dt><dd>Independent. Informed. Accountable.</dd></div>
-    </dl>
-  </div>
-</section>
-<nav class="ab-nav" aria-label="On this page"><div class="inner"><a href="#mission">Mission</a><a href="#cover">What we cover</a><a href="#standards">How we report</a><a href="#corrections">Corrections</a><a href="#independence">Independence</a><a href="#people">Team</a></div></nav>
+<section class="ab-hero"><div class="inner">
+  <p class="ab-k">About StateWatch Victoria</p>
+  <h1>Independent bushfire reporting for Victoria.</h1>
+  <p class="ab-lead">StateWatch Victoria is a Melbourne-based news service. We map confirmed bushfire incidents, explain warnings and fire danger in plain English, and report live when it matters. We are not an emergency service, and we always point you to the official source.</p>
+  <dl class="ab-facts">
+    <div><dt>Based in</dt><dd>Melbourne, Victoria</dd></div>
+    <div><dt>We cover</dt><dd>Bushfires and emergencies</dd></div>
+    <div><dt>Owned by</dt><dd>Independent, no party or media group</dd></div>
+    <div><dt>Motto</dt><dd>Independent. Informed. Accountable.</dd></div>
+  </dl>
+</div></section>
+<nav class="ab-nav" aria-label="On this page"><div class="inner"><a href="#mission">Mission</a><a href="#cover">What we do</a><a href="#standards">How we report</a><a href="#corrections">Corrections</a><a href="#independence">Independence</a><a href="#people">Team</a></div></nav>
 <div class="inner ab-body">
-
-<section id="mission" class="ab-sec">
-  <header><h2>What we stand for</h2><p>Three commitments that shape every story.</p></header>
+<section id="mission" class="ab-sec"><header><h2>What we stand for</h2><p>Three commitments that shape everything we publish.</p></header>
   <div class="ab-grid three">
-    <article class="ab-card"><h3>Independent</h3><p>We answer to readers, not to political parties, governments, lobby groups or advertisers.</p></article>
-    <article class="ab-card"><h3>Informed</h3><p>We check facts against primary sources, link to the original and say what we do not yet know.</p></article>
-    <article class="ab-card"><h3>Accountable</h3><p>We hold power to account, and we hold ourselves to the same standard by correcting errors openly.</p></article>
-  </div>
-</section>
-
-<section id="cover" class="ab-sec">
-  <header><h2>What we cover</h2><p>Two sections and live coverage.</p></header>
-  <div class="ab-grid three">
-    <a class="ab-card ab-state" href="state/"><span class="ab-tag">State Politics</span><h3>Victoria</h3><ul><li>The Victorian Government and Opposition</li><li>Parliament and its committees</li><li>State budgets, policy and elections</li></ul><b>Read State Politics &rarr;</b></a>
-    <a class="ab-card ab-fed" href="federal/"><span class="ab-tag">Federal Politics</span><h3>Australia</h3><ul><li>Parliament House and the federal government</li><li>Federal policy and its effect on Victoria</li><li>Federal elections and referendums</li></ul><b>Read Federal Politics &rarr;</b></a>
-    <a class="ab-card" href="live.html"><span class="ab-tag ab-plain">Live Coverage</span><h3>As it happens</h3><ul><li>Major events and announcements</li><li>Timestamped updates with sources</li><li>Unconfirmed information clearly marked</li></ul><b>Open live coverage &rarr;</b></a>
-  </div>
-</section>
-
-<section id="standards" class="ab-sec">
-  <header><h2>How we report</h2><p>The standards we hold ourselves to.</p></header>
+    <article class="ab-card"><h3>Independent</h3><p>We answer to readers, not to governments, agencies, lobby groups or advertisers.</p></article>
+    <article class="ab-card"><h3>Informed</h3><p>We confirm facts against official sources, link to the original and say what we do not yet know.</p></article>
+    <article class="ab-card"><h3>Accountable</h3><p>We correct our mistakes in public, with the time and the change, and keep the correction visible.</p></article>
+  </div></section>
+<section id="cover" class="ab-sec"><header><h2>What we do</h2><p>Four services, built for the bushfire season and every day after it.</p></header>
   <div class="ab-grid two">
-    <article class="ab-card"><h3>Accuracy first</h3><p>We check facts against official statements, documents and direct contact before we publish.</p></article>
-    <article class="ab-card"><h3>What we know and don't</h3><p>Developing stories are labelled live. Unconfirmed information is marked as unconfirmed.</p></article>
-    <article class="ab-card"><h3>Named sources</h3><p>We link to the original wherever we can. Photos carry a credit unless they are our own.</p></article>
-    <article class="ab-card"><h3>Fairness</h3><p>People and organisations criticised in our reporting get a reasonable chance to respond.</p></article>
-    <article class="ab-card"><h3>Care with the law</h3><p>We take care with courts, victims and children, and follow the law on suppression orders, contempt and privacy.</p></article>
-    <article class="ab-card"><h3>Opinion is labelled</h3><p>Opinion is kept separate from news reports and always marked as opinion.</p></article>
-  </div>
-</section>
-
-<section id="corrections" class="ab-sec">
-  <header><h2>Corrections and complaints</h2><p>If we get something wrong, we fix it, say what changed and when, and keep the correction visible on the story.</p></header>
+    <a class="ab-card ab-state" href="map.html"><span class="ab-tag">Live map</span><h3>Incidents on a map</h3><ul><li>Confirmed incidents with warning levels</li><li>Timelines that show every update</li><li>Search, filters and &ldquo;near me&rdquo;</li></ul><b>Open the live map &rarr;</b></a>
+    <a class="ab-card ab-fed" href="fire-danger/"><span class="ab-tag">Fire danger</span><h3>Ratings and Total Fire Bans</h3><ul><li>Today and tomorrow, by fire district</li><li>What each rating means for you</li><li>Always linked to the CFA</li></ul><b>See fire danger &rarr;</b></a>
+    <a class="ab-card" href="live.html"><span class="ab-tag ab-plain">Live coverage</span><h3>As it happens</h3><ul><li>Timestamped updates with sources</li><li>Unconfirmed information clearly marked</li><li>Summaries when coverage pauses</li></ul><b>Open live coverage &rarr;</b></a>
+    <a class="ab-card" href="prepare/"><span class="ab-tag ab-plain">Be ready</span><h3>Plans and checklists</h3><ul><li>A fire plan in six steps</li><li>A checklist you can tick off</li><li>Warning levels explained</li></ul><b>Make your plan &rarr;</b></a>
+  </div></section>
+<section id="standards" class="ab-sec"><header><h2>How we report</h2><p>The standards we hold ourselves to, especially when lives may be at risk.</p></header>
+  <div class="ab-grid two">
+    <article class="ab-card"><h3>Official source first</h3><p>An incident reaches our map only after we confirm it with the agency responsible for it. We name the source on every update.</p></article>
+    <article class="ab-card"><h3>Two sets of eyes</h3><p>Another member of the newsroom checks the facts and the location before an incident is published.</p></article>
+    <article class="ab-card"><h3>Every update is timestamped</h3><p>You can see when information was added, so you can judge how fresh it is. Old information is marked, not hidden.</p></article>
+    <article class="ab-card"><h3>What we know and do not</h3><p>Developing events are labelled live. Anything unconfirmed is marked as unconfirmed.</p></article>
+    <article class="ab-card"><h3>Care with people</h3><p>We take care with victims, children and privacy, and we do not publish information that could put people at risk.</p></article>
+    <article class="ab-card"><h3>Plain English</h3><p>We say what is happening, who is affected and what to do next, without jargon.</p></article>
+  </div></section>
+<section id="corrections" class="ab-sec"><header><h2>Corrections and complaints</h2><p>If we get something wrong, we fix it, say what changed and when, and keep the correction visible.</p></header>
   <div class="ab-grid three">
-    <a class="ab-card ab-link" href="contact.html?to=media"><h3>Report an error</h3><p>Send the Media Team a link to the story and what you believe is wrong.</p><b>Contact the Media Team &rarr;</b></a>
-    <a class="ab-card ab-link" href="contact.html?to=media"><h3>Send a tip</h3><p>News tips, story ideas, documents, photos and links are welcome.</p><b>Send a tip &rarr;</b></a>
+    <a class="ab-card ab-link" href="contact.html?to=media"><h3>Report an error</h3><p>Send the Media Team a link and what you believe is wrong. Errors on the map are fixed first.</p><b>Contact the Media Team &rarr;</b></a>
+    <a class="ab-card ab-link" href="contact.html?to=media"><h3>Send a tip</h3><p>Tips, photos and information are welcome. In an emergency call 000 first.</p><b>Send a tip &rarr;</b></a>
     <a class="ab-card ab-link" href="contact.html?to=executive"><h3>Serious matters</h3><p>Serious editorial or legal matters can go straight to the Executive Team.</p><b>Contact the Executive Team &rarr;</b></a>
-  </div>
-</section>
-
-<section id="independence" class="ab-sec">
-  <header><h2>Ownership and sources</h2><p>Who is behind StateWatch and where our information comes from.</p></header>
+  </div></section>
+<section id="independence" class="ab-sec"><header><h2>Ownership and sources</h2><p>Who is behind StateWatch and where our information comes from.</p></header>
   <div class="ab-grid two">
-    <article class="ab-card"><h3>Ownership and independence</h3><p>StateWatch Victoria is independently owned and operated by Cody Bjorksten in Melbourne. We are not owned by a political party, government body or larger media group. Editorial decisions are made by our newsroom, not by advertisers or outside interests.</p></article>
-    <article class="ab-card" id="data"><h3>Sources and credits</h3><p>We draw on Parliament, official statements and documents, public registers and direct reporting. Where we use a third-party source or image we credit it. StateWatch Victoria is not affiliated with or endorsed by any government body.</p></article>
-  </div>
-</section>
-
-<section id="people" class="ab-sec">
-  <header><h2>The team</h2><p>Who to talk to, and the people behind the reporting.</p></header>
+    <article class="ab-card"><h3>Ownership and independence</h3><p>StateWatch Victoria is independently owned and operated by Cody Bjorksten in Melbourne. We are not owned by a government body, an emergency agency or a larger media group. Editorial decisions are made by our newsroom, not by advertisers or outside interests.</p></article>
+    <article class="ab-card" id="data"><h3>Sources and credits</h3><p>We draw on official warnings and statements from Victorian emergency agencies, the CFA, the Bureau of Meteorology, and direct reporting. Maps use OpenStreetMap contributors. Where we use a third-party source or image we credit it. StateWatch Victoria is not affiliated with or endorsed by any government body or emergency agency.</p></article>
+    <article class="ab-card"><h3>Not an emergency service</h3><p>We cannot send help and we do not issue warnings. In an emergency call 000. For official warnings use VicEmergency, and follow instructions from emergency services.</p></article>
+    <article class="ab-card"><h3>Accuracy of the map</h3><p>Pins show approximate locations and can be out of date. The time of the last update is shown on every incident. Always confirm with the official source.</p></article>
+  </div></section>
+<section id="people" class="ab-sec"><header><h2>The team</h2><p>Who to talk to, and the people behind the reporting.</p></header>
   <div class="ppl">
     <div><img src="assets/avatar-founder.png" alt="" width="64" height="64"><b>Cody Bjorksten</b><span>Founder and Editor</span></div>
     <div><img src="assets/avatar-media.png" alt="" width="64" height="64"><b>Media Team</b><span>Reports, tips and corrections</span></div>
     <div><img src="assets/avatar-support.png" alt="" width="64" height="64"><b>General Support</b><span>Website and general questions</span></div>
   </div>
-  <p class="ab-more"><a href="team.html">Meet the full newsroom &rarr;</a></p>
-</section>
+  <p class="ab-more"><a href="team.html">Meet the full newsroom &rarr;</a></p></section>
 </div>
 </main>
 <footer class="sfoot">
   <div class="inner">
-    <div class="fcols"><div><h4>Politics</h4><a href="state/">State Politics</a><a href="federal/">Federal Politics</a><a href="live.html">Live Coverage</a><a href="newsroom.html">Just In</a></div><div><h4>StateWatch</h4><a href="about.html">About and standards</a><a href="team.html">Our team</a><a href="about.html#corrections">Corrections</a></div><div><h4>Get in touch</h4><a href="contact.html?to=media">Send a tip</a><a href="contact.html">Contact</a></div><div class="fbrand"><img src="assets/logo.png" alt="StateWatch Victoria" width="200" height="36"><p>Independent. Informed. Accountable.</p><p>Victorian and federal politics</p></div></div>
-    <p class="fine">StateWatch Victoria is an independent Victorian news and politics service. In an emergency call 000. For official emergency warnings use <a href="https://www.emergency.vic.gov.au/respond/" target="_blank" rel="noopener">VicEmergency</a>.</p>
+    <div class="fcols"><div><h4>Fire watch</h4><a href="map.html">Live map</a><a href="fire-danger/">Fire danger</a><a href="warning-levels/">Warning levels</a><a href="prepare/">Prepare</a></div><div><h4>Coverage</h4><a href="live.html">Live coverage</a><a href="newsroom.html">News</a><a href="contact.html?to=media">Send a tip</a></div><div><h4>StateWatch</h4><a href="about.html">About and standards</a><a href="team.html">Our team</a><a href="about.html#corrections">Corrections</a><a href="contact.html">Contact</a></div><div class="fbrand"><img src="assets/logo.png" alt="StateWatch Victoria" width="200" height="36"><p>Independent. Informed. Accountable.</p><p>Bushfire watch for Victoria</p></div></div>
+    <p class="fine">StateWatch Victoria is an independent news service and is not an emergency warning service. In danger call 000. For official warnings use <a href="https://www.emergency.vic.gov.au/respond/" target="_blank" rel="noopener">VicEmergency</a>.</p>
   </div>
 </footer>
 <script src="assets/config.js"></script>

@@ -1,7 +1,7 @@
 {
   "name": "StateWatch Victoria",
   "short_name": "StateWatch",
-  "description": "Independent reporting on Victorian state politics and federal politics.",
+  "description": "Live bushfire map, fire danger and preparedness for Victoria. Independent. Informed. Accountable.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
