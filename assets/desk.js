@@ -154,14 +154,15 @@
   function showImg(sel, url) { $(sel).innerHTML = url ? '<img src="' + esc(url) + '" alt=""><button class="btn line sm" type="button" data-rmimg="' + sel + '">Remove photo</button>' : ''; }
 
   /* ---------------- tabs and overview ---------------- */
-  var TABS = { team: ['Team', 'The people behind StateWatch: profiles, photos and the public team page.'], profile: ['My profile', 'Your name, photo and bio. Username changes are approved by the owner.'], overview: ['Overview', 'What is happening across the newsroom right now.'], live: ['Live coverage', 'Run live coverage and post updates as they happen.'], stories: ['Stories', 'Write, publish and correct stories.'], comments: ['Reader questions', 'Questions from readers. Nothing is public until you reply.'], analytics: ['Analytics', 'Who is reading what, across the whole website.'], breaking: ['Site banner', 'A red banner across every page, for urgent official warnings.'] };
+  var TABS = { fire: ['Incident map', 'Add and update incidents on the public live map.'], danger: ['Fire danger', 'Today’s and tomorrow’s ratings and Total Fire Bans by district.'], brief: ['Briefing and posts', 'A daily briefing and ready-to-edit social posts.'], handover: ['Shift handover', 'Notes for the next person on the Desk.'], team: ['Team', 'The people behind StateWatch: profiles, photos and the public team page.'], profile: ['My profile', 'Your name, photo and bio. Username changes are approved by the owner.'], overview: ['Overview', 'What is happening across the newsroom right now.'], live: ['Live coverage', 'Run live coverage and post updates as they happen.'], stories: ['Stories', 'Write, publish and correct stories.'], comments: ['Reader questions', 'Questions from readers. Nothing is public until you reply.'], analytics: ['Analytics', 'Who is reading what, across the whole website.'], breaking: ['Site banner', 'A red banner across every page, for urgent official warnings.'] };
   function openTab(n) {
     if (!TABS[n]) n = 'overview';
     $$('[data-t]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.t === n)); });
     Object.keys(TABS).forEach(function (k) { $('#t-' + k).hidden = k !== n; });
     $('#dk-title').textContent = TABS[n][0]; $('#dk-sub').textContent = TABS[n][1];
-    if (n === 'comments') loadComments(); if (n === 'overview') renderOverview();
+    if (n === 'comments') loadComments(); if (n === 'overview') { renderOverview(); if (window.SWFire) window.SWFire.overview(); }
     if (window.SWTeam) window.SWTeam.onTab(n);
+    if (window.SWFire) window.SWFire.onTab(n);
     window.scrollTo({ top: 0 });
   }
   function renderOverview() {
@@ -701,5 +702,6 @@
   document.addEventListener('input', function (e) { if (e.target.id === 'b-text') bannerPrev(); });
   window.SWDesk = { api: api, readFile: readFile, mutate: mutate, run: run, toast: toast, setWho: function (n, r) { $('#who').value = n || ''; $('#role').value = r || ''; ls('sw_who', n || ''); ls('sw_role', r || ''); } };
   if (window.SWTeam) window.SWTeam.init(window.SWDesk);
+  if (window.SWFire) window.SWFire.init(window.SWDesk);
   var saved = ss('sw_tok'); if (saved) { $('#token').value = saved; connect(); }
 })();

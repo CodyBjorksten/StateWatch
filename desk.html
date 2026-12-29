@@ -25,6 +25,11 @@
   <button type="button" class="dk-search" id="dk-search" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search the Desk</span><kbd>⌘K</kbd></button>
   <nav class="dk-nav" id="dk-nav" aria-label="Desk sections" hidden>
     <button type="button" data-t="overview" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Overview</span></button>
+    <p class="dk-grp">Fire watch</p>
+    <button type="button" data-t="fire" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/></svg>Incident map</button>
+    <button type="button" data-t="danger" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18h16M6 18a6 6 0 0 1 12 0M12 6v3M5 9l2 2M19 9l-2 2"/></svg>Fire danger</button>
+    <button type="button" data-t="brief" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5zM8 9h8M8 13h8M8 17h5"/></svg>Briefing and posts</button>
+    <button type="button" data-t="handover" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h12M12 7l5 5-5 5M20 5v14"/></svg>Shift handover</button>
     <p class="dk-grp">Newsroom</p>
     <button type="button" data-t="live" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.5"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.5 4.5a10.6 10.6 0 0 0 0 15M19.5 4.5a10.6 10.6 0 0 1 0 15"/></svg><span>Live coverage</span></button>
     <button type="button" data-t="stories" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 11h8M8 15h8M8 8h4"/></svg><span>Stories</span></button>
@@ -70,6 +75,10 @@
 
   <div id="app" hidden>
     <!-- TEAM -->
+    <div id="t-fire" hidden><div id="fx-inc"></div></div>
+    <div id="t-danger" hidden><div id="fx-danger"></div></div>
+    <div id="t-brief" hidden><div id="fx-brief"></div></div>
+    <div id="t-handover" hidden><div id="fx-hand"></div></div>
     <div id="t-team" hidden><p class="status tmmsg" id="tm-msg" role="status"></p><div id="tm-root"></div></div>
     <!-- MY PROFILE -->
     <div id="t-profile" hidden><div id="pf-root"></div></div>
@@ -82,6 +91,7 @@
         <div>
           <section class="dcard"><h2>Quick actions</h2><p class="sub">Jump straight into the most common jobs. Tip: press Ctrl or Cmd + K to search.</p>
             <div class="qa"><button type="button" class="qb" data-go="live"><b>Run live coverage</b><small>Start, update or end</small></button><button type="button" class="qb" data-go="stories"><b>Write a story</b><small>Publish to Stories</small></button><button type="button" class="qb" data-go="comments"><b>Reader questions</b><small>Reply from the inbox</small></button><button type="button" class="qb" data-go="breaking"><b>Site banner</b><small>Show an urgent warning on every page</small></button></div></section>
+          <section class="dcard" id="ov-fire" hidden></section>
           <section class="dcard" id="ov-team" hidden></section>
           <section class="dcard"><h2>Latest stories</h2><p class="sub">Most recently published.</p><div id="ov-stories"></div></section>
         </div>
@@ -264,6 +274,8 @@
 <script src="assets/nr.js"></script>
 <script src="assets/desk-analytics.js" defer></script>
 <script src="assets/desk-survey.js" defer></script>
+<script src="assets/vic-geo.js"></script>
+<script src="assets/desk-fire.js"></script>
 <script src="assets/desk-team.js"></script>
 <script src="assets/desk.js"></script>
 </body>

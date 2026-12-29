@@ -76,3 +76,19 @@ body:not(.dk-on) .dk-in { margin-bottom:6px; } body:not(.dk-on) .dk-h1 { font-si
 @media (max-width:979px) { .dk-grp { display:none; } }
 @media (max-width:979px) { body.dk-on .dk-foot .me { padding:4px; width:auto; border:0; background:none; } body.dk-on .me-t { display:none; } }
 @media (prefers-reduced-motion:reduce) { .dcard { animation:none; } }
+
+/* ---- Fire watch tools ---- */
+.fx-list { display:grid; gap:8px; margin-top:18px; }
+.fx-item { display:flex; align-items:center; gap:14px; padding:12px 14px; border:1px solid var(--line); border-radius:14px; background:var(--band); }
+.fx-item.off { opacity:.6; }
+.fx-t { flex:1; min-width:0; } .fx-t b { display:block; color:var(--ink); font:700 .98rem/1.3 var(--font-display); overflow-wrap:anywhere; } .fx-t small { display:block; margin-top:3px; color:var(--muted); font-size:.82rem; line-height:1.45; }
+.fx-a { display:flex; gap:8px; flex:none; }
+.fx-dot { flex:none; width:12px; height:12px; border-radius:50%; background:#6b7a93; }
+.fx-dot.lv-emergency { background:#e5202e; } .fx-dot.lv-watch { background:#ff7a1a; } .fx-dot.lv-advice { background:#f2c200; } .fx-dot.lv-info { background:#3d8bff; }
+.fx-ver { display:block; margin:0 0 14px; padding:12px 14px; border:1px dashed var(--line); border-radius:12px; font-size:.92rem; color:var(--body); } .fx-ver small { display:block; margin-top:6px; color:var(--muted); } .fx-ver input { width:18px; height:18px; accent-color:var(--ember); vertical-align:-3px; }
+.fx-dgrid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.fx-dist { display:grid; gap:8px; padding:14px; border:1px solid var(--line); border-radius:14px; background:var(--band); }
+.fx-dist b { color:var(--ink); font:700 .98rem var(--font-display); } .fx-dist label { display:grid; gap:4px; font-size:.78rem; color:var(--muted); } .fx-dist .in { padding:8px 10px; font-size:.92rem; }
+.fx-dist .fx-chk { display:flex; align-items:center; gap:8px; font-size:.84rem; color:var(--body); } .fx-dist .fx-chk input { accent-color:var(--ember); }
+@media (max-width:900px) { .fx-dgrid { grid-template-columns:1fr 1fr; } }
+@media (max-width:560px) { .fx-dgrid { grid-template-columns:1fr; } .fx-item { flex-wrap:wrap; } .fx-a { width:100%; } }
