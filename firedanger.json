@@ -1,0 +1,72 @@
+{
+ "updated": "2026-12-29T08:43:39.911Z",
+ "updatedBy": "Cody Bjorksten",
+ "note": "",
+ "source": "Country Fire Authority",
+ "sourceUrl": "https://www.cfa.vic.gov.au/warnings-restrictions/total-fire-bans-ratings-and-restrictions",
+ "districts": [
+  {
+   "name": "Mallee",
+   "today": "Catastrophic",
+   "tomorrow": "High",
+   "tfbToday": true,
+   "tfbTomorrow": false
+  },
+  {
+   "name": "Wimmera",
+   "today": "Catastrophic",
+   "tomorrow": "High",
+   "tfbToday": true,
+   "tfbTomorrow": false
+  },
+  {
+   "name": "South West",
+   "today": "Catastrophic",
+   "tomorrow": "Moderate",
+   "tfbToday": true,
+   "tfbTomorrow": false
+  },
+  {
+   "name": "Northern Country",
+   "today": "Extreme",
+   "tomorrow": "High",
+   "tfbToday": true,
+   "tfbTomorrow": false
+  },
+  {
+   "name": "North Central",
+   "today": "Extreme",
+   "tomorrow": "Moderate",
+   "tfbToday": true,
+   "tfbTomorrow": false
+  },
+  {
+   "name": "Central",
+   "today": "Extreme",
+   "tomorrow": "Moderate",
+   "tfbToday": true,
+   "tfbTomorrow": false
+  },
+  {
+   "name": "North East",
+   "today": "High",
+   "tomorrow": "Moderate",
+   "tfbToday": true,
+   "tfbTomorrow": false
+  },
+  {
+   "name": "East Gippsland",
+   "today": "Moderate",
+   "tomorrow": "Moderate",
+   "tfbToday": false,
+   "tfbTomorrow": false
+  },
+  {
+   "name": "West and South Gippsland",
+   "today": "High",
+   "tomorrow": "Moderate",
+   "tfbToday": false,
+   "tfbTomorrow": false
+  }
+ ]
+}
