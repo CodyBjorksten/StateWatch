@@ -14,8 +14,8 @@ window.SW = {
      the "Ask a question" box falls back to an email to the Media Team. */
   commentsApi: 'https://statewatch-comments.codycontact2.workers.dev',
   sections: ['Bushfire Update', 'Fire Danger', 'Preparedness', 'Community', 'Recovery', 'Explainer'],
-  /* Official VicEmergency feed stays off until StateWatch has third-party data approval. The map uses staff-entered incidents. */
-  feedEnabled: false
+  /* Official VicEmergency feed (Emergency Management Victoria, CC BY 3.0 AU) is shown alongside staff-entered incidents. Set to false to switch it off on the site. */
+  feedEnabled: true
 };
 
 /* Public section pages. `name` is the value stored on stories (the Desk uses it); `label` is what readers see; `slug` is the clean address (/community, /business, ...). */

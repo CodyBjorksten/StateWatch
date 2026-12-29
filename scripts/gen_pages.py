@@ -64,7 +64,7 @@ home = '''<div class="px-wrap fw-home">
   <a class="fw-st" id="st-tfb" href="fire-danger/#tfb"><small>Total Fire Bans</small><b id="st-tfb-b">Check today</b><span id="st-tfb-s">Declared by the CFA</span></a>
 </section>
 <section class="fw-appwrap" aria-labelledby="h-map">
-  <div class="fw-sh"><h2 id="h-map">Live incident map</h2><p>Confirmed by our newsroom from official sources. Select an incident for the timeline. <a href="map.html">Open full screen</a></p></div>
+  <div class="fw-sh"><h2 id="h-map">Live incident map</h2><p>Official VicEmergency data and incidents confirmed by our newsroom. Select an incident for the timeline. <a href="map.html">Open full screen</a></p></div>
 ''' + APP.replace('{full}', '') + '''
 </section>
 <div style="margin-top:28px">''' + CALL + '''</div>
@@ -99,7 +99,7 @@ page('index.html', 'StateWatch Victoria | Bushfire watch for Victoria', 'Live bu
 
 # ---------------- map ----------------
 mp = '''<div class="px-wrap fw-home" style="padding-top:24px">
-<div class="fw-ph" style="padding-top:8px"><h1 style="font-size:clamp(1.9rem,4vw,3rem);margin:0 0 8px">Live incident map</h1><p style="font-size:1rem">Incidents confirmed by the StateWatch newsroom. Pins are approximate. Always check official warnings.</p></div>
+<div class="fw-ph" style="padding-top:8px"><h1 style="font-size:clamp(1.9rem,4vw,3rem);margin:0 0 8px">Live incident map</h1><p style="font-size:1rem">Official VicEmergency data (Emergency Management Victoria, CC BY 3.0 AU) plus incidents confirmed by the StateWatch newsroom. Pins are approximate. Always check official warnings.</p></div>
 <section class="fw-appwrap" style="padding-top:14px" aria-label="Map">''' + APP.replace('{full}', ' full') + '''</section>
 <div style="margin-top:24px">''' + CALL + '''</div>
 <section class="fw-sec" aria-labelledby="h-how"><div class="fw-sh"><h2 id="h-how">How to read this map</h2></div>
@@ -224,7 +224,7 @@ ab = '''<main class="ab" id="main-x">
   </div></section>
 <section id="standards" class="ab-sec"><header><h2>How we report</h2><p>The standards we hold ourselves to, especially when lives may be at risk.</p></header>
   <div class="ab-grid two">
-    <article class="ab-card"><h3>Official source first</h3><p>An incident reaches our map only after we confirm it with the agency responsible for it. We name the source on every update.</p></article>
+    <article class="ab-card"><h3>Official source first</h3><p>Incidents added by our newsroom are confirmed with the responsible agency first. Official VicEmergency data is shown as published and credited to Emergency Management Victoria. We name the source on every update.</p></article>
     <article class="ab-card"><h3>Two sets of eyes</h3><p>Another member of the newsroom checks the facts and the location before an incident is published.</p></article>
     <article class="ab-card"><h3>Every update is timestamped</h3><p>You can see when information was added, so you can judge how fresh it is. Old information is marked, not hidden.</p></article>
     <article class="ab-card"><h3>What we know and do not</h3><p>Developing events are labelled live. Anything unconfirmed is marked as unconfirmed.</p></article>
