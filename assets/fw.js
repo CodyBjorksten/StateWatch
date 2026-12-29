@@ -33,14 +33,14 @@
       id: String(i.id || ''), title: String(i.title || 'Incident').slice(0, 140), type: TY[i.type] ? i.type : 'other', level: LV[i.level] ? i.level : 'info', status: ST[i.status] ? i.status : 'monitoring',
       lat: la, lon: lo, ok: inVic(la, lo), location: String(i.location || '').slice(0, 100), size: String(i.size || '').slice(0, 60), text: String(i.text || '').slice(0, 1500),
       source: String(i.source || '').slice(0, 100), sourceUrl: safeUrl(i.sourceUrl), created: i.created || i.updated || '', updated: i.updated || i.created || '',
-      history: Array.isArray(i.history) ? i.history.slice(0, 40) : [], verifiedBy: i.verifiedBy ? String(i.verifiedBy).slice(0, 60) : '', verifiedAt: i.verifiedAt || '', published: i.published !== false, official: !!official
+      shape: Array.isArray(i.shape) ? i.shape.slice(0, 3).map(function (r) { return Array.isArray(r) ? r.filter(function (q) { return Array.isArray(q) && inVic(+q[0], +q[1]); }) : []; }).filter(function (r) { return r.length > 3; }) : [], history: Array.isArray(i.history) ? i.history.slice(0, 40) : [], verifiedBy: i.verifiedBy ? String(i.verifiedBy).slice(0, 60) : '', verifiedAt: i.verifiedAt || '', published: i.published !== false, official: !!official
     };
   }
   function loadIncidents() {
     var jobs = [get('incidents.json').then(function (d) { return { upd: d && d.updated, items: ((d && d.items) || []).filter(function (x) { return x && x.published !== false; }).map(function (x) { return norm(x, false); }) }; }, function () { return { upd: '', items: [], none: true }; })];
     if (SW.feedEnabled && SW.commentsApi) {
       jobs.push(fetch(SW.commentsApi.replace(/\/$/, '') + '/incidents').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
-        return { feed: true, upd: j.fetched, items: (j.incidents || []).map(function (x, n) { return norm({ id: 'feed-' + n, title: x.title, type: /burn/i.test(x.title + x.category) ? 'burn' : /fire|smoke/i.test(x.title + x.category) ? 'fire' : 'other', level: /emergency/i.test(x.level) ? 'emergency' : /watch/i.test(x.level) ? 'watch' : /advice/i.test(x.level) ? 'advice' : 'info', lat: x.lat, lon: x.lon, location: x.location, text: x.text || x.title, source: 'VicEmergency (Emergency Management Victoria)', sourceUrl: 'https://www.emergency.vic.gov.au/', updated: x.updated }, true); }) };
+        return { feed: true, upd: j.fetched, items: (j.incidents || []).map(function (x, n) { return norm({ id: 'feed-' + n, title: x.title, type: /burn/i.test(x.title + x.category) ? 'burn' : /fire|smoke/i.test(x.title + x.category) ? 'fire' : 'other', level: /emergency/i.test(x.level) ? 'emergency' : /watch/i.test(x.level) ? 'watch' : /advice/i.test(x.level) ? 'advice' : 'info', lat: x.lat, lon: x.lon, location: x.location, shape: x.shape, text: x.text || x.title, source: 'VicEmergency (Emergency Management Victoria)', sourceUrl: 'https://www.emergency.vic.gov.au/', updated: x.updated }, true); }) };
       }, function () { return { feed: true, items: [], failed: true }; }));
     }
     return Promise.all(jobs).then(function (a) {
@@ -71,6 +71,7 @@
       kind: 'tiles',
       set: function (items, sel) {
         g.clearLayers(); ms = {};
+        items.forEach(function (i) { (i.shape || []).forEach(function (r) { var pg = L.polygon(r, { color: LV[i.level].c, weight: 2, opacity: .9, fillColor: LV[i.level].c, fillOpacity: .16, interactive: true }); pg.on('click', function () { pick(i.id, true); }); pg.addTo(g); }); });
         items.forEach(function (i) {
           if (!i.ok) return; var m = L.marker([i.lat, i.lon], { icon: L.divIcon({ className: 'fw-ic', html: pinHTML(i), iconSize: [34, 34], iconAnchor: [17, 17] }), title: i.title, keyboard: true, riseOnHover: true, zIndexOffset: LV[i.level].r * 100 });
           m.on('click', function () { pick(i.id, true); }); m.addTo(g); ms[i.id] = m;
@@ -108,6 +109,7 @@
       kind: 'outline',
       set: function (items, sel) {
         gi.innerHTML = '';
+        items.forEach(function (i) { (i.shape || []).forEach(function (r) { var pl = document.createElementNS(NS, 'polygon'); pl.setAttribute('points', r.map(function (c) { var q = P(c[1], c[0]); return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join(' ')); pl.setAttribute('class', 'fw-poly lv-' + i.level); pl.style.cursor = 'pointer'; pl.addEventListener('click', function () { pick(i.id, true); }); gi.appendChild(pl); }); });
         items.slice().sort(function (a, b) { return LV[a.level].r - LV[b.level].r; }).forEach(function (i) {
           if (!i.ok) return; var q = P(i.lon, i.lat), m = document.createElementNS(NS, 'g'); m.setAttribute('class', 'fw-m lv-' + i.level + (i.status === 'going' ? ' live' : '')); m.setAttribute('tabindex', '0'); m.setAttribute('role', 'button'); m.setAttribute('aria-label', i.title + ', ' + LV[i.level].n);
           m.setAttribute('transform', 'translate(' + q[0].toFixed(1) + ' ' + q[1].toFixed(1) + ')'); m.innerHTML = '<g class="fw-s"><circle class="ring" r="18"/><circle class="dot" r="9"/></g>'; m.dataset.id = i.id;

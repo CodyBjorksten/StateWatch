@@ -115,3 +115,6 @@ a.fw-st:hover { border-color:var(--ember); }
 .fw-why.w3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
 @media (max-width:1080px) { .fw-why.w3 { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media (max-width:560px) { .fw-why.w3 { grid-template-columns:1fr; } }
+
+.fw-poly { fill:currentColor; fill-opacity:.18; stroke:currentColor; stroke-width:2; stroke-linejoin:round; vector-effect:non-scaling-stroke; }
+.fw-poly.lv-emergency { color:#e5202e; } .fw-poly.lv-watch { color:#ff7a1a; } .fw-poly.lv-advice { color:#f2c200; } .fw-poly.lv-info { color:#3d8bff; } .fw-poly.lv-safe { color:#6b7a93; }
