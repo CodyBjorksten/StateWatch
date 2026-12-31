@@ -1,57 +1,57 @@
 {
- "updated": "2026-12-29T08:43:39.911Z",
+ "updated": "2026-12-31T03:18:20.328Z",
  "updatedBy": "Cody Bjorksten",
- "note": "",
+ "note": "Fire Danger Ratings can change at short notice. For the latest official updates, please check the Country Fire Authority (CFA) website. We will also update this page as conditions change.",
  "source": "Country Fire Authority",
  "sourceUrl": "https://www.cfa.vic.gov.au/warnings-restrictions/total-fire-bans-ratings-and-restrictions",
  "districts": [
   {
    "name": "Mallee",
-   "today": "Catastrophic",
+   "today": "High",
    "tomorrow": "High",
-   "tfbToday": true,
+   "tfbToday": false,
    "tfbTomorrow": false
   },
   {
    "name": "Wimmera",
-   "today": "Catastrophic",
+   "today": "High",
    "tomorrow": "High",
-   "tfbToday": true,
+   "tfbToday": false,
    "tfbTomorrow": false
   },
   {
    "name": "South West",
-   "today": "Catastrophic",
+   "today": "Moderate",
    "tomorrow": "Moderate",
-   "tfbToday": true,
+   "tfbToday": false,
    "tfbTomorrow": false
   },
   {
    "name": "Northern Country",
-   "today": "Extreme",
+   "today": "High",
    "tomorrow": "High",
-   "tfbToday": true,
+   "tfbToday": false,
    "tfbTomorrow": false
   },
   {
    "name": "North Central",
-   "today": "Extreme",
+   "today": "Moderate",
    "tomorrow": "Moderate",
-   "tfbToday": true,
+   "tfbToday": false,
    "tfbTomorrow": false
   },
   {
    "name": "Central",
-   "today": "Extreme",
+   "today": "Moderate",
    "tomorrow": "Moderate",
-   "tfbToday": true,
+   "tfbToday": false,
    "tfbTomorrow": false
   },
   {
    "name": "North East",
    "today": "High",
    "tomorrow": "Moderate",
-   "tfbToday": true,
+   "tfbToday": false,
    "tfbTomorrow": false
   },
   {
@@ -63,7 +63,7 @@
   },
   {
    "name": "West and South Gippsland",
-   "today": "High",
+   "today": "Moderate",
    "tomorrow": "Moderate",
    "tfbToday": false,
    "tfbTomorrow": false
