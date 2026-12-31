@@ -16,8 +16,25 @@
    "order": 0,
    "joined": "2026-12-29T08:14:49.053Z",
    "updated": "2026-12-29T08:55:53.371Z"
+  },
+  {
+   "id": "mmyazjqpeyq2",
+   "login": "CodyBjorksten",
+   "name": "Cody Bjorksten",
+   "username": "cody.bjorksten",
+   "role": "Executive Team",
+   "group": "Leadership",
+   "beat": "",
+   "bio": "",
+   "email": "",
+   "x": "",
+   "photo": "",
+   "listed": true,
+   "order": 0,
+   "joined": "2026-12-31T03:09:38.930Z",
+   "updated": "2026-12-31T03:09:38.931Z"
   }
  ],
  "requests": [],
- "updated": "2026-12-29T08:55:53.371Z"
+ "updated": "2026-12-31T03:09:38.931Z"
 }
